@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<!--
+  GTU Sem 5 Study Hub — Index
+  Author: Jay Vegada (@JayVegada) | Pirate
+  GitHub: https://github.com/JayVegada/gtu-sem5-studyhub
+  LinkedIn: https://www.linkedin.com/in/jay-vegada-ja045y/
+  © 2026 Jay Vegada. MIT License.
+-->
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>GTU Sem 5 Study Hub — Computer Engineering (W-26)</title>
+<meta name="author" content="Jay Vegada (@JayVegada)">
+<meta name="description" content="Six self-contained GTU B.E. Semester 5 Computer Engineering study hubs: CN, SS, PDS, PM, MPI, and WAD. Exam answers, SVG diagrams, comparison tables, and numerical practice.">
+<meta property="og:title" content="GTU Sem 5 Study Hub — Computer Engineering">
+<meta property="og:description" content="137 W-26 exam answers, 198 diagrams, comparison tables, and practice numericals across all 6 Sem 5 subjects. Works offline.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jayvegada.github.io/gtu-sem5-studyhub/">
+<link rel="canonical" href="https://jayvegada.github.io/gtu-sem5-studyhub/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+(function () {
+  var t = 'light';
+  try {
+    t = localStorage.getItem('hub_theme') || localStorage.getItem('cn_hub_theme') || 'light';
+  } catch (e) {}
+  if (t !== 'light' && t !== 'sepia' && t !== 'dark') t = 'light';
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+<style>
+/* ── QUIET EDITORIAL + TECHNICAL DOCS TOKENS (shared with all 6 hubs) ── */
+:root {
+  --bg:         #FAF9F6;
+  --surface:    #F3EFE6;
+  --card:       #FFFFFF;
+  --card-hi:    #F7F4EC;
+  --border:     #E5DFD3;
+  --border-lo:  #EFEAE0;
+  --border-hi:  #C9BFA9;
+
+  --primary:    #526B8A;
+  --on-primary: #FFFFFF;
+  --pri-dim:    rgba(82, 107, 138, 0.10);
+  --pri-glow:   rgba(82, 107, 138, 0.22);
+  --editorial:  #B33928;
+
+  --text-pri:   #292722;
+  --text-sec:   #4A453E;
+  --text-mut:   #726C65;
+  --text-faint: #9E978D;
+
+  --success:    #1A7F37;
+  --warn:       #9A6700;
+
+  --shadow-card: 0 1px 2px rgba(41, 39, 34, 0.04);
+  --shadow-hover: 0 6px 18px rgba(41, 39, 34, 0.07), 0 1px 3px rgba(41, 39, 34, 0.05);
+
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 12px;
+
+  --font-d:    'Newsreader', Georgia, serif;
+  --font-body: 'Source Serif 4', Georgia, serif;
+  --font-ui:   'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+[data-theme="sepia"] {
+  --bg:         #F2E9D8;
+  --surface:    #EADEC8;
+  --card:       #F8F1E5;
+  --card-hi:    #EFE4D1;
+  --border:     #DED0B8;
+  --border-lo:  #E7DAC3;
+  --border-hi:  #BFAE91;
+  --primary:    #5D7461;
+  --on-primary: #FFFFFF;
+  --pri-dim:    rgba(93, 116, 97, 0.12);
+  --pri-glow:   rgba(93, 116, 97, 0.22);
+  --editorial:  #9B3424;
+  --text-pri:   #3F3529;
+  --text-sec:   #584C3D;
+  --text-mut:   #7D6D54;
+  --text-faint: #A39279;
+  --success:    #256D3B;
+}
+
+[data-theme="dark"] {
+  --bg:         #191B1E;
+  --surface:    #1F2226;
+  --card:       #22252A;
+  --card-hi:    #2A2E35;
+  --border:     #32363D;
+  --border-lo:  #282B31;
+  --border-hi:  #4B515B;
+  --primary:    #91A9C5;
+  --on-primary: #141619;
+  --pri-dim:    rgba(145, 169, 197, 0.14);
+  --pri-glow:   rgba(145, 169, 197, 0.25);
+  --editorial:  #E07A68;
+  --text-pri:   #E9E7E2;
+  --text-sec:   #C2C5CC;
+  --text-mut:   #9399A4;
+  --text-faint: #676D77;
+  --success:    #4ADE80;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-hover: 0 8px 22px rgba(0, 0, 0, 0.34);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-ui);
+  background: var(--bg);
+  color: var(--text-pri);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -48px;
+  background: var(--primary);
+  color: var(--on-primary);
+  padding: 8px 14px;
+  border-radius: var(--r-sm);
+  font-weight: 600;
+  font-size: 13px;
+  text-decoration: none;
+  z-index: 1000;
+  transition: top 0.15s ease;
+}
+.skip-link:focus { top: 12px; }
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── MASTHEAD ─────────────────────────────────────────────────────────── */
+.masthead {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.masthead-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px;
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text-pri);
+  min-width: 0;
+}
+
+.brand-mark {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--editorial);
+  border: 1px solid var(--border-hi);
+  background: var(--card);
+  padding: 2px 7px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.brand-title {
+  font-family: var(--font-d);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.masthead-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.nav-link {
+  display: none;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-sec);
+  text-decoration: none;
+  padding: 6px 8px;
+  border-radius: var(--r-sm);
+  transition: color 0.12s ease, background-color 0.12s ease;
+}
+.nav-link:hover { color: var(--text-pri); background: var(--card-hi); }
+.nav-link:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+@media (min-width: 640px) {
+  .nav-link { display: inline-flex; align-items: center; gap: 4px; }
+}
+
+/* Theme switcher (segmented Paper / Sepia / Night) */
+.theme-switch {
+  display: inline-flex;
+  background: var(--card-hi);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  padding: 2px;
+  gap: 2px;
+}
+
+.theme-opt {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--text-mut);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 9px;
+  min-height: 32px;
+  border-radius: 4px;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+.theme-opt:hover { color: var(--text-pri); }
+.theme-opt[aria-pressed="true"] {
+  background: var(--card);
+  color: var(--text-pri);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  font-weight: 600;
+}
+.theme-opt:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+
+@media (max-width: 479px) {
+  .masthead-inner { padding: 0 14px; }
+  .theme-opt { padding: 5px 7px; font-size: 11.5px; }
+}
+
+/* ── MAIN CONTAINER ───────────────────────────────────────────────────── */
+.page {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 32px 20px 56px;
+}
+
+@media (min-width: 768px) {
+  .page { padding: 48px 28px 72px; }
+}
+
+/* ── EDITORIAL HEADER ─────────────────────────────────────────────────── */
+.intro {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 24px;
+  margin-bottom: 24px;
+}
+
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--editorial);
+  margin: 0 0 10px;
+}
+
+.intro h1 {
+  font-family: var(--font-d);
+  font-weight: 700;
+  font-size: clamp(1.9rem, 4vw, 2.75rem);
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  color: var(--text-pri);
+  margin: 0 0 14px;
+  text-wrap: balance;
+}
+
+.intro-lead {
+  font-family: var(--font-body);
+  font-size: 1.08rem;
+  line-height: 1.62;
+  color: var(--text-sec);
+  max-width: 64ch;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.intro-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  margin-top: 18px;
+  font-size: 13px;
+  color: var(--text-mut);
+}
+
+.meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.meta-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--border-hi);
+  display: inline-block;
+}
+.meta-dot.active { background: var(--success); }
+
+/* ── TOOLBAR (filter + search + progress) ─────────────────────────────── */
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+@media (min-width: 768px) {
+  .toolbar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.filter-tab {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text-sec);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 7px 12px;
+  min-height: 36px;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color 0.12s ease, background-color 0.12s ease, color 0.12s ease;
+}
+.filter-tab:hover { border-color: var(--border-hi); color: var(--text-pri); }
+.filter-tab[aria-pressed="true"] {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+  font-weight: 600;
+}
+.filter-tab:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+.search-wrap {
+  position: relative;
+  width: 100%;
+}
+@media (min-width: 768px) {
+  .search-wrap { max-width: 300px; }
+}
+
+.search-input {
+  width: 100%;
+  min-height: 38px;
+  padding: 7px 34px 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--card);
+  color: var(--text-pri);
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.search-input::placeholder { color: var(--text-faint); }
+.search-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--pri-dim);
+}
+
+.search-kbd {
+  position: absolute;
+  right: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-faint);
+  border: 1px solid var(--border);
+  padding: 1px 5px;
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+/* ── SUBJECT CATALOG GRID ─────────────────────────────────────────────── */
+.catalog-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 720px) {
+  .catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+.subject-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 20px 20px 18px;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition: border-color 0.14s ease, box-shadow 0.18s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.subject-card:hover {
+  border-color: var(--border-hi);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+.subject-card:active {
+  transform: translateY(0);
+}
+
+.subject-card:focus-visible {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--pri-dim);
+}
+
+.subject-card.is-hidden { display: none; }
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.code-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-mut);
+}
+
+.abbr-tag {
+  font-weight: 600;
+  color: var(--primary);
+  background: var(--pri-dim);
+  padding: 2px 7px;
+  border-radius: 4px;
+  letter-spacing: 0.04em;
+}
+
+.prog-pill {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-mut);
+  white-space: nowrap;
+}
+.prog-pill.has-prog { color: var(--primary); font-weight: 600; }
+.prog-pill.is-done { color: var(--success); font-weight: 600; }
+
+.card-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.card-title {
+  font-family: var(--font-d);
+  font-weight: 700;
+  font-size: 1.32rem;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+  color: var(--text-pri);
+  margin: 0;
+}
+
+.card-arrow {
+  font-family: var(--font-ui);
+  font-size: 15px;
+  color: var(--text-faint);
+  flex-shrink: 0;
+  transition: transform 0.18s ease, color 0.14s ease;
+}
+
+.subject-card:hover .card-arrow {
+  color: var(--primary);
+  transform: translate(2px, -2px);
+}
+
+.card-topics {
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  line-height: 1.54;
+  color: var(--text-sec);
+  margin: 0 0 16px;
+}
+
+.card-specs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-lo);
+  font-size: 12px;
+  color: var(--text-mut);
+}
+
+.spec-strong {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  color: var(--text-pri);
+}
+
+.spec-sep {
+  color: var(--border-hi);
+  user-select: none;
+}
+
+/* Hairline progress edge inside bottom of card */
+.card-progress-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: transparent;
+}
+.card-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--primary);
+  transition: width 0.25s ease;
+}
+.subject-card.all-done .card-progress-fill { background: var(--success); }
+
+.empty-state {
+  display: none;
+  padding: 28px 20px;
+  border: 1px dashed var(--border-hi);
+  border-radius: var(--r-md);
+  text-align: center;
+  color: var(--text-mut);
+  font-family: var(--font-body);
+}
+.empty-state.visible { display: block; }
+
+/* ── REFERENCE & TOOLS STRIP ──────────────────────────────────────────── */
+.ref-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: 32px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+}
+
+@media (min-width: 720px) {
+  .ref-grid {
+    grid-template-columns: 1.35fr 1fr;
+    gap: 20px;
+  }
+}
+
+.ref-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 18px 20px;
+}
+
+.ref-heading {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--editorial);
+  margin: 0 0 10px;
+}
+
+.ref-list {
+  margin: 0;
+  padding-left: 18px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-sec);
+}
+.ref-list li { margin-bottom: 5px; }
+.ref-list li:last-child { margin-bottom: 0; }
+
+.kbd-inline {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 5px;
+  color: var(--text-pri);
+}
+
+.tool-link {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  text-decoration: none;
+  color: inherit;
+  margin-top: 10px;
+  transition: border-color 0.14s ease, transform 0.16s ease;
+}
+.tool-link:hover { border-color: var(--border-hi); transform: translateY(-1px); }
+.tool-link:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+.tool-name {
+  font-family: var(--font-d);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--text-pri);
+  margin: 0 0 2px;
+}
+
+.tool-desc {
+  font-size: 12.5px;
+  color: var(--text-mut);
+  margin: 0;
+  line-height: 1.45;
+}
+
+/* ── FOOTER ───────────────────────────────────────────────────────────── */
+.site-footer {
+  margin-top: 40px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-lo);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  font-size: 12.5px;
+  color: var(--text-mut);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer-links a {
+  color: var(--text-sec);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.12s ease, border-color 0.12s ease;
+}
+.footer-links a:hover {
+  color: var(--text-pri);
+  border-bottom-color: var(--border-hi);
+}
+.footer-links a:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#subjects">Skip to subjects</a>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="./">
+      <span class="brand-mark">GTU · Sem 5</span>
+      <span class="brand-title">Study Hub</span>
+    </a>
+
+    <div class="masthead-actions">
+      <a class="nav-link" href="https://jayvegada.github.io/gtu-spi-calculator/" target="_blank" rel="noopener">SPI Calculator ↗</a>
+      <a class="nav-link" href="https://github.com/JayVegada/gtu-sem5-studyhub" target="_blank" rel="noopener">GitHub</a>
+      <div class="theme-switch" role="group" aria-label="Reading theme">
+        <button type="button" class="theme-opt" data-set-theme="light" aria-pressed="true">Paper</button>
+        <button type="button" class="theme-opt" data-set-theme="sepia" aria-pressed="false">Sepia</button>
+        <button type="button" class="theme-opt" data-set-theme="dark" aria-pressed="false">Night</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+  <section class="intro" aria-labelledby="page-heading">
+    <p class="kicker">Gujarat Technological University · Computer Engineering · W-26 Pattern</p>
+    <h1 id="page-heading">Semester 5 Exam Reference</h1>
+    <p class="intro-lead">
+      Six self-contained study hubs compiled for the 70-mark GTU theory examinations.
+      Each subject opens its own interactive reader with structured answers, inline diagrams,
+      comparison tables, and numerical practice—no account or server required.
+    </p>
+    <div class="intro-meta">
+      <span class="meta-item"><span class="meta-dot"></span><span class="mono">6</span> subjects · <span class="mono">137</span> exam answers</span>
+      <span class="meta-item"><span class="mono">198</span> inline diagrams · <span class="mono">245</span> tables</span>
+      <span class="meta-item" id="global-progress"><span class="meta-dot" id="global-dot"></span><span class="mono" id="global-progress-text">0 / 137</span> marked done on this device</span>
+    </div>
+  </section>
+
+  <section id="subjects" aria-label="Subject directory">
+    <div class="toolbar">
+      <div class="filter-tabs" role="group" aria-label="Filter subjects">
+        <button type="button" class="filter-tab" data-filter="all" aria-pressed="true">All subjects (6)</button>
+        <button type="button" class="filter-tab" data-filter="practice" aria-pressed="false">With numerical practice (5)</button>
+        <button type="button" class="filter-tab" data-filter="theory" aria-pressed="false">Full-stack &amp; theory</button>
+      </div>
+      <div class="search-wrap">
+        <input type="search" id="subject-search" class="search-input" placeholder="Filter by subject, code, or topic…" aria-label="Filter subjects by name, code, or topic">
+        <span class="search-kbd" aria-hidden="true">/</span>
+      </div>
+    </div>
+
+    <div class="catalog-grid" id="catalog-grid">
+      <a class="subject-card" href="computer-networks.html" data-cat="practice" data-ls="cn_hub_done" data-total="45" data-tags="be05000171 cn computer networks http dns tcp udp arq routing osi subnetting csma crc flow congestion">
+        <div>
+          <div class="card-top">
+            <span class="code-group"><span class="abbr-tag">CN</span><span>BE05000171</span></span>
+            <span class="prog-pill" data-prog-label>0 / 45</span>
+          </div>
+          <div class="card-title-row">
+            <h2 class="card-title">Computer Networks</h2>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </div>
+          <p class="card-topics">
+            OSI &amp; TCP/IP, HTTP, DNS, Stop-and-Wait / ARQ, TCP congestion control, Distance Vector &amp; Link State routing, CRC, and subnetting.
+          </p>
+        </div>
+        <div class="card-specs">
+          <span><span class="spec-strong">45</span> answers</span>
+          <span class="spec-sep">·</span>
+          <span><span class="spec-strong">123</span> diagrams</span>
+          <span class="spec-sep">·</span>
+          <span>Comparison hub</span>
+          <span class="spec-sep">·</span>
+          <span><span class="spec-strong">4</span> practice sets</span>
+        </div>
+        <div class="card-progress-line"><div class="card-progress-fill"></div></div>
+      </a>
+
+      <a class="subject-card" href="system-software.html" data-cat="practice" data-ls="ss_be05000261_hub_done" data-total="22" data-tags="be05000261 ss system software assembler macro linker loader compiler parser ll1 ast optab symtab interpreter debugger">
+        <div>
+          <div class="card-top">
+            <span class="code-group"><span class="abbr-tag">SS</span><span>BE05000261</span></span>
+            <span class="prog-pill" data-prog-label>0 / 22</span>
+          </div>
+          <div class="card-title-row">
+            <h2 class="card-title">System Software</h2>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </div>
+          <p class="card-topics">
+            Language processors, two-pass assemblers (OPTAB/SYMTAB), macro processors, linkers &amp; loaders, LL(1) parsing, compilers, and interpreters.
+          </p>
+        </div>
+        <div class="card-specs">
+          <span><span class="spec-strong">22</span> answers</span>
+          <span class="spec-sep">·</span>
+          <span><span class="spec-strong">9</span> units</span>
+          <span class="spec-sep">·</span>
+          <span><span class="spec-strong">10</span> comparisons</span>
+          <span class="spec-sep">·</span>
+          <span><span class="spec-strong">7</span> practice sets</span>
+        </div>
+        <div class="card-progress-line"><div class="card-progress-fill"></div></div>
+      </a>
+
+      <a class="subject-card" href="python-data-science.html" data-cat="practice" data-ls="pds_be05000231_hub_done" data-total="19" data-tags="be05000231 pds python data science numpy pandas scipy sklearn beautifulsoup matplotlib seaborn mysql probability clt statistics">
+        <div>
+          <div class="card-top">
+            <span class="code-group"><span class="abbr-tag">PDS</span><span>BE05000231</span></span>
+            <span class="prog-pill" data-prog-label>0 / 19</span>
+          </div>
+          <div class="card-title-row">
+            <h2 class="card-title">Python for Data Science</h2>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </div>
+          <p class="card-topics">
+            Python collections, file &amp; MySQL handling, descriptive statistics, NumPy, Pandas, Scikit-learn, probability distributions, and Matplotlib/Seaborn.
+          </p>
+        </div>
+        <div class="card-specs">
+          <span><span class="spec-strong">19</span> answers</span>
+          <span class="spec-sep">·</span>
+          <span><span class="spec-strong">7</span> units</span>
+          <span class="spec-sep">·</span>
+          <span><span class="spec-strong">9</span> comparisons</span>
+          <span class="spec-sep">·</span>
+          <span><span class="spec-strong">6</span> practice sets</span>
+        </div>
+        <div class="card-progress-line"><div class="card-progress-fill"></div></div>
+      </a>
+
+      <a class="subject-card" href="project-management.html" data-cat="practice" data-ls="pm_be05000481_hub_done" data-total="16" data-tags="be05000481 pm project management wbs matrix cpm pert crashing earned value eva risk budgeting lifecycle">
+        <div>
+          <div class="card-top">
+            <span class="code-group"><span class="abbr-tag">PM</span><span>BE05000481</span></span>
+            <span class="prog-pill" data-prog-label>0 / 16</span>
+          </div>
+          <div class="card-title-row">
+            <h2 class="card-title">Project Management</h2>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </div>
+          <p class="card-topics">
+            Project life cycles, numeric selection models, WBS &amp; matrix structures, budgeting &amp; risk, CPM/PERT network crashing, and Earned Value Analysis.
+          </p>
+        </div>
+        <div class="card-specs">
+          <span><span class="spec-strong">16</span> answers</span>
+          <span class="spec-sep">·</span>
+          <span><span class="spec-strong">5</span> units</span>
+          <span class="spec-sep">·</span>
+          <span><span class="spec-strong">9</span> comparisons</span>
+          <span class="spec-sep">·</span>
+          <span><span class="spec-strong">5</span> practice sets</span>
+        </div>
+        <div class="card-progress-line"><div class="card-progress-fill"></div></div>
+      </a>
+
+      <a class="subject-card" href="microprocessor-interfacing.html" data-cat="practice" data-ls="mpi_be05000551_hub_done" data-total="17" data-tags="be05000551 mpi microprocessor interfacing 8085 8086 80286 80386 alp timing diagram 8255a 8259a interrupts memory">
+        <div>
+          <div class="card-top">
+            <span class="code-group"><span class="abbr-tag">MPI</span><span>BE05000551</span></span>
+            <span class="prog-pill" data-prog-label>0 / 17</span>
+          </div>
+          <div class="card-title-row">
+            <h2 class="card-title">Microprocessor &amp; Interfacing</h2>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </div>
+          <p class="card-topics">
+            System bus &amp; memory-mapped I/O, 8085 architecture, 40-pin diagram &amp; timing, assembly programs, 8255A/8259A interfacing, and 8086–80386.
+          </p>
+        </div>
+        <div class="card-specs">
+          <span><span class="spec-strong">17</span> answers</span>
+          <span class="spec-sep">·</span>
+          <span><span class="spec-strong">8</span> units</span>
+          <span class="spec-sep">·</span>
+          <span><span class="spec-strong">7</span> comparisons</span>
+          <span class="spec-sep">·</span>
+          <span><span class="spec-strong">4</span> practice sets</span>
+        </div>
+        <div class="card-progress-line"><div class="card-progress-fill"></div></div>
+      </a>
+
+      <a class="subject-card" href="web-application-development.html" data-cat="theory" data-ls="wad_be05000281_hub_done" data-total="18" data-tags="be05000281 wad web application development html5 css javascript rest http node nodejs react cloud deployment">
+        <div>
+          <div class="card-top">
+            <span class="code-group"><span class="abbr-tag">WAD</span><span>BE05000281</span></span>
+            <span class="prog-pill" data-prog-label>0 / 18</span>
+          </div>
+          <div class="card-title-row">
+            <h2 class="card-title">Web Application Development</h2>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </div>
+          <p class="card-topics">
+            Client-server architecture, semantic HTML5 &amp; CSS, JavaScript fundamentals, HTTP &amp; REST APIs, Node.js backend, React.js, and cloud deployment.
+          </p>
+        </div>
+        <div class="card-specs">
+          <span><span class="spec-strong">18</span> answers</span>
+          <span class="spec-sep">·</span>
+          <span><span class="spec-strong">7</span> units</span>
+          <span class="spec-sep">·</span>
+          <span><span class="spec-strong">13</span> comparisons</span>
+          <span class="spec-sep">·</span>
+          <span><span class="spec-strong">37</span> tables</span>
+        </div>
+        <div class="card-progress-line"><div class="card-progress-fill"></div></div>
+      </a>
+    </div>
+
+    <p class="empty-state" id="empty-state">No subject matched that filter. Clear the search box or switch back to All subjects.</p>
+  </section>
+
+  <section class="ref-grid" aria-label="Usage notes and companion tools">
+    <div class="ref-box">
+      <h2 class="ref-heading">How these hubs work</h2>
+      <ul class="ref-list">
+        <li>Inside any subject, use <span class="kbd-inline">←</span> and <span class="kbd-inline">→</span> to move between questions, and <span class="kbd-inline">D</span> to cycle Paper, Sepia, and Night themes.</li>
+        <li>Your reading theme and marked-done checkboxes stay saved in your browser's <span class="kbd-inline">localStorage</span> on this device.</li>
+        <li>Every subject page is a single self-contained HTML file—save it once (<span class="kbd-inline">Ctrl+S</span>) if you want to revise completely offline.</li>
+      </ul>
+    </div>
+
+    <div class="ref-box">
+      <h2 class="ref-heading">Companion tool</h2>
+      <p style="margin:0; font-size:0.92rem; color:var(--text-sec); font-family:var(--font-body);">
+        Need to estimate grades or see what external marks you need for a target SPI?
+      </p>
+      <a class="tool-link" href="https://jayvegada.github.io/gtu-spi-calculator/" target="_blank" rel="noopener">
+        <div>
+          <p class="tool-name">GTU SPI Calculator</p>
+          <p class="tool-desc">Calculate Sem 1–5 SPI and target exam marks on GitHub Pages.</p>
+        </div>
+        <span class="card-arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <span>Curated by Jay Vegada (Pirate) · MIT License</span>
+    <div class="footer-links">
+      <a href="https://github.com/JayVegada/gtu-sem5-studyhub" target="_blank" rel="noopener">Repository</a>
+      <a href="https://github.com/JayVegada" target="_blank" rel="noopener">GitHub (@JayVegada)</a>
+      <a href="https://www.linkedin.com/in/jay-vegada-ja045y/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var themeBtns = document.querySelectorAll('[data-set-theme]');
+  var filterBtns = document.querySelectorAll('[data-filter]');
+  var searchInput = document.getElementById('subject-search');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.subject-card'));
+  var emptyState = document.getElementById('empty-state');
+  var activeFilter = 'all';
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    try {
+      localStorage.setItem('hub_theme', theme);
+      localStorage.setItem('cn_hub_theme', theme);
+    } catch (e) {}
+    themeBtns.forEach(function (btn) {
+      btn.setAttribute('aria-pressed', String(btn.getAttribute('data-set-theme') === theme));
+    });
+  }
+
+  themeBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      applyTheme(btn.getAttribute('data-set-theme'));
+    });
+  });
+
+  // Sync initial button state with <head> script theme
+  applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
+
+  function updateProgress() {
+    var totalDone = 0;
+    var totalAll = 0;
+
+    cards.forEach(function (card) {
+      var key = card.getAttribute('data-ls');
+      var total = parseInt(card.getAttribute('data-total'), 10) || 0;
+      var done = 0;
+      try {
+        var raw = localStorage.getItem(key);
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            Object.keys(parsed).forEach(function (k) {
+              if (parsed[k]) done += 1;
+            });
+          }
+        }
+      } catch (e) {}
+      if (done > total) done = total;
+      totalDone += done;
+      totalAll += total;
+
+      var pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      var label = card.querySelector('[data-prog-label]');
+      var fill = card.querySelector('.card-progress-fill');
+      if (label) {
+        label.textContent = done + ' / ' + total;
+        label.classList.toggle('has-prog', done > 0 && done < total);
+        label.classList.toggle('is-done', total > 0 && done === total);
+      }
+      if (fill) fill.style.width = pct + '%';
+      card.classList.toggle('all-done', total > 0 && done === total);
+    });
+
+    var globalText = document.getElementById('global-progress-text');
+    var globalDot = document.getElementById('global-dot');
+    if (globalText) globalText.textContent = totalDone + ' / ' + totalAll;
+    if (globalDot) globalDot.classList.toggle('active', totalDone > 0);
+  }
+
+  function applyFilter() {
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var visibleCount = 0;
+
+    cards.forEach(function (card) {
+      var cat = card.getAttribute('data-cat');
+      var tags = card.getAttribute('data-tags') || '';
+      var matchesCat = activeFilter === 'all' || cat === activeFilter;
+      var matchesQuery = !q || tags.indexOf(q) !== -1;
+      var show = matchesCat && matchesQuery;
+      card.classList.toggle('is-hidden', !show);
+      if (show) visibleCount += 1;
+    });
+
+    emptyState.classList.toggle('visible', visibleCount === 0);
+  }
+
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      activeFilter = btn.getAttribute('data-filter');
+      filterBtns.forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
+      applyFilter();
+    });
+  });
+
+  searchInput.addEventListener('input', applyFilter);
+
+  document.addEventListener('keydown', function (e) {
+    var tag = (e.target && e.target.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA') {
+      if (e.key === 'Escape') {
+        searchInput.value = '';
+        searchInput.blur();
+        applyFilter();
+      }
+      return;
+    }
+    if (e.key === '/') {
+      e.preventDefault();
+      searchInput.focus();
+    } else if (e.key === 'd' || e.key === 'D') {
+      var order = ['light', 'sepia', 'dark'];
+      var cur = document.documentElement.getAttribute('data-theme') || 'light';
+      applyTheme(order[(order.indexOf(cur) + 1) % order.length]);
+    }
+  });
+
+  window.addEventListener('pageshow', updateProgress);
+  updateProgress();
+})();
+</script>
+</body>
+</html>
