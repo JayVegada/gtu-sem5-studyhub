@@ -10,14 +10,14 @@ Interactive, self-contained exam preparation hubs for **Gujarat Technological Un
 
 | Code | Subject | Hub | Answers | Extras |
 | :--- | :--- | :--- | :---: | :--- |
-| `BE05000171` | Computer Networks | [computer-networks.html](https://jayvegada.github.io/gtu-sem5-studyhub/computer-networks.html) | 43 | 115 SVG diagrams, Comparison Hub, 4 practice sets |
+| `BE05000171` | Computer Networks | [computer-networks.html](https://jayvegada.github.io/gtu-sem5-studyhub/computer-networks.html) | 43 | 51 SVG diagrams, Comparison Hub, 4 practice sets |
 | `BE05000261` | System Software | [system-software.html](https://jayvegada.github.io/gtu-sem5-studyhub/system-software.html) | 22 | 9 units, 10 comparisons, 7 practice sets |
 | `BE05000231` | Python for Data Science | [python-data-science.html](https://jayvegada.github.io/gtu-sem5-studyhub/python-data-science.html) | 19 | 7 units, 9 comparisons, 6 practice sets |
 | `BE05000481` | Project Management | [project-management.html](https://jayvegada.github.io/gtu-sem5-studyhub/project-management.html) | 16 | 5 units, 9 comparisons, 5 practice sets |
 | `BE05000551` | Microprocessor and Interfacing | [microprocessor-interfacing.html](https://jayvegada.github.io/gtu-sem5-studyhub/microprocessor-interfacing.html) | 17 | 8 units, 7 comparisons, 4 practice sets |
 | `BE05000281` | Web Application Development | [web-application-development.html](https://jayvegada.github.io/gtu-sem5-studyhub/web-application-development.html) | 18 | 7 units, 13 comparisons, 37 tables |
 
-Total: **135 exam answers**, **190 inline SVG diagrams**, and **243 structured tables**.
+Total: **135 exam answers**, **126 inline SVG diagrams**, and **243 structured tables**.
 
 ---
 
