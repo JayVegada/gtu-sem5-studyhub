@@ -590,6 +590,73 @@ tbody tr:nth-child(even) { background: rgba(128, 128, 128, 0.04); }
   .practice-nav { position: static; border-top: none; padding: 16px 0 0; background: transparent; }
   .practice-panel-content { padding-bottom: 0; }
 }
+
+/* ── FOCUS MODE (DISTRACTION-FREE Q&A READER) ────────────────────────────── */
+.topbar-actions { display: flex; align-items: center; gap: 4px; }
+.focus-toggle-btn {
+  background: var(--card); color: var(--text-pri); border: 1px solid var(--border);
+  border-radius: var(--r-sm); padding: 0 10px; min-height: 36px;
+  font: 600 12px var(--font-ui); cursor: pointer; touch-action: manipulation;
+}
+.focus-toggle-btn:hover { background: var(--card-hi); border-color: var(--primary); }
+.focus-launch-btn {
+  display: flex; align-items: center; justify-content: space-between; width: 100%;
+  padding: 8px 10px;
+}
+.focus-kbd {
+  font-size: 10.5px; padding: 1px 6px; border-radius: 4px;
+  background: var(--surface); border: 1px solid var(--border); color: var(--text-mut);
+}
+.focus-bar { display: none; }
+body.focus-mode .focus-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  position: sticky; top: 0; z-index: 60;
+  max-width: 760px; margin: 0 auto 14px;
+  padding: 8px 12px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md);
+  box-shadow: var(--shadow-flat);
+}
+.focus-bar-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.focus-pill {
+  font: 700 11px var(--font-ui); letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--primary); background: var(--pri-dim); border: 1px solid var(--pri-glow);
+  padding: 3px 8px; border-radius: var(--r-pill); white-space: nowrap;
+}
+.focus-pos { font-size: 12px; color: var(--text-sec); font-weight: 600; white-space: nowrap; }
+.focus-bar-actions { display: flex; align-items: center; gap: 4px; }
+.focus-bar .font-btn, .focus-bar .theme-toggle-btn {
+  min-width: 36px; min-height: 36px; font-size: 12px; padding: 0 8px;
+  border-radius: var(--r-sm); background: var(--card); border: 1px solid var(--border);
+}
+.focus-exit-btn {
+  min-height: 36px; padding: 0 12px; margin-left: 4px;
+  background: var(--primary); color: var(--on-primary); border: 1px solid var(--primary);
+  border-radius: var(--r-sm); font: 600 12.5px var(--font-ui); cursor: pointer;
+  touch-action: manipulation; white-space: nowrap;
+}
+.focus-exit-btn:hover { opacity: 0.92; }
+.focus-exit-btn:focus-visible, .focus-toggle-btn:focus-visible { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--pri-dim); }
+
+body.focus-mode .mobile-topbar,
+body.focus-mode .progress-bar-wrap,
+body.focus-mode .sidebar,
+body.focus-mode .sidebar-overlay,
+body.focus-mode .stage0-banner,
+body.focus-mode .toc-rail,
+body.focus-mode .q-header-actions,
+body.focus-mode .q-meta-row,
+body.focus-mode .q-appearances,
+body.focus-mode .tab-bar,
+body.focus-mode .tier-cuts-wrap,
+body.focus-mode .keywords-section,
+body.focus-mode .marks-tips { display: none !important; }
+
+body.focus-mode .main-content { padding: 14px 14px 56px; }
+body.focus-mode .view-panel { max-width: 760px; }
+body.focus-mode .question-shell { display: block; max-width: 760px; margin: 0 auto; }
+body.focus-mode .q-header { padding: 18px 22px 12px; }
+body.focus-mode .question-title { margin: 6px 0 0; }
+body.focus-mode .tab-content { padding: 20px 22px 24px; }
 </style>
 </head>
 <body>
@@ -598,7 +665,10 @@ tbody tr:nth-child(even) { background: rgba(128, 128, 128, 0.04); }
   <div class="mobile-topbar" id="mobile-topbar">
     <button type="button" class="hamburger-btn" onclick="toggleSidebar()" aria-label="Open menu" style="touch-action:manipulation">☰</button>
     <span class="topbar-title">System Software Study Hub</span>
-    <button type="button" class="theme-toggle-btn" id="theme-btn" onclick="toggleDark()" aria-label="Toggle theme" style="touch-action:manipulation">☀️</button>
+    <div class="topbar-actions">
+      <button type="button" class="focus-toggle-btn" onclick="toggleFocusMode()" aria-label="Toggle focus mode" aria-pressed="false" title="Focus Mode (F)" style="touch-action:manipulation">Focus</button>
+      <button type="button" class="theme-toggle-btn" id="theme-btn" onclick="toggleDark()" aria-label="Toggle theme" style="touch-action:manipulation">☀️</button>
+    </div>
   </div>
 
   <div class="progress-bar-wrap">
@@ -628,6 +698,7 @@ tbody tr:nth-child(even) { background: rgba(128, 128, 128, 0.04); }
           <button type="button" class="hub-launch-btn interactive" id="btn-comp-hub" onclick="openComparisonHub()">⚖️ Comparisons (10)</button>
           <button type="button" class="hub-launch-btn interactive" id="btn-practice-mode" onclick="openPracticeMode()">🔢 Practice (9)</button>
         </div>
+        <button type="button" class="hub-launch-btn focus-launch-btn interactive" onclick="toggleFocusMode()" aria-pressed="false" title="Distraction-free Q&amp;A reader (F)"><span>📖 Focus Mode</span><span class="mono focus-kbd">F</span></button>
         <input type="search" id="sidebar-search" class="search-input" placeholder="Search topics, keywords..." aria-label="Search questions">
         <div class="filter-row" role="group" aria-label="Filter questions">
           <button type="button" class="filter-btn active" data-filter="ALL" onclick="setFilter('ALL', this)">ALL</button>
@@ -700,6 +771,18 @@ tbody tr:nth-child(even) { background: rgba(128, 128, 128, 0.04); }
     </aside>
 
     <main class="main-content" id="main-content">
+      <div class="focus-bar" id="focus-bar" role="region" aria-label="Focus mode controls">
+        <div class="focus-bar-left">
+          <span class="focus-pill">Focus Mode</span>
+          <span class="mono focus-pos" id="focus-nav-pos">1 / 45</span>
+        </div>
+        <div class="focus-bar-actions">
+          <button type="button" class="font-btn interactive" onclick="adjustFontSize(-1)" aria-label="Decrease font size">A-</button>
+          <button type="button" class="font-btn interactive" onclick="adjustFontSize(1)" aria-label="Increase font size">A+</button>
+          <button type="button" class="theme-toggle-btn" onclick="toggleDark()" aria-label="Toggle theme" style="touch-action:manipulation">☀️</button>
+          <button type="button" class="focus-exit-btn interactive" onclick="setFocusMode(false)" aria-label="Exit focus mode">Exit Focus</button>
+        </div>
+      </div>
       <section id="main-question-view" class="view-panel active">
         
 <details class="stage0-banner card">
@@ -2914,6 +2997,38 @@ function openQuestionFromHub(qid) {
   selectQuestion(qid);
 }
 
+function ensureAnswerTab(card) {
+  if (!card) return;
+  const ansBtn = card.querySelector('.tab[data-tab="answer"]');
+  if (ansBtn && !ansBtn.classList.contains('active')) switchTab(ansBtn);
+}
+
+function setFocusMode(on) {
+  const active = !!on;
+  if (active && activePanel !== 'questions') closeAllPanels();
+  const sb = document.getElementById('sidebar');
+  const ov = document.getElementById('sidebar-overlay');
+  if (sb && sb.classList.contains('open')) {
+    sb.classList.remove('open');
+    if (ov) ov.classList.remove('visible');
+    document.body.style.overflow = '';
+  }
+  document.body.classList.toggle('focus-mode', active);
+  if (active) {
+    const card = document.querySelector('.question-card.active');
+    if (card) ensureAnswerTab(card);
+  }
+  document.querySelectorAll('.focus-toggle-btn, .focus-launch-btn').forEach(btn => {
+    btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+  });
+  try { localStorage.setItem(HUB_KEY + '_focus', active ? '1' : '0'); } catch(e) {}
+  updateNavIndicator();
+}
+
+function toggleFocusMode() {
+  setFocusMode(!document.body.classList.contains('focus-mode'));
+}
+
 function selectQuestion(qid) {
   if (!qid) return;
   closeAllPanels();
@@ -2922,7 +3037,10 @@ function selectQuestion(qid) {
   document.querySelectorAll('.sidebar-item').forEach(s => s.classList.remove('active'));
   const card = document.querySelector('.question-card[data-qid="' + CSS.escape(qid) + '"]');
   const sb = document.querySelector('.sidebar-item[data-qid="' + CSS.escape(qid) + '"]');
-  if (card) card.classList.add('active');
+  if (card) {
+    card.classList.add('active');
+    if (document.body.classList.contains('focus-mode')) ensureAnswerTab(card);
+  }
   if (sb) {
     sb.classList.add('active');
     sb.scrollIntoView({ block: 'nearest' });
@@ -2959,7 +3077,10 @@ function updateNavIndicator() {
   const visible = getVisibleQids();
   const idx = visible.indexOf(currentQid);
   const pos = idx >= 0 ? idx + 1 : 1;
-  document.getElementById('nav-indicator').textContent = pos + ' / ' + visible.length;
+  const label = pos + ' / ' + visible.length;
+  document.getElementById('nav-indicator').textContent = label;
+  const fpos = document.getElementById('focus-nav-pos');
+  if (fpos) fpos.textContent = label;
   document.getElementById('prev-btn').disabled = (idx <= 0);
   document.getElementById('next-btn').disabled = (idx < 0 || idx >= visible.length - 1);
 }
@@ -3098,9 +3219,18 @@ function filterComparisons() {
 
 // ── KEYBOARD GUARD ───────────────────────────────────────────────────────────
 document.addEventListener('keydown', function(e) {
-  if (activePanel !== 'questions') return;
+  if (e.key === 'Escape') {
+    if (document.body.classList.contains('focus-mode')) { setFocusMode(false); return; }
+    const sb = document.getElementById('sidebar');
+    if (sb && sb.classList.contains('open')) { toggleSidebar(); return; }
+    if (activePanel !== 'questions') { closeAllPanels(); return; }
+    return;
+  }
   const tag = (e.target && e.target.tagName) || '';
-  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === 'f' || e.key === 'F') { toggleFocusMode(); return; }
+  if (e.key === 'd' || e.key === 'D') { toggleDark(); return; }
+  if (activePanel !== 'questions') return;
   if (e.code === 'ArrowRight') goToNextQuestion();
   if (e.code === 'ArrowLeft') goToPrevQuestion();
   if ((e.code === 'Enter' || e.code === 'Space') && e.target && e.target.classList && e.target.classList.contains('sidebar-item')) {
@@ -3139,6 +3269,7 @@ document.addEventListener('DOMContentLoaded', function() {
     selectQuestion(META[0].id);
   }
   syncDoneUI();
+  try { if (localStorage.getItem(HUB_KEY + '_focus') === '1') setFocusMode(true); } catch(e) {}
 });
 </script>
 </body>

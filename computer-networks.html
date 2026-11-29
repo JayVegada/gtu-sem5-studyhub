@@ -375,6 +375,67 @@ pre.code { margin: 12px 0; padding: 14px 16px; border-radius: var(--r-md); backg
   .toc-rail a { display: block; padding: 4px 0; color: var(--text-mut); text-decoration: none; line-height: 1.35; }
   .toc-rail a:hover { color: var(--primary); }
 }
+
+/* ── FOCUS MODE (DISTRACTION-FREE Q&A READER) ───────────────────────────── */
+.focus-toggle-btn {
+  background: var(--card); color: var(--text-pri); border: 1px solid var(--border);
+  border-radius: var(--r-sm); padding: 0 10px; min-height: 36px;
+  font: 600 12px var(--font-ui); cursor: pointer; touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.focus-toggle-btn:hover { background: var(--card-hi); border-color: var(--primary); }
+.focus-launch-btn { justify-content: space-between; }
+.focus-kbd {
+  font-size: 10.5px; padding: 1px 6px; border-radius: 4px;
+  background: var(--surface); border: 1px solid var(--border); color: var(--text-mut);
+}
+.focus-bar { display: none; }
+body.focus-mode .focus-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  position: sticky; top: 0; z-index: 60;
+  max-width: 760px; margin: 0 auto 14px;
+  padding: 8px 12px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md);
+  box-shadow: var(--shadow-flat);
+}
+.focus-bar-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.focus-pill {
+  font: 700 11px var(--font-ui); letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--primary); background: var(--pri-dim); border: 1px solid var(--pri-glow);
+  padding: 3px 8px; border-radius: var(--r-pill); white-space: nowrap;
+}
+.focus-pos { font-size: 12px; color: var(--text-sec); font-weight: 600; white-space: nowrap; }
+.focus-bar-actions { display: flex; align-items: center; gap: 4px; }
+.focus-bar .font-btn, .focus-bar .theme-toggle-btn { min-width: 36px; min-height: 36px; }
+.focus-exit-btn {
+  min-height: 36px; padding: 0 12px; margin-left: 4px;
+  background: var(--primary); color: var(--on-primary); border: 1px solid var(--primary);
+  border-radius: var(--r-sm); font: 600 12.5px var(--font-ui); cursor: pointer;
+  touch-action: manipulation; white-space: nowrap;
+}
+.focus-exit-btn:hover { opacity: 0.92; }
+.focus-exit-btn:focus-visible, .focus-toggle-btn:focus-visible { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--pri-dim); }
+
+body.focus-mode .mobile-topbar,
+body.focus-mode .progress-bar-wrap,
+body.focus-mode .sidebar,
+body.focus-mode .sidebar-overlay,
+body.focus-mode .toc-rail,
+body.focus-mode .hint-strip,
+body.focus-mode .qhead .qmeta,
+body.focus-mode .qhead .done-btn,
+body.focus-mode .tab-bar,
+body.focus-mode .tier-sep,
+body.focus-mode .tier-cut,
+body.focus-mode .keywords-section,
+body.focus-mode .marks-tips { display: none !important; }
+
+body.focus-mode .main-content { padding: 14px 14px 56px; }
+body.focus-mode .main-inner,
+body.focus-mode .main-inner.has-toc { display: block; max-width: 760px; margin: 0 auto; }
+body.focus-mode .qhead { padding: 20px 22px 10px; border-bottom: 1px solid var(--border-lo); }
+body.focus-mode .question-title { margin: 0; }
+body.focus-mode .tab-content { padding: 20px 22px 24px; }
 </style>
 </head>
 <body>
@@ -384,6 +445,7 @@ pre.code { margin: 12px 0; padding: 14px 16px; border-radius: var(--r-md); backg
 <button aria-label="Open menu" class="hamburger-btn" onclick="toggleSidebar()" style="touch-action:manipulation">☰</button>
 <span class="topbar-title">CN Study Hub</span>
 <div class="topbar-actions">
+<button aria-label="Toggle focus mode" aria-pressed="false" class="focus-toggle-btn" onclick="toggleFocusMode()" style="touch-action:manipulation" title="Focus Mode (F)" type="button">Focus</button>
 <button aria-label="Decrease font size" class="font-btn" onclick="adjustFontSize(-1)" style="touch-action:manipulation">A−</button>
 <button aria-label="Increase font size" class="font-btn" onclick="adjustFontSize(1)" style="touch-action:manipulation">A+</button>
 <button aria-label="Switch theme" class="theme-toggle-btn" id="theme-btn" onclick="toggleDark()" style="touch-action:manipulation">☀️</button>
@@ -405,6 +467,7 @@ pre.code { margin: 12px 0; padding: 14px 16px; border-radius: var(--r-md); backg
 <button class="hub-nav-link active" data-panel="questions" onclick="showPanel('questions')">📚 All Questions (43)</button>
 <button class="hub-nav-link" data-panel="comparison" onclick="showPanel('comparison')">⚖️ Comparison Hub</button>
 <button class="hub-nav-link" data-panel="practice" onclick="showPanel('practice')">🔢 Practice Numericals</button>
+<button aria-pressed="false" class="hub-nav-link focus-launch-btn" onclick="toggleFocusMode()" title="Distraction-free Q&amp;A reader (F)" type="button"><span>📖 Focus Mode</span><span class="mono focus-kbd">F</span></button>
 </div>
 <div class="sb-tools">
 <input aria-label="Search questions" class="search-box" id="search-input" placeholder="Search topic or keyword" type="search"/>
@@ -419,6 +482,18 @@ pre.code { margin: 12px 0; padding: 14px 16px; border-radius: var(--r-md); backg
 
 <div class="sidebar-group">HIGH — Units 4 &amp; 5 New Syllabus (9)</div><div class="sidebar-item" data-new="1" data-pair="P1" data-priority="HIGH" data-qid="q036-5g" onclick="selectQuestion('q036-5g')" role="button" style="touch-action:manipulation" tabindex="0"><span class="si-num mono">01</span><span class="si-title">5G core architecture (SBA) &amp; network slicing</span><span class="badge badge-high" role="status">HIGH</span><span aria-hidden="true" class="si-done"></span></div><div class="sidebar-item" data-new="1" data-pair="P1" data-priority="HIGH" data-qid="q037-mqtt-coap" onclick="selectQuestion('q037-mqtt-coap')" role="button" style="touch-action:manipulation" tabindex="0"><span class="si-num mono">02</span><span class="si-title">IoT protocols: MQTT vs CoAP</span><span class="badge badge-high" role="status">HIGH</span><span aria-hidden="true" class="si-done"></span></div><div class="sidebar-item" data-new="1" data-pair="P3" data-priority="HIGH" data-qid="q033-sdn" onclick="selectQuestion('q033-sdn')" role="button" style="touch-action:manipulation" tabindex="0"><span class="si-num mono">03</span><span class="si-title">Software-Defined Networking (SDN) &amp; OpenFlow</span><span class="badge badge-high" role="status">HIGH</span><span aria-hidden="true" class="si-done"></span></div><div class="sidebar-item" data-new="1" data-pair="P3" data-priority="HIGH" data-qid="q031-vpn-tls" onclick="selectQuestion('q031-vpn-tls')" role="button" style="touch-action:manipulation" tabindex="0"><span class="si-num mono">04</span><span class="si-title">VPN technology, IPsec/TLS &amp; HTTPS</span><span class="badge badge-high" role="status">HIGH</span><span aria-hidden="true" class="si-done"></span></div><div class="sidebar-item" data-new="1" data-pair="P4" data-priority="HIGH" data-qid="q034-zerotrust-ai" onclick="selectQuestion('q034-zerotrust-ai')" role="button" style="touch-action:manipulation" tabindex="0"><span class="si-num mono">05</span><span class="si-title">AI-driven network monitoring &amp; Zero-Trust (ZTA)</span><span class="badge badge-high" role="status">HIGH</span><span aria-hidden="true" class="si-done"></span></div><div class="sidebar-item" data-new="1" data-pair="P4" data-priority="HIGH" data-qid="q030-firewall-ids" onclick="selectQuestion('q030-firewall-ids')" role="button" style="touch-action:manipulation" tabindex="0"><span class="si-num mono">06</span><span class="si-title">Firewalls (NGFW/Stateful) &amp; IDS / IPS</span><span class="badge badge-high" role="status">HIGH</span><span aria-hidden="true" class="si-done"></span></div><div class="sidebar-item" data-new="1" data-pair="P4" data-priority="HIGH" data-qid="q032-crypto" onclick="selectQuestion('q032-crypto')" role="button" style="touch-action:manipulation" tabindex="0"><span class="si-num mono">07</span><span class="si-title">Cryptography basics (AES/RSA, PKI, TLS)</span><span class="badge badge-high" role="status">HIGH</span><span aria-hidden="true" class="si-done"></span></div><div class="sidebar-item" data-new="1" data-pair="P2" data-priority="HIGH" data-qid="q038-cloud-virt" onclick="selectQuestion('q038-cloud-virt')" role="button" style="touch-action:manipulation" tabindex="0"><span class="si-num mono">08</span><span class="si-title">Cloud, virtualization (VPC/NFV) &amp; container networking</span><span class="badge badge-high" role="status">HIGH</span><span aria-hidden="true" class="si-done"></span></div><div class="sidebar-item" data-new="1" data-pair="P2" data-priority="HIGH" data-qid="q035-wifi-bluetooth" onclick="selectQuestion('q035-wifi-bluetooth')" role="button" style="touch-action:manipulation" tabindex="0"><span class="si-num mono">09</span><span class="si-title">Wi-Fi standards (802.11, CSMA/CA) &amp; Bluetooth</span><span class="badge badge-high" role="status">HIGH</span><span aria-hidden="true" class="si-done"></span></div><div class="sidebar-group">HIGH — Core PYQ Champions (17)</div><div class="sidebar-item" data-new="0" data-pair="P6" data-priority="HIGH" data-qid="q004-dns" onclick="selectQuestion('q004-dns')" role="button" style="touch-action:manipulation" tabindex="0"><span class="si-num mono">10</span><span class="si-title">DNS hierarchy, resolution &amp; message format</span><span class="badge badge-high" role="status">HIGH</span><span aria-hidden="true" class="si-done"></span></div><div class="sidebar-item" data-new="0" data-pair="" data-priority="HIGH" data-qid="q002-http" onclick="selectQuestion('q002-http')" role="button" style="touch-action:manipulation" tabindex="0"><span class="si-num mono">11</span><span class="si-title">HTTP / HTTPS &amp; persistent vs non-persistent</span><span class="badge badge-high" role="status">HIGH</span><span aria-hidden="true" class="si-done"></span></div><div class="sidebar-item" data-new="0" data-pair="P5" data-priority="HIGH" data-qid="q005-crc-parity" onclick="selectQuestion('q005-crc-parity')" role="button" style="touch-action:manipulation" tabindex="0"><span class="si-num mono">12</span><span class="si-title">Error detection &amp; correction (CRC, LRC, Parity, Hamming)</span><span class="badge badge-high" role="status">HIGH</span><span aria-hidden="true" class="si-done"></span></div><div class="sidebar-item" data-new="0" data-pair="P5" data-priority="HIGH" data-qid="q008-ip-addressing" onclick="selectQuestion('q008-ip-addressing')" role="button" style="touch-action:manipulation" tabindex="0"><span class="si-num mono">13</span><span class="si-title">IPv4/IPv6, subnetting &amp; CIDR numericals</span><span class="badge badge-high" role="status">HIGH</span><span aria-hidden="true" class="si-done"></span></div><div class="sidebar-item" data-new="0" data-pair="P6" data-priority="HIGH" data-qid="q010-tcp-segment" onclick="selectQuestion('q010-tcp-segment')" role="button" style="touch-action:manipulation" tabindex="0"><span class="si-num mono">14</span><span class="si-title">TCP segment structure &amp; RTT estimation</span><span class="badge badge-high" role="status">HIGH</span><span aria-hidden="true" class="si-done"></span></div><div class="sidebar-item" data-new="0" data-pair="" data-priority="HIGH" data-qid="q006-udp" onclick="selectQuestion('q006-udp')" role="button" style="touch-action:manipulation" tabindex="0"><span class="si-num mono">15</span><span class="si-title">TCP vs UDP, UDP header &amp; applications</span><span class="badge badge-high" role="status">HIGH</span><span aria-hidden="true" class="si-done"></span></div><div class="sidebar-item" data-new="0" data-pair="P6" data-priority="HIGH" data-qid="q009-tcp-congestion" onclick="selectQuestion('q009-tcp-congestion')" role="button" style="touch-action:manipulation" tabindex="0"><span class="si-num mono">16</span><span class="si-title">TCP congestion control, flow control &amp; Leaky Bucket</span><span class="badge badge-high" role="status">HIGH</span><span aria-hidden="true" class="si-done"></span></div><div class="sidebar-item" data-new="0" data-pair="" data-priority="HIGH" data-qid="q017-aloha" onclick="selectQuestion('q017-aloha')" role="button" style="touch-action:manipulation" tabindex="0"><span class="si-num mono">17</span><span class="si-title">MAC: Pure ALOHA vs Slotted ALOHA</span><span class="badge badge-high" role="status">HIGH</span><span aria-hidden="true" class="si-done"></span></div><div class="sidebar-item" data-new="0" data-pair="" data-priority="HIGH" data-qid="q011-csma-cd" onclick="selectQuestion('q011-csma-cd')" role="button" style="touch-action:manipulation" tabindex="0"><span class="si-num mono">18</span><span class="si-title">MAC: CSMA &amp; CSMA/CD protocol</span><span class="badge badge-high" role="status">HIGH</span><span aria-hidden="true" class="si-done"></span></div><div class="sidebar-item" data-new="0" data-pair="" data-priority="HIGH" data-qid="q003-arq" onclick="selectQuestion('q003-arq')" role="button" style="touch-action:manipulation" tabindex="0"><span class="si-num mono">19</span><span class="si-title">Sliding window ARQ: Stop-and-Wait, GBN &amp; SR</span><span class="badge badge-high" role="status">HIGH</span><span aria-hidden="true" class="si-done"></span></div><div class="sidebar-item" data-new="0" data-pair="P5" data-priority="HIGH" data-qid="q001-dv-ls" onclick="selectQuestion('q001-dv-ls')" role="button" style="touch-action:manipulation" tabindex="0"><span class="si-num mono">20</span><span class="si-title">Routing algorithms: Distance Vector, Link State &amp; count-to-inf</span><span class="badge badge-high" role="status">HIGH</span><span aria-hidden="true" class="si-done"></span></div><div class="sidebar-item" data-new="1" data-pair="P5" data-priority="HIGH" data-qid="q016-hierarchical" onclick="selectQuestion('q016-hierarchical')" role="button" style="touch-action:manipulation" tabindex="0"><span class="si-num mono">21</span><span class="si-title">Hierarchical routing, hop count &amp; RIP / OSPF / BGP</span><span class="badge badge-high" role="status">HIGH</span><span aria-hidden="true" class="si-done"></span></div><div class="sidebar-item" data-new="0" data-pair="" data-priority="HIGH" data-qid="q014-email" onclick="selectQuestion('q014-email')" role="button" style="touch-action:manipulation" tabindex="0"><span class="si-num mono">22</span><span class="si-title">Email architecture: SMTP, POP3 vs IMAP</span><span class="badge badge-high" role="status">HIGH</span><span aria-hidden="true" class="si-done"></span></div><div class="sidebar-item" data-new="0" data-pair="" data-priority="HIGH" data-qid="q007-ports-mux" onclick="selectQuestion('q007-ports-mux')" role="button" style="touch-action:manipulation" tabindex="0"><span class="si-num mono">23</span><span class="si-title">Transport multiplexing, demultiplexing &amp; ports</span><span class="badge badge-high" role="status">HIGH</span><span aria-hidden="true" class="si-done"></span></div><div class="sidebar-item" data-new="0" data-pair="" data-priority="HIGH" data-qid="q018-devices" onclick="selectQuestion('q018-devices')" role="button" style="touch-action:manipulation" tabindex="0"><span class="si-num mono">24</span><span class="si-title">Networking devices (Repeater to Gateway, OSI layers)</span><span class="badge badge-high" role="status">HIGH</span><span aria-hidden="true" class="si-done"></span></div><div class="sidebar-item" data-new="0" data-pair="" data-priority="HIGH" data-qid="q015-osi-tcpip" onclick="selectQuestion('q015-osi-tcpip')" role="button" style="touch-action:manipulation" tabindex="0"><span class="si-num mono">25</span><span class="si-title">OSI Reference Model vs TCP/IP Model</span><span class="badge badge-high" role="status">HIGH</span><span aria-hidden="true" class="si-done"></span></div><div class="sidebar-item" data-new="0" data-pair="" data-priority="HIGH" data-qid="q028-circuit-packet" onclick="selectQuestion('q028-circuit-packet')" role="button" style="touch-action:manipulation" tabindex="0"><span class="si-num mono">26</span><span class="si-title">Switching techniques: Circuit, Packet &amp; Message</span><span class="badge badge-high" role="status">HIGH</span><span aria-hidden="true" class="si-done"></span></div><div class="sidebar-group">MEDIUM — Syllabus &amp; IMP Topics (15)</div><div class="sidebar-item" data-new="0" data-pair="" data-priority="MEDIUM" data-qid="q020-topologies" onclick="selectQuestion('q020-topologies')" role="button" style="touch-action:manipulation" tabindex="0"><span class="si-num mono">27</span><span class="si-title">Network topologies (Bus, Ring, Star, Mesh, Tree, Hybrid)</span><span class="badge badge-medium" role="status">MED</span><span aria-hidden="true" class="si-done"></span></div><div class="sidebar-item" data-new="0" data-pair="" data-priority="MEDIUM" data-qid="q039-wild-ethernet" onclick="selectQuestion('q039-wild-ethernet')" role="button" style="touch-action:manipulation" tabindex="0"><span class="si-num mono">28</span><span class="si-title">IEEE 802.3 Ethernet frame &amp; LAN standards</span><span class="badge badge-medium" role="status">MED</span><span aria-hidden="true" class="si-done"></span></div><div class="sidebar-item" data-new="0" data-pair="" data-priority="MEDIUM" data-qid="q042-lan-man-wan" onclick="selectQuestion('q042-lan-man-wan')" role="button" style="touch-action:manipulation" tabindex="0"><span class="si-num mono">29</span><span class="si-title">LAN, MAN, WAN &amp; Client-Server architecture</span><span class="badge badge-medium" role="status">MED</span><span aria-hidden="true" class="si-done"></span></div><div class="sidebar-item" data-new="0" data-pair="" data-priority="MEDIUM" data-qid="q019-socket-calls" onclick="selectQuestion('q019-socket-calls')" role="button" style="touch-action:manipulation" tabindex="0"><span class="si-num mono">30</span><span class="si-title">Socket programming system calls &amp; ports</span><span class="badge badge-medium" role="status">MED</span><span aria-hidden="true" class="si-done"></span></div><div class="sidebar-item" data-new="0" data-pair="" data-priority="MEDIUM" data-qid="q013-multicast" onclick="selectQuestion('q013-multicast')" role="button" style="touch-action:manipulation" tabindex="0"><span class="si-num mono">31</span><span class="si-title">Unicast, multicast &amp; broadcast addressing</span><span class="badge badge-medium" role="status">MED</span><span aria-hidden="true" class="si-done"></span></div><div class="sidebar-item" data-new="0" data-pair="P6" data-priority="MEDIUM" data-qid="q023-tcp-connection" onclick="selectQuestion('q023-tcp-connection')" role="button" style="touch-action:manipulation" tabindex="0"><span class="si-num mono">32</span><span class="si-title">TCP 3-way handshake &amp; connection-oriented vs connectionless</span><span class="badge badge-medium" role="status">MED</span><span aria-hidden="true" class="si-done"></span></div><div class="sidebar-item" data-new="0" data-pair="" data-priority="MEDIUM" data-qid="q022-vc-datagram" onclick="selectQuestion('q022-vc-datagram')" role="button" style="touch-action:manipulation" tabindex="0"><span class="si-num mono">33</span><span class="si-title">Virtual-circuit vs datagram networks</span><span class="badge badge-medium" role="status">MED</span><span aria-hidden="true" class="si-done"></span></div><div class="sidebar-item" data-new="0" data-pair="" data-priority="MEDIUM" data-qid="q024-ipv4-frag" onclick="selectQuestion('q024-ipv4-frag')" role="button" style="touch-action:manipulation" tabindex="0"><span class="si-num mono">34</span><span class="si-title">IPv4 datagram header &amp; fragmentation</span><span class="badge badge-medium" role="status">MED</span><span aria-hidden="true" class="si-done"></span></div><div class="sidebar-item" data-new="0" data-pair="" data-priority="MEDIUM" data-qid="q029-framing" onclick="selectQuestion('q029-framing')" role="button" style="touch-action:manipulation" tabindex="0"><span class="si-num mono">35</span><span class="si-title">Framing: Character count, Byte &amp; Bit stuffing</span><span class="badge badge-medium" role="status">MED</span><span aria-hidden="true" class="si-done"></span></div><div class="sidebar-item" data-new="0" data-pair="" data-priority="MEDIUM" data-qid="q027-vlan" onclick="selectQuestion('q027-vlan')" role="button" style="touch-action:manipulation" tabindex="0"><span class="si-num mono">36</span><span class="si-title">VLANs (802.1Q tagging) &amp; advantages</span><span class="badge badge-medium" role="status">MED</span><span aria-hidden="true" class="si-done"></span></div><div class="sidebar-item" data-new="1" data-pair="" data-priority="MEDIUM" data-qid="q040-wild-media" onclick="selectQuestion('q040-wild-media')" role="button" style="touch-action:manipulation" tabindex="0"><span class="si-num mono">37</span><span class="si-title">Transmission media: Guided vs Unguided</span><span class="badge badge-medium" role="status">MED</span><span aria-hidden="true" class="si-done"></span></div><div class="sidebar-item" data-new="1" data-pair="" data-priority="MEDIUM" data-qid="q041-wild-ftp-rest" onclick="selectQuestion('q041-wild-ftp-rest')" role="button" style="touch-action:manipulation" tabindex="0"><span class="si-num mono">38</span><span class="si-title">FTP (Active vs Passive) &amp; REST APIs</span><span class="badge badge-medium" role="status">MED</span><span aria-hidden="true" class="si-done"></span></div><div class="sidebar-item" data-new="0" data-pair="" data-priority="MEDIUM" data-qid="q043-encapsulation" onclick="selectQuestion('q043-encapsulation')" role="button" style="touch-action:manipulation" tabindex="0"><span class="si-num mono">39</span><span class="si-title">Encapsulation: Frame, Packet &amp; Segment</span><span class="badge badge-medium" role="status">MED</span><span aria-hidden="true" class="si-done"></span></div><div class="sidebar-item" data-new="0" data-pair="" data-priority="MEDIUM" data-qid="q044-checksum" onclick="selectQuestion('q044-checksum')" role="button" style="touch-action:manipulation" tabindex="0"><span class="si-num mono">40</span><span class="si-title">1's complement UDP / Internet Checksum (numerical)</span><span class="badge badge-medium" role="status">MED</span><span aria-hidden="true" class="si-done"></span></div><div class="sidebar-item" data-new="0" data-pair="" data-priority="MEDIUM" data-qid="q045-ipv6-header" onclick="selectQuestion('q045-ipv6-header')" role="button" style="touch-action:manipulation" tabindex="0"><span class="si-num mono">41</span><span class="si-title">IPv6 datagram header format</span><span class="badge badge-medium" role="status">MED</span><span aria-hidden="true" class="si-done"></span></div><div class="sidebar-group">LOW — Wild Card Buffer (2)</div><div class="sidebar-item" data-new="0" data-pair="" data-priority="LOW" data-qid="q021-nat-arp" onclick="selectQuestion('q021-nat-arp')" role="button" style="touch-action:manipulation" tabindex="0"><span class="si-num mono">42</span><span class="si-title">Wild card: NAT, ARP &amp; physical vs logical addresses</span><span class="badge badge-low" role="status">LOW</span><span aria-hidden="true" class="si-done"></span></div><div class="sidebar-item" data-new="0" data-pair="" data-priority="LOW" data-qid="q025-controlled-access" onclick="selectQuestion('q025-controlled-access')" role="button" style="touch-action:manipulation" tabindex="0"><span class="si-num mono">43</span><span class="si-title">Wild card: Taking-turns MAC (Polling, Token Passing) &amp; Bit-Map</span><span class="badge badge-low" role="status">LOW</span><span aria-hidden="true" class="si-done"></span></div><div class="sidebar-foot">Built for GTU students, by a GTU student | Jay Vegada | Pirate045</div></aside>
 <main class="main-content" id="main-content">
+<div aria-label="Focus mode controls" class="focus-bar" id="focus-bar" role="region">
+<div class="focus-bar-left">
+<span class="focus-pill">Focus Mode</span>
+<span class="mono focus-pos" id="focus-nav-pos">1 / 43</span>
+</div>
+<div class="focus-bar-actions">
+<button aria-label="Decrease font size" class="font-btn" onclick="adjustFontSize(-1)" style="touch-action:manipulation" type="button">A−</button>
+<button aria-label="Increase font size" class="font-btn" onclick="adjustFontSize(1)" style="touch-action:manipulation" type="button">A+</button>
+<button aria-label="Switch theme" class="theme-toggle-btn" onclick="toggleDark()" style="touch-action:manipulation" type="button">☀️</button>
+<button aria-label="Exit focus mode" class="focus-exit-btn" onclick="setFocusMode(false)" style="touch-action:manipulation" type="button">Exit Focus</button>
+</div>
+</div>
 <div class="main-inner">
 <div class="hint-strip"><b>How to use:</b> each answer is written once at full depth. Open <b>"If asked for N marks"</b> at the bottom to see the exact subset to write. Q1-Q3 are 3 + 4 + 7 marks; Q4/Q5 split 14 marks as (a)+(b), for example 9+5, 10+4 or 7+7, so prepare both members of a pair.</div>
 <div id="main-question-view">
@@ -860,6 +935,31 @@ function buildTocRail(card){
   inner.classList.add('has-toc');
 }
 
+// ── FOCUS MODE ──────────────────────────────────────────────────────────
+function ensureAnswerTab(card){
+  if(!card)return;
+  var ansBtn=card.querySelector('.tab[data-tab="answer"]');
+  if(ansBtn&&!ansBtn.classList.contains('active'))switchTab(ansBtn);
+}
+function setFocusMode(on){
+  var active=!!on;
+  if(active&&activePanel!=='questions')showPanel('questions');
+  closeSidebar();
+  document.body.classList.toggle('focus-mode',active);
+  if(active){
+    var card=document.querySelector('.question-card.active');
+    if(card)ensureAnswerTab(card);
+  }
+  document.querySelectorAll('.focus-toggle-btn,.focus-launch-btn').forEach(function(b){
+    b.setAttribute('aria-pressed',active?'true':'false');
+  });
+  try{localStorage.setItem('cn_hub_focus',active?'1':'0');}catch(e){}
+  updateNav();
+}
+function toggleFocusMode(){
+  setFocusMode(!document.body.classList.contains('focus-mode'));
+}
+
 // ── QUESTIONS ───────────────────────────────────────────────────────────
 function selectQuestion(qid){
   if(activePanel!=='questions')showPanel('questions');
@@ -868,6 +968,7 @@ function selectQuestion(qid){
   if(!card)return;
   document.querySelectorAll('.question-card').forEach(function(c){c.classList.remove('active');});
   card.classList.add('active');
+  if(document.body.classList.contains('focus-mode'))ensureAnswerTab(card);
   allItems().forEach(function(i){i.classList.toggle('active',i.getAttribute('data-qid')===qid);});
   currentQid=qid;
   try{localStorage.setItem('cn_hub_last',qid);}catch(e){}
@@ -879,8 +980,11 @@ function selectQuestion(qid){
 function updateNav(){
   var vis=visibleItems();
   var idx=vis.findIndex(function(i){return i.getAttribute('data-qid')===currentQid;});
+  var label=(idx>=0?(idx+1):'-')+' / '+vis.length;
   var ind=document.getElementById('nav-indicator');
-  if(ind)ind.textContent=(idx>=0?(idx+1):'-')+' / '+vis.length;
+  if(ind)ind.textContent=label;
+  var fpos=document.getElementById('focus-nav-pos');
+  if(fpos)fpos.textContent=label;
   document.getElementById('prev-btn').disabled=(idx<=0);
   document.getElementById('next-btn').disabled=(idx<0||idx>=vis.length-1);
 }
@@ -1022,9 +1126,13 @@ function buildPracticeHub(){
 
 // ── KEYBOARD ────────────────────────────────────────────────────────────
 document.addEventListener('keydown',function(e){
-  if(e.key==='Escape'){closeSidebar();if(activePanel!=='questions')showPanel('questions');return;}
+  if(e.key==='Escape'){
+    if(document.body.classList.contains('focus-mode')){setFocusMode(false);return;}
+    closeSidebar();if(activePanel!=='questions')showPanel('questions');return;
+  }
   var t=(e.target&&e.target.tagName)||'';
-  if(t==='INPUT'||t==='TEXTAREA')return;
+  if(t==='INPUT'||t==='TEXTAREA'||t==='SELECT'||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key==='f'||e.key==='F'){toggleFocusMode();return;}
   if(e.key==='d'||e.key==='D'){toggleDark();return;}
   if(activePanel!=='questions')return;
   if(e.code==='ArrowRight')goToNextQuestion();
@@ -1056,6 +1164,7 @@ document.addEventListener('DOMContentLoaded',function(){
   }
   if(!start||!document.querySelector('.question-card[data-qid="'+CSS.escape(start)+'"]')){start=allItems()[0].getAttribute('data-qid');}
   selectQuestion(start);
+  try{if(localStorage.getItem('cn_hub_focus')==='1')setFocusMode(true);}catch(e){}
 });
 </script>
 </body>
