@@ -610,12 +610,12 @@ tbody tr:nth-child(even) { background: rgba(128, 128, 128, 0.04); }
 .focus-bar { display: none; }
 body.focus-mode .focus-bar {
   display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-  position: sticky; top: 0; z-index: 60;
   max-width: 760px; margin: 0 auto 14px;
   padding: 8px 12px;
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md);
   box-shadow: var(--shadow-flat);
 }
+#main-content:focus { outline: none; }
 .focus-bar-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .focus-pill {
   font: 700 11px var(--font-ui); letter-spacing: 0.06em; text-transform: uppercase;
@@ -770,7 +770,7 @@ body.focus-mode .tab-content { padding: 20px 22px 24px; }
       </div>
     </aside>
 
-    <main class="main-content" id="main-content">
+    <main class="main-content" id="main-content" tabindex="-1">
       <div class="focus-bar" id="focus-bar" role="region" aria-label="Focus mode controls">
         <div class="focus-bar-left">
           <span class="focus-pill">Focus Mode</span>
@@ -3023,6 +3023,10 @@ function setFocusMode(on) {
   });
   try { localStorage.setItem(HUB_KEY + '_focus', active ? '1' : '0'); } catch(e) {}
   updateNavIndicator();
+  const mc = document.getElementById('main-content');
+  if (mc && (!document.activeElement || !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName))) {
+    try { mc.focus({ preventScroll: true }); } catch(e) {}
+  }
 }
 
 function toggleFocusMode() {
@@ -3048,7 +3052,13 @@ function selectQuestion(qid) {
   try { localStorage.setItem(HUB_KEY + '_last', qid); } catch(e) {}
   updateNavIndicator();
   buildTocRail(card);
-  document.getElementById('main-content').scrollTop = 0;
+  const mc = document.getElementById('main-content');
+  if (mc) {
+    mc.scrollTop = 0;
+    if (!document.activeElement || !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
+      try { mc.focus({ preventScroll: true }); } catch(e) {}
+    }
+  }
   if (window.innerWidth < 1024 && document.getElementById('sidebar').classList.contains('open')) toggleSidebar();
 }
 
@@ -3233,6 +3243,14 @@ document.addEventListener('keydown', function(e) {
   if (activePanel !== 'questions') return;
   if (e.code === 'ArrowRight') goToNextQuestion();
   if (e.code === 'ArrowLeft') goToPrevQuestion();
+  if (e.code === 'ArrowDown' || e.code === 'ArrowUp') {
+    const mc = document.getElementById('main-content');
+    if (mc && document.activeElement !== mc) {
+      e.preventDefault();
+      mc.scrollBy(0, e.code === 'ArrowDown' ? 80 : -80);
+      try { mc.focus({ preventScroll: true }); } catch(err) {}
+    }
+  }
   if ((e.code === 'Enter' || e.code === 'Space') && e.target && e.target.classList && e.target.classList.contains('sidebar-item')) {
     e.preventDefault();
     e.target.click();
