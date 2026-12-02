@@ -288,7 +288,8 @@ body {
   background: var(--card); color: var(--text-pri); font-size: 12px; font-weight: 600;
   cursor: pointer; touch-action: manipulation; text-align: center;
 }
-.hub-launch-btn.active { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+.hub-launch-btn.active, .hub-launch-btn.active:hover { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+.hub-launch-btn.active:hover { filter: brightness(0.92); }
 
 .search-input {
   width: 100%; padding: 8px 12px; border-radius: var(--r-md);
@@ -301,7 +302,8 @@ body {
   background: var(--card); color: var(--text-sec); font-size: 11px; font-weight: 600;
   cursor: pointer; touch-action: manipulation;
 }
-.filter-btn.active { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+.filter-btn.active, .filter-btn.active:hover { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+.filter-btn.active:hover { filter: brightness(0.92); }
 .unit-select {
   width: 100%; padding: 8px 12px; border-radius: var(--r-sm); border: 1px solid var(--border);
   background: var(--card); color: var(--text-pri); font-size: 12px; font-family: var(--font-ui);
@@ -408,7 +410,8 @@ h4 { font-family: var(--font-body); font-weight: 700; font-size: 1.15rem; margin
   background: var(--card-hi); color: var(--text-sec); font-size: 12px; font-weight: 600;
   cursor: pointer; touch-action: manipulation;
 }
-.done-toggle-btn.is-done { background: var(--success); color: #ffffff; border-color: var(--success); }
+.done-toggle-btn.is-done, .done-toggle-btn.is-done:hover { background: var(--success); color: #ffffff; border-color: var(--success); }
+.done-toggle-btn.is-done:hover { filter: brightness(0.92); }
 
 /* ── TAB BAR ─────────────────────────────────────────────────────────────── */
 .tab-bar {
@@ -566,12 +569,22 @@ tbody tr:nth-child(even) { background: rgba(128, 128, 128, 0.04); }
 .reveal-btn {
   width: 100%; min-height: 48px; font-size: 15px; border-radius: var(--r-md);
   margin-top: 8px; touch-action: manipulation; background: var(--primary);
-  color: var(--on-primary); font-weight: 700; border: none; cursor: pointer;
+  color: var(--on-primary); font-weight: 700; border: 1px solid var(--primary); cursor: pointer;
+}
+.reveal-btn:hover, .reveal-btn.interactive:hover {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+  filter: brightness(0.92);
 }
 .try-again-btn {
   width: 100%; min-height: 44px; font-size: 14px; border-radius: var(--r-md);
   background: var(--card-hi); color: var(--text-pri); border: 1px solid var(--border);
   font-weight: 600; cursor: pointer; touch-action: manipulation;
+}
+.try-again-btn:hover, .try-again-btn.interactive:hover {
+  background: var(--surface);
+  color: var(--text-pri);
 }
 .practice-drill-card { display: none; }
 .practice-drill-card.active { display: block; }
