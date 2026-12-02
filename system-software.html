@@ -578,13 +578,16 @@ tbody tr:nth-child(even) { background: rgba(128, 128, 128, 0.04); }
 .practice-panel-content { padding-bottom: 80px; }
 .practice-nav {
   position: fixed; bottom: 0; left: 0; right: 0;
-  display: flex; justify-content: space-between; align-items: center;
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
   padding: 12px 20px; padding-bottom: max(12px, env(safe-area-inset-bottom));
   background: var(--surface); border-top: 1px solid var(--border); z-index: 200;
 }
-@media (min-width: 1024px) {
-  .practice-nav { position: static; border-top: none; padding: 16px 0 0; background: transparent; }
-  .practice-panel-content { padding-bottom: 0; }
+@media (min-width: 768px) {
+  .practice-nav {
+    position: static; margin-top: 16px; padding: 12px 16px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md);
+  }
+  .practice-panel-content { padding-bottom: 24px; }
 }
 
 /* ── FOCUS MODE (DISTRACTION-FREE Q&A READER) ────────────────────────────── */
@@ -3718,9 +3721,9 @@ F -&gt; id</pre>
   </div>
 </div></div></div>
         <div class="practice-nav">
-          <button type="button" class="nav-btn interactive" onclick="stepDrill(-1)">← Prev Drill</button>
+          <button type="button" class="nav-btn interactive" id="prev-drill-btn" onclick="stepDrill(-1)">← Prev Drill</button>
           <span class="mono" id="drill-indicator">1 / 10</span>
-          <button type="button" class="nav-btn interactive" onclick="stepDrill(1)">Next Drill →</button>
+          <button type="button" class="nav-btn interactive" id="next-drill-btn" onclick="stepDrill(1)">Next Drill →</button>
         </div>
       </section>
     </main>
@@ -3806,6 +3809,9 @@ function openPracticeMode() {
   document.getElementById('practice-mode').classList.add('active');
   document.getElementById('btn-practice-mode').classList.add('active');
   document.getElementById('btn-comp-hub').classList.remove('active');
+  stepDrill(0);
+  const mc = document.getElementById('main-content');
+  if (mc) mc.scrollTop = 0;
   if (window.innerWidth < 1024 && document.getElementById('sidebar').classList.contains('open')) toggleSidebar();
 }
 
@@ -3980,7 +3986,16 @@ function stepDrill(delta) {
   if (!cards.length) return;
   drillIdx = Math.max(0, Math.min(cards.length - 1, drillIdx + delta));
   cards.forEach((c, i) => c.classList.toggle('active', i === drillIdx));
-  document.getElementById('drill-indicator').textContent = (drillIdx + 1) + ' / ' + cards.length;
+  const ind = document.getElementById('drill-indicator');
+  if (ind) ind.textContent = (drillIdx + 1) + ' / ' + cards.length;
+  const prevBtn = document.getElementById('prev-drill-btn');
+  const nextBtn = document.getElementById('next-drill-btn');
+  if (prevBtn) prevBtn.disabled = (drillIdx <= 0);
+  if (nextBtn) nextBtn.disabled = (drillIdx >= cards.length - 1);
+  if (delta !== 0) {
+    const mc = document.getElementById('main-content');
+    if (mc) mc.scrollTop = 0;
+  }
 }
 
 // ── DONE STATE + PROGRESS BAR ────────────────────────────────────────────────
@@ -4057,6 +4072,11 @@ document.addEventListener('keydown', function(e) {
   if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.key === 'f' || e.key === 'F') { toggleFocusMode(); return; }
   if (e.key === 'd' || e.key === 'D') { toggleDark(); return; }
+  if (activePanel === 'practice-mode') {
+    if (e.code === 'ArrowRight') stepDrill(1);
+    if (e.code === 'ArrowLeft') stepDrill(-1);
+    return;
+  }
   if (activePanel !== 'questions') return;
   if (e.code === 'ArrowRight') goToNextQuestion();
   if (e.code === 'ArrowLeft') goToPrevQuestion();
@@ -4104,6 +4124,7 @@ document.addEventListener('DOMContentLoaded', function() {
     selectQuestion(META[0].id);
   }
   syncDoneUI();
+  stepDrill(0);
   try { if (localStorage.getItem(HUB_KEY + '_focus') === '1') setFocusMode(true); } catch(e) {}
 });
 </script>
