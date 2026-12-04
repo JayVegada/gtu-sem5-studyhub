@@ -12,12 +12,12 @@ Interactive, self-contained exam preparation hubs for **Gujarat Technological Un
 | :--- | :--- | :--- | :---: | :--- |
 | `BE05000171` | Computer Networks | [computer-networks.html](https://jayvegada.github.io/gtu-sem5-studyhub/computer-networks.html) | 43 | 51 SVG diagrams, Comparison Hub, 4 practice sets |
 | `BE05000261` | System Software | [system-software.html](https://jayvegada.github.io/gtu-sem5-studyhub/system-software.html) | 45 | 9 units, 12 comparisons, 10 practice sets |
-| `BE05000231` | Python for Data Science | [python-data-science.html](https://jayvegada.github.io/gtu-sem5-studyhub/python-data-science.html) | 19 | 7 units, 9 comparisons, 6 practice sets |
+| `BE05000231` | Python for Data Science | [python-data-science.html](https://jayvegada.github.io/gtu-sem5-studyhub/python-data-science.html) | 40 | 7 units, 15 comparisons, 6 practice sets |
 | `BE05000481` | Project Management | [project-management.html](https://jayvegada.github.io/gtu-sem5-studyhub/project-management.html) | 16 | 5 units, 9 comparisons, 5 practice sets |
 | `BE05000551` | Microprocessor and Interfacing | [microprocessor-interfacing.html](https://jayvegada.github.io/gtu-sem5-studyhub/microprocessor-interfacing.html) | 17 | 8 units, 7 comparisons, 4 practice sets |
 | `BE05000281` | Web Application Development | [web-application-development.html](https://jayvegada.github.io/gtu-sem5-studyhub/web-application-development.html) | 18 | 7 units, 13 comparisons, 37 tables |
 
-Total: **158 exam answers**, **131 inline SVG diagrams**, and **247 structured tables**.
+Total: **179 exam answers**, **137 inline SVG diagrams**, and **255 structured tables**.
 
 ---
 
@@ -28,7 +28,7 @@ Every subject is audited strictly against the actual GTU Winter 2026 question pa
 | Subject | Exam Date | Concept Coverage | Direct Hits | Indirect / Fused | Missed | `HIGH`-Tier Yield |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
 | **Computer Networks** (`BE05000171`) | 02 Dec 2026 | **21 / 21 (100.0%)** · 119/119M | **17 / 21 (81.0%)** · 94/119M | **4 / 21 (19.0%)** · 25/119M | **0 / 21** | **20 / 21 parts** · **116 / 119M (97.5%)** (`9/9` new-syllabus) |
-| **System Software** (`BE05000261`) | 04 Dec 2026 | _Upcoming_ | — | — | — | — |
+| **System Software** (`BE05000261`) | 04 Dec 2026 | **20 / 21 (95.2%)** · 112/119M | **14 / 21 (66.7%)** · 73/119M | **6 / 21 (28.6%)** · 39/119M | **1 / 21** (7M) | **19 / 21 parts** · **105 / 119 M (88.2%)** (`3/3` new-syl Unit 9) |
 | **Python for Data Science** (`BE05000231`) | 09 Dec 2026 | _Upcoming_ | — | — | — | — |
 | **Project Management** (`BE05000481`) | 15 Dec 2026 | _Upcoming_ | — | — | — | — |
 | **Microprocessor & Interfacing** (`BE05000551`) | 17 Dec 2026 | _Upcoming_ | — | — | — | — |
@@ -39,7 +39,15 @@ Every subject is audited strictly against the actual GTU Winter 2026 question pa
 - `Q.1(c) [7M]` *(Subnet `192.168.10.0/24` into 4 subnets)* — Hub solved Class C 4 subnets (`/26`, `255.255.255.192`, `62` hosts/subnet), while the exam asked to write out all 4 subnet ranges (network, usable IPs, broadcast).
 - `Q.3(a) OR [3M]` *(HTTP/HTTPS lifecycle & SSL/TLS handshake)* — Covered across two `HIGH` cards (`Q11` HTTP/HTTPS summary + `Q4` TLS handshake diagram).
 - `Q.5(a) [7M]` *(Firewalls, VPN & IDS/IPS)* — Merged two `HIGH` new-syllabus cards (`Q6` Firewalls/IDS/IPS + `Q4` VPN).
-- **Note for upcoming papers:** CN's result covers **1 completed exam**. Other subjects can differ in `Q4/Q5` mark splits (`7+7`, `9+5`, `10+4` per GTU Annexure-B) and new-unit weightages (for example, CN's new units were ~40% of the syllabus, whereas SS's new Unit 9 is 10%).
+- **Note for upcoming papers:** These results cover **2 completed exams (CN + SS)**. On SS (`04 Dec 2026`), `56 / 70 M (80.0%)` of the best-path paper was directly solvable (`14 / 70 M` indirect, `0 / 70 M` missed) and GTU kept a strict `7+7` split in Q4/Q5. Other subjects can still differ in `Q4/Q5` mark splits (`7+7`, `9+5`, `10+4` per GTU Annexure-B) and new-unit weightages.
+
+**Honest SS Breakdown — What Was Indirect (`6 / 21`) & Missed (`1 / 21`):**
+- `Q.2(c) [7M]` *(LEX C-token counter)* — `Q27` (`q035`) gave the 3-section LEX template and number/identifier rules, not a full C keyword/operator counter program.
+- `Q.2(c) OR [7M]` *(YACC balanced parentheses — **Missed**)* — `Q27` explained YACC's build pipeline (`y.tab.c`), with zero `.y` YACC program code.
+- `Q.3(b) OR [4M]` *(Macro Expansion Algorithm)* — `Q14` (`q016`) listed 5 expansion tasks rather than formal `MEC`/`MDTP`/`APTAB` pseudocode.
+- `Q.4(b) [7M]` *(Classification of debuggers in detail)* — `Q35` (`q041`) listed all 4 debugger types, but at 4-mark depth alongside Compile-Time vs Run-Time Errors.
+- `Q.5(a) [7M]` *(Pass-2 Assembler Algorithm)* — `Q06` (`q011`) gave 4 Pass-2 bullet tasks and a Pass-1 trace without formal Pass-2 pseudocode.
+- `Q.5(b) [7M]` & `Q.5(b) OR [7M]` *(Unit 9 Extensibility & Functional Modularity)* — Zero-PYQ `HIGH` Unit 9 cards (`Q43`/`Q41`) hit the exact exam topics, but omitted explicit inheritance/interfaces/libraries/APIs detail and a 7M advantages breakdown.
 
 ---
 
