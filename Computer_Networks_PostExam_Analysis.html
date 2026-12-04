@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<!-- Jay Vegada ☠️ Pirate -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Computer Networks (BE05000171) · Winter 2026 Post-Exam Hit Analysis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #191B1E;
+    --surface: #1F2226;
+    --card: #22252A;
+    --card-hi: #2A2E35;
+    --border: #30343A;
+    --text-pri: #E9E7E2;
+    --text-sec: #C2C5CC;
+    --text-mut: #8D939E;
+    --accent: #818cf8;
+    --direct: #059669;
+    --indirect: #d97706;
+    --miss: #dc2626;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text-pri);
+    line-height: 1.58;
+    font-size: 14.5px;
+    padding: 28px 20px 64px;
+  }
+  .container {
+    max-width: 1220px;
+    margin: 0 auto;
+  }
+  .mono {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.88em;
+  }
+  .nowrap { white-space: nowrap; }
+  .num { text-align: right; white-space: nowrap; }
+  .mut { color: var(--text-mut); font-size: 0.85em; }
+
+  header.hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 22px 26px;
+    margin-bottom: 22px;
+  }
+  .eyebrow {
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  h1 {
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: var(--text-pri);
+    margin-bottom: 8px;
+  }
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    color: var(--text-sec);
+    font-size: 13px;
+  }
+  .meta-pill {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 3px 10px;
+  }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  .kpi-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+  }
+  .kpi-label {
+    color: var(--text-mut);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+  }
+  .kpi-val {
+    font-size: 1.55rem;
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+    margin-bottom: 4px;
+  }
+  .kpi-sub {
+    color: var(--text-sec);
+    font-size: 12.5px;
+  }
+
+  section.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    margin-bottom: 20px;
+  }
+  section.panel h2 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-pri);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  section.panel h2 .sec-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    background: rgba(129, 140, 248, 0.12);
+    border: 1px solid rgba(129, 140, 248, 0.35);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--card);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  th, td {
+    padding: 10px 12px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--border);
+  }
+  th {
+    background: var(--card-hi);
+    color: var(--text-pri);
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(255, 255, 255, 0.02); }
+
+  .verdict-badge {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    border: 1px solid;
+    white-space: nowrap;
+  }
+  .badge-direct { background: rgba(5, 150, 105, 0.14); }
+  .badge-indirect { background: rgba(217, 119, 6, 0.14); }
+  .badge-miss { background: rgba(220, 38, 38, 0.14); }
+
+  .tier-pill {
+    display: inline-block;
+    margin-top: 4px;
+    font-size: 11px;
+    color: var(--text-sec);
+    background: var(--card-hi);
+    border: 1px solid var(--border);
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+  .gap-note {
+    margin-top: 6px;
+    font-size: 12px;
+    color: #fbbf24;
+    background: rgba(217, 119, 6, 0.1);
+    border-left: 3px solid #d97706;
+    padding: 4px 8px;
+    border-radius: 0 4px 4px 0;
+  }
+  .gap-ok {
+    margin-top: 6px;
+    font-size: 12px;
+    color: #34d399;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .callout {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .callout h3 {
+    font-size: 0.96rem;
+    color: var(--text-pri);
+    margin-bottom: 8px;
+  }
+  .callout p, .callout li {
+    color: var(--text-sec);
+    font-size: 13.5px;
+  }
+  ul.clean {
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .callout-accent { border-left: 3px solid var(--accent); }
+  .callout-warn { border-left: 3px solid var(--indirect); }
+  .callout-good { border-left: 3px solid var(--direct); }
+
+  @media (max-width: 960px) {
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .two-col { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    body { padding: 14px 10px 44px; font-size: 13.5px; }
+    .kpi-grid { grid-template-columns: 1fr; }
+    header.hero { padding: 16px; }
+    section.panel { padding: 15px 14px; }
+    h1 { font-size: 1.3rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="hero">
+    <div class="eyebrow">Mode B · Strict Post-Exam Verification Report</div>
+    <h1>Computer Networks (BE05000171) — Winter 2026 Post-Exam Hit Analysis</h1>
+    <div class="meta-row">
+      <span class="meta-pill"><strong>Exam Date:</strong> 02 Dec 2026 (W-26)</span>
+      <span class="meta-pill"><strong>Paper Scope:</strong> 70M Attemptable · 119M Printed · 21 Sub-Questions</span>
+      <span class="meta-pill"><strong>Study Hub:</strong> <code>computer-networks.html</code> (43 Cards: 26 HIGH, 15 MED, 2 LOW)</span>
+      <span class="meta-pill"><strong>Stage 0 Source:</strong> <code>Computer_Networks_Analysis.html</code></span>
+    </div>
+  </header>
+
+  <div class="kpi-grid">
+    <div class="kpi-card" style="border-top:3px solid #059669">
+      <div class="kpi-label">Concept Coverage (In Hub)</div>
+      <div class="kpi-val" style="color:#059669">119 / 119 M (100.0%)</div>
+      <div class="kpi-sub">21 / 21 parts (100.0%) · Strong (90%+)</div>
+    </div>
+    <div class="kpi-card" style="border-top:3px solid #059669">
+      <div class="kpi-label">Direct Exact Hits (Strict)</div>
+      <div class="kpi-val" style="color:#059669">98 / 119 M (82.4%)</div>
+      <div class="kpi-sub">17 / 21 parts (81.0%) · Good (75–89%)</div>
+    </div>
+    <div class="kpi-card" style="border-top:3px solid #d97706">
+      <div class="kpi-label">Indirect / Fused / Partial</div>
+      <div class="kpi-val" style="color:#d97706">21 / 119 M (17.6%)</div>
+      <div class="kpi-sub">4 / 21 parts (19.0%) · Q1b, Q1c, Q3a OR, Q5a</div>
+    </div>
+    <div class="kpi-card" style="border-top:3px solid #818cf8">
+      <div class="kpi-label">Compulsory 70-Mark Best-Path</div>
+      <div class="kpi-val" style="color:#818cf8">59 / 70 (84.3%)</div>
+      <div class="kpi-sub">Direct 59M + Indirect 11M + Miss 0M = 100% Covered (Good (75–89%))</div>
+    </div>
+  </div>
+
+  <!-- 1. Summary Scorecard -->
+  <section class="panel" id="summary">
+    <h2>1. Summary Scorecard <span class="sec-tag">Pre-Audit Gate Verified: 98+21+0=119M</span></h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th class="num">Questions (Count / 21)</th>
+            <th class="num">Marks (Scored / 119M)</th>
+            <th class="num">70-Mark Best-Path</th>
+            <th>Rating / Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong style="color:#059669">DIRECT</strong> (Exact single-card coverage for full question)</td>
+            <td class="mono num">17 / 21 (81.0%)</td>
+            <td class="mono num" style="color:#059669"><strong>98 / 119 (82.4%)</strong></td>
+            <td class="mono num" style="color:#059669"><strong>59 / 70 (84.3%)</strong></td>
+            <td><span class="verdict-badge badge-direct" style="border-color:#059669;color:#059669">Good (75–89%)</span></td>
+          </tr>
+          <tr>
+            <td><strong style="color:#d97706">INDIRECT / PARTIAL / FUSED</strong> (In hub via split cards or unexpanded form)</td>
+            <td class="mono num">4 / 21 (19.0%)</td>
+            <td class="mono num" style="color:#d97706"><strong>21 / 119 (17.6%)</strong></td>
+            <td class="mono num" style="color:#d97706"><strong>11 / 70 (15.7%)</strong></td>
+            <td>Q.1(b) 4M, Q.1(c) 7M, Q.3(a) OR 3M, Q.5(a) 7M</td>
+          </tr>
+          <tr>
+            <td><strong style="color:#dc2626">NOT IN HUB / MISS</strong> (Zero coverage)</td>
+            <td class="mono num">0 / 21 (0.0%)</td>
+            <td class="mono num" style="color:#dc2626"><strong>0 / 119 (0.0%)</strong></td>
+            <td class="mono num" style="color:#dc2626"><strong>0 / 70 (0.0%)</strong></td>
+            <td>Zero unpredicted syllabus surprises</td>
+          </tr>
+          <tr>
+            <td><strong>TOTAL COVERED IN STUDY HUB</strong> (Direct + Indirect)</td>
+            <td class="mono num"><strong>21 / 21 (100.0%)</strong></td>
+            <td class="mono num"><strong>119 / 119 (100.0%)</strong></td>
+            <td class="mono num"><strong>70 / 70 (100.0%)</strong></td>
+            <td><span class="verdict-badge badge-direct" style="border-color:#059669;color:#059669">Strong (90%+)</span></td>
+          </tr>
+          <tr>
+            <td><strong>HIGH-Tier-Only Coverage</strong> (Excluding Q.2(a) 3M from MEDIUM)</td>
+            <td class="mono num">20 / 21 (95.2%)</td>
+            <td class="mono num">116 / 119 (97.5%)</td>
+            <td class="mono num">67 / 70 (95.7%)</td>
+            <td>Studying ONLY the 26 HIGH cards covers 97.5% of printed marks</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 2. Question-by-Question Audit -->
+  <section class="panel" id="audit">
+    <h2>2. Question-by-Question Audit (All 21 Sub-Questions · 119M) <span class="sec-tag">Strict Full-Card Rubric</span></h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Q.No</th>
+            <th class="num">Marks</th>
+            <th>Actual Exam Paper Question</th>
+            <th>Matched Hub Card &amp; Tier</th>
+            <th>Verdict</th>
+            <th>Verification &amp; Tier-Cut Inspection</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+        <tr>
+          <td class="mono nowrap"><strong>Q.1(a)</strong><br><span class="mut">U1</span></td>
+          <td class="mono num"><strong>3M</strong></td>
+          <td>Compare the OSI and TCP/IP models in terms of layers, protocols, and architectural approaches.</td>
+          <td class="mono">Q25 · q015-osi-tcpip<br><span class="tier-pill">HIGH (Core PYQ)</span></td>
+          <td><span class="verdict-badge badge-direct" style="border-color:#059669;color:#059669">DIRECT</span></td>
+          <td>Full comparison table (layers, protocol suite, design order: model-before-protocols vs protocols-first, connection/reliability) + layer diagram are present in Q25.<div class="gap-note"><strong>Tier-cut / Form Note:</strong> 3M cut only gives OSI definition + 7-layer list; comparison table sits under Adds for 7M.</div></td>
+        </tr>
+        <tr>
+          <td class="mono nowrap"><strong>Q.1(b)</strong><br><span class="mut">U1</span></td>
+          <td class="mono num"><strong>4M</strong></td>
+          <td>Compare circuit switching, packet switching, and message switching.</td>
+          <td class="mono">Q26 · q028-circuit-packet<br><span class="tier-pill">HIGH (Core PYQ)</span></td>
+          <td><span class="verdict-badge badge-indirect" style="border-color:#d97706;color:#d97706">INDIRECT</span></td>
+          <td>Partial/form gap: Circuit vs Packet Switching are deeply covered, while Message Switching (store-and-forward full message without segmentation, high delay/buffer need) lacks a 3rd table column.<div class="gap-note"><strong>Tier-cut / Form Note:</strong> 4M comparison table has 2 columns (Circuit vs Packet); Message Switching appears only as a 1-sentence bullet in Adds for 7M Switching Fabrics.</div></td>
+        </tr>
+        <tr>
+          <td class="mono nowrap"><strong>Q.1(c)</strong><br><span class="mut">U2</span></td>
+          <td class="mono num"><strong>7M</strong></td>
+          <td>An organization is assigned the network 192.168.10.0/24 and needs 4 usable subnets. Calculate subnet mask, network address, broadcast address, and usable host IP range for each subnet.</td>
+          <td class="mono">Q13 · q008-ip-addressing<br><span class="tier-pill">HIGH (Core PYQ)</span></td>
+          <td><span class="verdict-badge badge-indirect" style="border-color:#d97706;color:#d97706">INDIRECT</span></td>
+          <td>Partial numerical match: card derives /26 (255.255.255.192), block size 64, 62 usable hosts/subnet, and Class C formulas, so a prepared student can compute all 4 rows, though an explicit 4-row table is absent.<div class="gap-note"><strong>Tier-cut / Form Note:</strong> Subnetting rules and examples are present, but 192.168.10.0/24 with all 4 subnet rows expanded is not worked out verbatim.</div></td>
+        </tr>
+        <tr>
+          <td class="mono nowrap"><strong>Q.2(a)</strong><br><span class="mut">U2</span></td>
+          <td class="mono num"><strong>3M</strong></td>
+          <td>Briefly discuss the Ethernet frame Structure.</td>
+          <td class="mono">Q28 · q039-wild-ethernet<br><span class="tier-pill">MEDIUM</span></td>
+          <td><span class="verdict-badge badge-direct" style="border-color:#059669;color:#059669">DIRECT</span></td>
+          <td>Exact topic match in Q28 (Preamble, SFD, Dest/Src MAC, Type/Length, Payload 46-1500B, FCS/CRC-32).<div class="gap-note"><strong>Tier-cut / Form Note:</strong> 3M cut lists speed/MAC/CRC only; the 7-field Ethernet II / IEEE 802.3 Frame Format byte table sits in the 4M cut.</div></td>
+        </tr>
+        <tr>
+          <td class="mono nowrap"><strong>Q.2(b)</strong><br><span class="mut">U2</span></td>
+          <td class="mono num"><strong>4M</strong></td>
+          <td>Explain the working mechanism of CSMA/CD.</td>
+          <td class="mono">Q18 · q011-csma-cd<br><span class="tier-pill">HIGH (Core PYQ)</span></td>
+          <td><span class="verdict-badge badge-direct" style="border-color:#059669;color:#059669">DIRECT</span></td>
+          <td>Exact match: carrier sense, collision detection while transmitting, 48-bit jam signal, truncated binary exponential backoff, and min frame size condition.<div class="gap-ok">None — core working, flowchart, jamming signal, and binary exponential backoff are inside the 4M cut.</div></td>
+        </tr>
+        <tr>
+          <td class="mono nowrap"><strong>Q.2(c)</strong><br><span class="mut">U2</span></td>
+          <td class="mono num"><strong>7M</strong></td>
+          <td>A bit stream 1101011011 is transmitted using the standard CRC method. Generator polynomial G(X) = X^4 + X + 1 (10011). Show actual bit string transmitted and error detection check.</td>
+          <td class="mono">Q12 · q005-crc-parity<br><span class="tier-pill">HIGH (Core PYQ)</span></td>
+          <td><span class="verdict-badge badge-direct" style="border-color:#059669;color:#059669">DIRECT</span></td>
+          <td>Uncanny match: exact 10-bit data stream + degree-4 generator workflow (append 4 zeros, modulo-2 division, remainder appended, receiver zero-remainder check).<div class="gap-ok">None — full step-by-step modulo-2 XOR division drill is right in the card + Practice Lab.</div></td>
+        </tr>
+        <tr>
+          <td class="mono nowrap"><strong>Q.2(c) OR</strong><br><span class="mut">U2</span></td>
+          <td class="mono num"><strong>7M</strong></td>
+          <td>Write a note on Distance Vector Routing algorithm.</td>
+          <td class="mono">Q20 · q001-dv-ls<br><span class="tier-pill">HIGH (Core PYQ)</span></td>
+          <td><span class="verdict-badge badge-direct" style="border-color:#059669;color:#059669">DIRECT</span></td>
+          <td>Full coverage including worked routing table update and mitigation techniques.<div class="gap-ok">None — Bellman-Ford formula, neighbor table exchange, count-to-infinity, and split horizon/poison reverse are in Q20.</div></td>
+        </tr>
+        <tr>
+          <td class="mono nowrap"><strong>Q.3(a)</strong><br><span class="mut">U3</span></td>
+          <td class="mono num"><strong>3M</strong></td>
+          <td>Explain the structure and purpose of the Domain Name System (DNS) hierarchy.</td>
+          <td class="mono">Q10 · q004-dns<br><span class="tier-pill">HIGH (Core PYQ)</span></td>
+          <td><span class="verdict-badge badge-direct" style="border-color:#059669;color:#059669">DIRECT</span></td>
+          <td>Full DNS inverted tree hierarchy, zone delegation, and iterative vs recursive resolution covered in Q10.<div class="gap-note"><strong>Tier-cut / Form Note:</strong> 3M cut has only a 2-line definition; DNS hierarchy diagram (Root -&gt; TLD -&gt; Authoritative) sits under Adds for 5M.</div></td>
+        </tr>
+        <tr>
+          <td class="mono nowrap"><strong>Q.3(b)</strong><br><span class="mut">U3</span></td>
+          <td class="mono num"><strong>4M</strong></td>
+          <td>Compare TCP and UDP in terms of reliability, connection setup, header size, and use-cases.</td>
+          <td class="mono">Q15 · q006-udp<br><span class="tier-pill">HIGH (Core PYQ)</span></td>
+          <td><span class="verdict-badge badge-direct" style="border-color:#059669;color:#059669">DIRECT</span></td>
+          <td>Direct hit covering all 4 requested dimensions (ACK/retransmission vs best-effort, 3-way handshake vs connectionless, 20B vs 8B header, HTTP/SMTP vs DNS/VoIP).<div class="gap-note"><strong>Tier-cut / Form Note:</strong> Full TCP vs UDP comparison table is placed under Adds for 9-10M rather than 4M.</div></td>
+        </tr>
+        <tr>
+          <td class="mono nowrap"><strong>Q.3(c)</strong><br><span class="mut">U3</span></td>
+          <td class="mono num"><strong>7M</strong></td>
+          <td>Analyze TCP Congestion Control mechanisms, including Slow Start, Congestion Avoidance, and Fast Recovery.</td>
+          <td class="mono">Q16 · q009-tcp-congestion<br><span class="tier-pill">HIGH (Core PYQ)</span></td>
+          <td><span class="verdict-badge badge-direct" style="border-color:#059669;color:#059669">DIRECT</span></td>
+          <td>Covers Slow Start (exponential cwnd doubling), Congestion Avoidance (AIMD linear +1/RTT), Fast Retransmit (3 dup ACKs), and Fast Recovery (TCP Reno).<div class="gap-ok">None — cwnd/ssthresh timeline SVG and all three phases are in the core 7M section.</div></td>
+        </tr>
+        <tr>
+          <td class="mono nowrap"><strong>Q.3(a) OR</strong><br><span class="mut">U3 / U5</span></td>
+          <td class="mono num"><strong>3M</strong></td>
+          <td>Explain HTTP/HTTPS request-response lifecycle and the role of SSL/TLS handshake.</td>
+          <td class="mono">Q11 · q002-http + Q4 · q031-vpn-tls<br><span class="tier-pill">HIGH (Core PYQ + New Syl)</span></td>
+          <td><span class="verdict-badge badge-indirect" style="border-color:#d97706;color:#d97706">INDIRECT</span></td>
+          <td>Fused across two HIGH cards (consistent with Q.5(a) rubric): HTTP methods/status codes in Q11 + TLS handshake sequence (ClientHello, ServerHello, Certificate verify, key exchange) in Q4.<div class="gap-note"><strong>Tier-cut / Form Note:</strong> Q11 covers HTTP request/response + brief 3-sentence HTTPS summary; detailed TLS handshake steps are cross-linked to Q4 (q031-vpn-tls).</div></td>
+        </tr>
+        <tr>
+          <td class="mono nowrap"><strong>Q.3(b) OR</strong><br><span class="mut">U3</span></td>
+          <td class="mono num"><strong>4M</strong></td>
+          <td>Write a note on SMTP Protocol.</td>
+          <td class="mono">Q22 · q014-email<br><span class="tier-pill">HIGH (Core PYQ)</span></td>
+          <td><span class="verdict-badge badge-direct" style="border-color:#059669;color:#059669">DIRECT</span></td>
+          <td>Dedicated SMTP protocol breakdown (Port 25/587, push protocol, 3-phase transaction, response codes 220/250/354) is cleanly in Q22.<div class="gap-note"><strong>Tier-cut / Form Note:</strong> 4M cut stops after the email architecture diagram; SMTP commands (HELO/EHLO, MAIL FROM, RCPT TO, DATA, QUIT) sit in 5M/7M.</div></td>
+        </tr>
+        <tr>
+          <td class="mono nowrap"><strong>Q.3(c) OR</strong><br><span class="mut">U3</span></td>
+          <td class="mono num"><strong>7M</strong></td>
+          <td>Draw and explain TCP segment Structure.</td>
+          <td class="mono">Q14 · q010-tcp-segment<br><span class="tier-pill">HIGH (Core PYQ)</span></td>
+          <td><span class="verdict-badge badge-direct" style="border-color:#059669;color:#059669">DIRECT</span></td>
+          <td>All fields covered: Ports, Seq/Ack numbers, Data Offset, 6 control flags (URG/ACK/PSH/RST/SYN/FIN), Window Size, Checksum, Urgent Pointer, Options.<div class="gap-ok">None — full 20-byte header SVG diagram and field-by-field table are in core 7M content.</div></td>
+        </tr>
+        <tr>
+          <td class="mono nowrap"><strong>Q.4(a)</strong><br><span class="mut">U4</span></td>
+          <td class="mono num"><strong>7M</strong></td>
+          <td>Explain Wi-Fi standards (802.11a/b/g/n/ac/ax) and compare Wi-Fi with Bluetooth.</td>
+          <td class="mono">Q9 · q035-wifi-bluetooth<br><span class="tier-pill">HIGH (New Syl)</span></td>
+          <td><span class="verdict-badge badge-direct" style="border-color:#059669;color:#059669">DIRECT</span></td>
+          <td>Exact match: comparison table of all 6 standards (802.11a/b/g/n/ac/ax freq/bandwidth/speed) + Bluetooth architecture + Wi-Fi vs Bluetooth table.<div class="gap-note"><strong>Tier-cut / Form Note:</strong> Wi-Fi vs Bluetooth comparison table is placed under Adds for 9-10M while the exam asked it for 7M.</div></td>
+        </tr>
+        <tr>
+          <td class="mono nowrap"><strong>Q.4(b)</strong><br><span class="mut">U4</span></td>
+          <td class="mono num"><strong>7M</strong></td>
+          <td>Explain the Core Architecture of 5G Networks.</td>
+          <td class="mono">Q1 · q036-5g<br><span class="tier-pill">HIGH (New Syl)</span></td>
+          <td><span class="verdict-badge badge-direct" style="border-color:#059669;color:#059669">DIRECT</span></td>
+          <td>Exact match to Stage 0 New Syllabus prediction (#1 rank).<div class="gap-ok">None — SBA diagram, AMF/SMF/UPF/AUSF/UDM/NRF roles, Control-User Plane Separation (CUPS), and Network Slicing are inside 7M.</div></td>
+        </tr>
+        <tr>
+          <td class="mono nowrap"><strong>Q.4(a) OR</strong><br><span class="mut">U4</span></td>
+          <td class="mono num"><strong>7M</strong></td>
+          <td>Compare MQTT and CoAP IoT protocols in terms of architecture, transport, message format, and use-cases.</td>
+          <td class="mono">Q2 · q037-mqtt-coap<br><span class="tier-pill">HIGH (New Syl)</span></td>
+          <td><span class="verdict-badge badge-direct" style="border-color:#059669;color:#059669">DIRECT</span></td>
+          <td>Covers pub-sub/TCP vs req-resp/UDP, QoS 0/1/2 vs CON/NON/ACK/RST, header size (2B vs 4B), and IoT use cases.<div class="gap-note"><strong>Tier-cut / Form Note:</strong> MQTT vs CoAP comparison table sits under Adds for 9-10M instead of 7M.</div></td>
+        </tr>
+        <tr>
+          <td class="mono nowrap"><strong>Q.4(b) OR</strong><br><span class="mut">U4</span></td>
+          <td class="mono num"><strong>7M</strong></td>
+          <td>Explain Cloud Networking, Virtualization, and Container Networking Basics.</td>
+          <td class="mono">Q8 · q038-cloud-virt<br><span class="tier-pill">HIGH (New Syl)</span></td>
+          <td><span class="verdict-badge badge-direct" style="border-color:#059669;color:#059669">DIRECT</span></td>
+          <td>Exact match to card title and content (Hypervisors Type 1/2, vSwitch, VLAN/VXLAN, Docker bridge &amp; CNI basics).<div class="gap-note"><strong>Tier-cut / Form Note:</strong> VM vs Container comparison table sits in 9-10M; core VPC/SDN/vSwitch/veth-bridge/overlay concepts are in 7M.</div></td>
+        </tr>
+        <tr>
+          <td class="mono nowrap"><strong>Q.5(a)</strong><br><span class="mut">U5</span></td>
+          <td class="mono num"><strong>7M</strong></td>
+          <td>Explain Firewalls, VPN, and IDS/IPS Security Components.</td>
+          <td class="mono">Q6 · q030-firewall-ids + Q4 · q031-vpn-tls<br><span class="tier-pill">HIGH (New Syl)</span></td>
+          <td><span class="verdict-badge badge-indirect" style="border-color:#d97706;color:#d97706">INDIRECT</span></td>
+          <td>Fused across two separate HIGH New-Syllabus cards: both components are covered in depth across Q6 + Q4, requiring synthesis from 2 cards.<div class="gap-note"><strong>Tier-cut / Form Note:</strong> Firewalls + IDS/IPS reside in Q6 while VPN (IPsec/TLS tunneling) resides in Q4.</div></td>
+        </tr>
+        <tr>
+          <td class="mono nowrap"><strong>Q.5(b)</strong><br><span class="mut">U5</span></td>
+          <td class="mono num"><strong>7M</strong></td>
+          <td>Explain Cryptography Basics: Symmetric vs. Asymmetric Encryption and Digital Certificates.</td>
+          <td class="mono">Q7 · q032-crypto<br><span class="tier-pill">HIGH (New Syl)</span></td>
+          <td><span class="verdict-badge badge-direct" style="border-color:#059669;color:#059669">DIRECT</span></td>
+          <td>All three components (Symmetric AES/DES, Asymmetric RSA/ECC, and CA/X.509 Digital Certificates + chain of trust) are inside the single Q7 card.<div class="gap-note"><strong>Tier-cut / Form Note:</strong> Symmetric vs Asymmetric table and PKI / X.509 Digital Certificates sit under Adds for 9-10M / bottom section instead of 7M.</div></td>
+        </tr>
+        <tr>
+          <td class="mono nowrap"><strong>Q.5(a) OR</strong><br><span class="mut">U5</span></td>
+          <td class="mono num"><strong>7M</strong></td>
+          <td>Explain Software-Defined Networking (SDN) Architecture and OpenFlow Protocol.</td>
+          <td class="mono">Q3 · q033-sdn<br><span class="tier-pill">HIGH (New Syl)</span></td>
+          <td><span class="verdict-badge badge-direct" style="border-color:#059669;color:#059669">DIRECT</span></td>
+          <td>Exact 1:1 match to Q3 card.<div class="gap-ok">None — 3-plane diagram (Application, Control, Data), Northbound/Southbound APIs, and OpenFlow flow-table structure are inside 7M.</div></td>
+        </tr>
+        <tr>
+          <td class="mono nowrap"><strong>Q.5(b) OR</strong><br><span class="mut">U5</span></td>
+          <td class="mono num"><strong>7M</strong></td>
+          <td>Explain Zero-Trust Networking and AI-Driven Network Monitoring Concepts.</td>
+          <td class="mono">Q5 · q034-zerotrust-ai<br><span class="tier-pill">HIGH (New Syl)</span></td>
+          <td><span class="verdict-badge badge-direct" style="border-color:#059669;color:#059669">DIRECT</span></td>
+          <td>Exact 1:1 match to Q5 card.<div class="gap-ok">None — Never Trust Always Verify, micro-segmentation, PEP/PDP, and ML anomaly detection / AIOps are in 7M.</div></td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 3. Compulsory 70-Mark Best-Path Score -->
+  <section class="panel" id="best-path">
+    <h2>3. Compulsory 70-Mark Best-Path Score <span class="sec-tag">59 / 70 Direct (84.3%) · 70 / 70 Covered</span></h2>
+    <p class="mut" style="margin-bottom:12px">Simulates an actual student selecting the best OR branch where choices exist (Q.2c OR ties Q.2c; Q.3 Main beats Q.3 OR; Q.4 Main ties Q.4 OR; Q.5 OR beats Q.5 Main).</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Paper Block</th>
+            <th>Best Choice Path</th>
+            <th class="num">Direct</th>
+            <th class="num">Indirect</th>
+            <th class="num">Miss</th>
+            <th class="num">Total</th>
+            <th>Breakdown</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+        <tr>
+          <td><strong>Q.1 (Compulsory)</strong></td>
+          <td class="mono">Q.1(a) + Q.1(b) + Q.1(c)</td>
+          <td class="mono num" style="color:#059669">3M</td>
+          <td class="mono num" style="color:#d97706">11M</td>
+          <td class="mono num" style="color:#dc2626">0M</td>
+          <td class="mono num"><strong>14M</strong></td>
+          <td>3M Direct (Q25); 11M Indirect (Q26 lacks Msg Sw col; Q13 unexpanded 4-subnet rows)</td>
+        </tr>
+        <tr>
+          <td><strong>Q.2 (Main or OR on (c))</strong></td>
+          <td class="mono">Q.2(a) + Q.2(b) + Q.2(c) / OR</td>
+          <td class="mono num" style="color:#059669">14M</td>
+          <td class="mono num" style="color:#d97706">0M</td>
+          <td class="mono num" style="color:#dc2626">0M</td>
+          <td class="mono num"><strong>14M</strong></td>
+          <td>All 3 parts Direct: Ethernet frame (Q28), CSMA/CD (Q18), CRC drill (Q12) or DVR (Q20)</td>
+        </tr>
+        <tr>
+          <td><strong>Q.3 (Main Chosen)</strong></td>
+          <td class="mono">Q.3(a) + Q.3(b) + Q.3(c)</td>
+          <td class="mono num" style="color:#059669">14M</td>
+          <td class="mono num" style="color:#d97706">0M</td>
+          <td class="mono num" style="color:#dc2626">0M</td>
+          <td class="mono num"><strong>14M</strong></td>
+          <td>All 3 parts Direct: DNS (Q10), TCP vs UDP (Q15), TCP Congestion (Q16). (OR path = 11D + 3I)</td>
+        </tr>
+        <tr>
+          <td><strong>Q.4 (Main or OR)</strong></td>
+          <td class="mono">Q.4(a)+Q.4(b) or OR</td>
+          <td class="mono num" style="color:#059669">14M</td>
+          <td class="mono num" style="color:#d97706">0M</td>
+          <td class="mono num" style="color:#dc2626">0M</td>
+          <td class="mono num"><strong>14M</strong></td>
+          <td>Both Main (Wi-Fi/BT + 5G) and OR (MQTT/CoAP + Cloud/Virt) are 14/14 Direct</td>
+        </tr>
+        <tr>
+          <td><strong>Q.5 (OR Chosen)</strong></td>
+          <td class="mono">Q.5(a) OR + Q.5(b) OR</td>
+          <td class="mono num" style="color:#059669">14M</td>
+          <td class="mono num" style="color:#d97706">0M</td>
+          <td class="mono num" style="color:#dc2626">0M</td>
+          <td class="mono num"><strong>14M</strong></td>
+          <td>OR is 14/14 Direct (SDN/OpenFlow Q3 + Zero-Trust/AI Q5). (Main = 7I + 7D)</td>
+        </tr>
+          <tr style="background:var(--card-hi)">
+            <td><strong>BEST-PATH TOTAL</strong></td>
+            <td class="mono"><strong>70M Attempted</strong></td>
+            <td class="mono num" style="color:#059669"><strong>59 / 70 (84.3%)</strong></td>
+            <td class="mono num" style="color:#d97706"><strong>11 / 70 (15.7%)</strong></td>
+            <td class="mono num" style="color:#dc2626"><strong>0 / 70 (0.0%)</strong></td>
+            <td class="mono num"><strong>70 / 70 (100.0%)</strong></td>
+            <td>All 11 indirect marks on this path (Q.1(b) 4M + Q.1(c) 7M) sit inside compulsory Q.1; 56 / 56 marks across Q.2–Q.5 are Direct.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 4. Category & Unit Breakdown -->
+  <section class="panel" id="category-breakdown">
+    <h2>4. Category &amp; Unit Breakdown <span class="sec-tag">22 / 43 Cards Hit (51.2%)</span></h2>
+    <div class="table-wrap" style="margin-bottom:16px">
+      <table>
+        <thead>
+          <tr>
+            <th>Study Hub Category</th>
+            <th class="num">Cards Hit / Total</th>
+            <th class="num">Paper Parts (Marks)</th>
+            <th class="num">Direct</th>
+            <th class="num">Indirect</th>
+            <th class="num">Miss</th>
+            <th class="num">Concept Coverage</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+        <tr>
+          <td><strong>HIGH — Units 4 &amp; 5 (New Syllabus)</strong><br><span class="mut">All 9 cards hit (Q4 also co-used in Q.3(a) OR); Q.5(a) fused Q6 + Q4</span></td>
+          <td class="mono num">9 / 9 (100.0%)</td>
+          <td class="mono num">8 (56M)</td>
+          <td class="mono num" style="color:#059669">7 (49M · 87.5%)</td>
+          <td class="mono num" style="color:#d97706">1 (7M)</td>
+          <td class="mono num" style="color:#dc2626">0 (0M)</td>
+          <td class="mono num"><strong>100.0%</strong></td>
+        </tr>
+        <tr>
+          <td><strong>HIGH — Core PYQ Champions</strong><br><span class="mut">5 unused HIGH PYQ cards: Q17, Q19, Q21, Q23, Q24; Q.3(a) OR fused Q11 + Q4</span></td>
+          <td class="mono num">12 / 17 (70.6%)</td>
+          <td class="mono num">12 (60M)</td>
+          <td class="mono num" style="color:#059669">9 (46M · 76.7%)</td>
+          <td class="mono num" style="color:#d97706">3 (14M)</td>
+          <td class="mono num" style="color:#dc2626">0 (0M)</td>
+          <td class="mono num"><strong>100.0%</strong></td>
+        </tr>
+        <tr>
+          <td><strong>MEDIUM — Syllabus &amp; IMP</strong><br><span class="mut">Only Q28 (Ethernet Frame Format) appeared (3M)</span></td>
+          <td class="mono num">1 / 15 (6.7%)</td>
+          <td class="mono num">1 (3M)</td>
+          <td class="mono num" style="color:#059669">1 (3M · 100.0%)</td>
+          <td class="mono num" style="color:#d97706">0 (0M)</td>
+          <td class="mono num" style="color:#dc2626">0 (0M)</td>
+          <td class="mono num"><strong>100.0%</strong></td>
+        </tr>
+        <tr>
+          <td><strong>LOW — Wild Card Buffer</strong><br><span class="mut">0 questions appeared from LOW buffer (zero wasted effort if skipped)</span></td>
+          <td class="mono num">0 / 2 (0.0%)</td>
+          <td class="mono num">0 (0M)</td>
+          <td class="mono num" style="color:#059669">0 (0M · 0.0%)</td>
+          <td class="mono num" style="color:#d97706">0 (0M)</td>
+          <td class="mono num" style="color:#dc2626">0 (0M)</td>
+          <td class="mono num"><strong>0.0%</strong></td>
+        </tr>
+          <tr style="background:var(--card-hi)">
+            <td><strong>ALL HUB CARDS TOTAL</strong></td>
+            <td class="mono num"><strong>22 / 43 (51.2%)</strong></td>
+            <td class="mono num"><strong>21 (119M)</strong></td>
+            <td class="mono num" style="color:#059669"><strong>17 (98M · 82.4%)</strong></td>
+            <td class="mono num" style="color:#d97706"><strong>4 (21M)</strong></td>
+            <td class="mono num" style="color:#dc2626"><strong>0 (0M)</strong></td>
+            <td class="mono num"><strong>100.0%</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Syllabus Unit Mapping (*Q.3(a) OR co-uses Unit 5 Q4 TLS)</th>
+            <th class="num">Printed Marks</th>
+            <th class="num">Direct Marks</th>
+            <th class="num">Indirect Marks</th>
+            <th class="num">Miss Marks</th>
+            <th class="num">Covered %</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+        <tr>
+          <td><strong>Unit 1 — Intro &amp; Switching</strong><br><span class="mut">Q.1(a), Q.1(b)</span></td>
+          <td class="mono num">7M</td>
+          <td class="mono num" style="color:#059669">3M (42.9%)</td>
+          <td class="mono num" style="color:#d97706">4M</td>
+          <td class="mono num" style="color:#dc2626">0M</td>
+          <td class="mono num"><strong>100.0%</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Unit 2 — Data Link &amp; IP/Routing</strong><br><span class="mut">Q.1(c), Q.2(a), Q.2(b), Q.2(c), Q.2(c) OR</span></td>
+          <td class="mono num">28M</td>
+          <td class="mono num" style="color:#059669">21M (75.0%)</td>
+          <td class="mono num" style="color:#d97706">7M</td>
+          <td class="mono num" style="color:#dc2626">0M</td>
+          <td class="mono num"><strong>100.0%</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Unit 3 — Transport &amp; Application</strong><br><span class="mut">Q.3(a), Q.3(b), Q.3(c), Q.3(a) OR*, Q.3(b) OR, Q.3(c) OR</span></td>
+          <td class="mono num">28M</td>
+          <td class="mono num" style="color:#059669">25M (89.3%)</td>
+          <td class="mono num" style="color:#d97706">3M</td>
+          <td class="mono num" style="color:#dc2626">0M</td>
+          <td class="mono num"><strong>100.0%</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Unit 4 — 5G, IoT, Wireless &amp; Cloud (New)</strong><br><span class="mut">Q.4(a), Q.4(b), Q.4(a) OR, Q.4(b) OR</span></td>
+          <td class="mono num">28M</td>
+          <td class="mono num" style="color:#059669">28M (100.0%)</td>
+          <td class="mono num" style="color:#d97706">0M</td>
+          <td class="mono num" style="color:#dc2626">0M</td>
+          <td class="mono num"><strong>100.0%</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Unit 5 — Network Security &amp; SDN (New)</strong><br><span class="mut">Q.5(a), Q.5(b), Q.5(a) OR, Q.5(b) OR</span></td>
+          <td class="mono num">28M</td>
+          <td class="mono num" style="color:#059669">21M (75.0%)</td>
+          <td class="mono num" style="color:#d97706">7M</td>
+          <td class="mono num" style="color:#dc2626">0M</td>
+          <td class="mono num"><strong>100.0%</strong></td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 5. Q4 / Q5 Pair & Split Check -->
+  <section class="panel" id="pairs">
+    <h2>5. Q4 / Q5 Pair &amp; Split Check <span class="sec-tag">Split Accuracy 4/4 (7+7) · Pool 100% · Exact Pair 0/4</span></h2>
+    <div class="two-col">
+      <div class="callout callout-accent">
+        <h3>Split Pattern &amp; Units 4–5 Pool Coverage</h3>
+        <ul class="clean">
+          <li><strong>Mark-Split Accuracy:</strong> Every one of Q4 Main, Q4 OR, Q5 Main, and Q5 OR used <strong>7 + 7</strong> (zero 9+5 or 10+4 surprises). No CO/Bloom tags were printed on the question paper.</li>
+          <li><strong>New-Syllabus Pool Hit Rate:</strong> <strong>9 / 9 (100.0%)</strong> distinct Units 4 &amp; 5 cards (<code>Q1–Q9</code>, marked HIGH with <code>NEW_SYL_ZERO_PYQ</code>) were used across Q4 (28M), Q5 (28M), plus TLS in Q.3(a) OR (3M).</li>
+          <li><strong>Pair Pool Coverage:</strong> <strong>4 / 4 (100%)</strong> — both halves of every Q4/Q5 pair came directly from the predicted Units 4–5 HIGH pool.</li>
+        </ul>
+      </div>
+      <div class="callout callout-warn">
+        <h3>Predicted Partner Grouping Audit (0 / 4 Exact Match)</h3>
+        <ul class="clean">
+          <li><strong>Hub P1</strong> paired <code>Q1 (5G) + Q2 (MQTT/CoAP)</code>; <strong>Hub P2</strong> paired <code>Q8 (Cloud/Virt) + Q9 (Wi-Fi/BT)</code>. On the paper, GTU swapped them: Q4 Main paired <code>Q9 + Q1</code>, and Q4 OR paired <code>Q2 + Q8</code>.</li>
+          <li><strong>Hub P3</strong> paired <code>Q3 (SDN) + Q4 (VPN/TLS)</code>; <strong>Hub P4</strong> paired <code>Q5 (Zero-Trust/AI) + Q6 (Firewall/IDS) + Q7 (Crypto)</code>. On the paper, Q5 Main fused <code>(Q6+Q4) + Q7</code>, while Q5 OR paired <code>Q3 + Q5</code>.</li>
+          <li><strong>Takeaway:</strong> Never sell partner labels as rigid pairings; pool selection worked at 100%, while exact partner combinations scored 0/4.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 & 7. Unpredicted + Card Compression / Tier-Cut Audit -->
+  <div class="two-col" style="margin-bottom:20px">
+    <section class="panel" id="unpredicted" style="margin-bottom:0">
+      <h2>6. Unpredicted Topics &amp; Partial Gaps <span class="sec-tag">0 / 21 Complete Misses</span></h2>
+      <div class="callout callout-good" style="margin-bottom:12px">
+        <h3>Zero Complete Misses (0 / 119 M)</h3>
+        <p>Every concept on the Winter 2026 paper existed in the 43-card Study Hub prior to the exam. Five HIGH Core PYQ cards (<code>Q17</code> IPv4/IPv6, <code>Q19</code> Sliding Window/ARQ, <code>Q21</code> BGP/OSPF, <code>Q23</code> ARP/RARP/ICMP, <code>Q24</code> FTP/DHCP/Telnet) went unused.</p>
+      </div>
+      <div class="callout callout-warn">
+        <h3>The 4 Indirect / Partial / Fused Items (21M)</h3>
+        <ul class="clean">
+          <li><strong>Q.1(b) [4M]:</strong> <code>Q26</code> compares Circuit vs Packet in its 4M table; Message Switching is a single bullet in 7M Switching Fabrics rather than a 3rd column.</li>
+          <li><strong>Q.1(c) [7M]:</strong> <code>Q13</code> covers <code>/26</code> Class C subnetting rules and <code>62</code> hosts, but lacks a worked 4-row table (Subnet # | Network ID | Usable Range | Broadcast) for <code>192.168.10.0/24</code>.</li>
+          <li><strong>Q.3(a) OR [3M]:</strong> Fused across <code>Q11</code> (HTTP lifecycle + brief HTTPS summary) and <code>Q4</code> (full SSL/TLS handshake).</li>
+          <li><strong>Q.5(a) [7M]:</strong> Fused across <code>Q6</code> (Firewalls &amp; IDS/IPS) and <code>Q4</code> (VPN tunneling).</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="panel" id="tier-cuts" style="margin-bottom:0">
+      <h2>7. Card-Compression &amp; Tier-Cut Audit <span class="sec-tag">8 Tier-Cut Placement Mismatches</span></h2>
+      <p class="mut" style="margin-bottom:10px">Distinct from topic prediction: these cards held the right content inside the full card, but progressive mark cuts placed core comparison tables/hierarchies in higher mark tiers than the paper asked.</p>
+      <div class="callout callout-accent">
+        <ul class="clean">
+          <li><strong>Q.1(a) [3M] (<code>Q25</code>):</strong> OSI vs TCP/IP table placed in <code>7M</code> cut instead of <code>3M</code>.</li>
+          <li><strong>Q.2(a) [3M] (<code>Q28</code>):</strong> Ethernet frame byte table placed in <code>4M</code> cut instead of <code>3M</code>.</li>
+          <li><strong>Q.3(a) [3M] (<code>Q10</code>):</strong> DNS hierarchy placed in <code>5M</code> cut instead of <code>3M</code>.</li>
+          <li><strong>Q.3(b) [4M] (<code>Q15</code>):</strong> TCP vs UDP comparison table placed in <code>9-10M</code> instead of <code>4M</code>.</li>
+          <li><strong>Q.3(b) OR [4M] (<code>Q22</code>):</strong> SMTP dialogue &amp; commands placed in <code>5M/7M</code> instead of <code>4M</code>.</li>
+          <li><strong>Q.4(a) [7M] (<code>Q9</code>):</strong> Wi-Fi vs Bluetooth comparison table pushed into <code>9-10M</code>.</li>
+          <li><strong>Q.4(a) OR [7M] (<code>Q2</code>):</strong> MQTT vs CoAP comparison table pushed into <code>9-10M</code>.</li>
+          <li><strong>Q.5(b) [7M] (<code>Q7</code>):</strong> Symmetric vs Asymmetric table &amp; X.509 PKI pushed into <code>9-10M</code>.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <!-- 8. Overall Verdict & Improvement Notes -->
+  <section class="panel" id="verdict">
+    <h2>8. Overall Verdict &amp; Improvement Notes <span class="sec-tag">Good (82.4% / 84.3%) · Strong Coverage (100%)</span></h2>
+    <div class="two-col">
+      <div class="callout callout-good">
+        <h3>Overall Verdict</h3>
+        <p style="margin-bottom:8px"><strong>Prediction &amp; Coverage Verdict: Strong Concept Coverage (21/21 · 100.0%, 119/119M) and Good Strict Single-Card Accuracy (82.4% overall · 84.3% Compulsory 70-Mark Best-Path).</strong></p>
+        <p>The standout win of W-26 was the <code>NEW_SYL_ZERO_PYQ -> HIGH</code> rule: all 9 brand-new syllabus cards with zero prior PYQ appearance hit 56/56M of Q4 &amp; Q5 plus 3M in Q.3(a) OR, while only 1 of 15 MEDIUM cards (<code>Q28</code>, 3M) and 0 of 2 LOW cards appeared. A student revising strictly the 26 HIGH cards covered <strong>116 / 119M (97.5%)</strong>.</p>
+      </div>
+      <div class="callout callout-accent">
+        <h3>Pipeline &amp; Study Hub Improvement Notes</h3>
+        <ul class="clean">
+          <li><strong>Fix comparison-table tier placement:</strong> Whenever a question prompt includes <em>Compare / Differentiate</em> (or a 3-way table like Switching), place the compact comparison table inside the <strong>3M/4M/7M</strong> core cut—never gate it behind <code>9-10M</code>.</li>
+          <li><strong>Standardize 3-way tables &amp; subnet drills:</strong> Add Message Switching directly into <code>Q26</code>'s table and include full 4-column subnet allocation tables (Network / Broadcast / First-Last Usable) in Practice Lab drills.</li>
+          <li><strong>Keep honest stats synced:</strong> Use exact verified counts across README / index badges: <strong>98 / 119M (82.4%) Strict Direct</strong>, <strong>21 / 119M (17.6%) Indirect</strong>, <strong>59 / 70 (84.3%) Direct Best-Path</strong>, and <strong>100% Concept Coverage</strong>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

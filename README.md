@@ -27,7 +27,7 @@ Every subject is audited strictly against the actual GTU Winter 2026 question pa
 
 | Subject | Exam Date | Concept Coverage | Direct Hits | Indirect / Fused | Missed | `HIGH`-Tier Yield |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **Computer Networks** (`BE05000171`) | 02 Dec 2026 | **21 / 21 (100.0%)** · 119/119M | **17 / 21 (81.0%)** · 94/119M | **4 / 21 (19.0%)** · 25/119M | **0 / 21** | **20 / 21 parts** · **116 / 119M (97.5%)** (`9/9` new-syllabus) |
+| **Computer Networks** (`BE05000171`) | 02 Dec 2026 | **21 / 21 (100.0%)** · 119/119M | **17 / 21 (81.0%)** · 98/119M | **4 / 21 (19.0%)** · 21/119M | **0 / 21** | **20 / 21 parts** · **116 / 119M (97.5%)** (`9/9` new-syllabus) |
 | **System Software** (`BE05000261`) | 04 Dec 2026 | **20 / 21 (95.2%)** · 112/119M | **14 / 21 (66.7%)** · 73/119M | **6 / 21 (28.6%)** · 39/119M | **1 / 21** (7M) | **19 / 21 parts** · **105 / 119 M (88.2%)** (`3/3` new-syl Unit 9) |
 | **Python for Data Science** (`BE05000231`) | 09 Dec 2026 | _Upcoming_ | — | — | — | — |
 | **Project Management** (`BE05000481`) | 15 Dec 2026 | _Upcoming_ | — | — | — | — |
@@ -39,7 +39,7 @@ Every subject is audited strictly against the actual GTU Winter 2026 question pa
 - `Q.1(c) [7M]` *(Subnet `192.168.10.0/24` into 4 subnets)* — Hub solved Class C 4 subnets (`/26`, `255.255.255.192`, `62` hosts/subnet), while the exam asked to write out all 4 subnet ranges (network, usable IPs, broadcast).
 - `Q.3(a) OR [3M]` *(HTTP/HTTPS lifecycle & SSL/TLS handshake)* — Covered across two `HIGH` cards (`Q11` HTTP/HTTPS summary + `Q4` TLS handshake diagram).
 - `Q.5(a) [7M]` *(Firewalls, VPN & IDS/IPS)* — Merged two `HIGH` new-syllabus cards (`Q6` Firewalls/IDS/IPS + `Q4` VPN).
-- **Note for upcoming papers:** These results cover **2 completed exams (CN + SS)**. On SS (`04 Dec 2026`), `56 / 70 M (80.0%)` of the best-path paper was directly solvable (`14 / 70 M` indirect, `0 / 70 M` missed) and GTU kept a strict `7+7` split in Q4/Q5. Other subjects can still differ in `Q4/Q5` mark splits (`7+7`, `9+5`, `10+4` per GTU Annexure-B) and new-unit weightages.
+- **Note for upcoming papers:** These results cover **2 completed exams (CN + SS)**. On CN (`02 Dec 2026`), **`59 / 70 M (84.3%)`** of the compulsory best-path paper was directly solvable (`11 / 70 M` indirect, `0 / 70 M` missed); on SS (`04 Dec 2026`), **`56 / 70 M (80.0%)`** was directly solvable (`14 / 70 M` indirect, `0 / 70 M` missed), and GTU kept a strict `7+7` split in Q4/Q5 on both. Other subjects can still differ in `Q4/Q5` mark splits (`7+7`, `9+5`, `10+4` per GTU Annexure-B) and new-unit weightages.
 
 **Honest SS Breakdown — What Was Indirect (`6 / 21`) & Missed (`1 / 21`):**
 - `Q.2(c) [7M]` *(LEX C-token counter)* — `Q27` (`q035`) gave the 3-section LEX template and number/identifier rules, not a full C keyword/operator counter program.
