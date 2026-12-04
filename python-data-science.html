@@ -764,6 +764,7 @@ if score &gt;= 75:
   <li><strong>Identity (<code>is</code>, <code>is not</code>):</strong> Checks whether two variables reference the exact same memory object.</li>
   <li><strong>Bitwise:</strong> <code>&amp;</code>, <code>|</code>, <code>^</code>, <code>~</code>, <code>&lt;&lt;</code>, <code>&gt;&gt;</code> operate on binary bits.</li>
 </ul>
+<h4>Operator Categories Code Demo</h4>
 <pre class="code">nums = [10, 20, 30]
 alias = nums
 copy_list = [10, 20, 30]
@@ -787,6 +788,7 @@ print(5 &amp; 3, 5 | 3, 5 &lt;&lt; 1)        # Bitwise: 1 7 10</pre>
   <li><strong><code>for</code> vs <code>while</code>:</strong> <code>for</code> iterates over sequences; <code>while</code> repeats as long as a condition stays True.</li>
   <li><strong><code>break</code> / <code>continue</code> / <code>pass</code>:</strong> Terminates loop early, skips current iteration, or acts as a no-op placeholder.</li>
 </ul>
+<h4>Loops, break/continue &amp; Pattern Code</h4>
 <pre class="code">for i in range(1, 7):
     if i == 3:
         continue       # Skip 3
@@ -877,7 +879,11 @@ student = {"roll": 101, "marks": marks}</pre>
   <li><strong>Multiple Return Values:</strong> Comma-separated expressions after <code>return</code> automatically pack into and unpack from a tuple.</li>
   <li><strong><code>local</code> vs <code>global</code> vs <code>nonlocal</code>:</strong> Local variables live inside a function; <code>global</code> modifies module variables; <code>nonlocal</code> modifies enclosing-function variables.</li>
 </ul>
-<pre class="code"># 1. Default argument + multiple return values + char frequency
+<h4>Runnable Code Examples (Circle Area, Defaults &amp; Scope)</h4>
+<pre class="code"># 1. Circle area + default argument + multiple return values + char frequency
+def area_circle(r, pi=3.14159):
+    return round(pi * r * r, 2)  # r=5 -&gt; 78.54
+
 def analyze(a, b=5):
     return a + b, a * b          # Returns tuple
 
@@ -959,6 +965,7 @@ def longest_word(words):
   <li><strong><code>statistics</code>:</strong> Quick descriptive metrics via <code>statistics.mean(data)</code>, <code>median(data)</code>, and <code>stdev(data)</code>.</li>
   <li><strong>User-Defined Module:</strong> Save functions in <code>myutils.py</code> and load them in another file using <code>import myutils</code>.</li>
 </ul>
+<h4>Module Import Examples</h4>
 <pre class="code">import math, random, statistics
 print(math.sqrt(64), random.randint(1, 6), statistics.mean([10, 20, 30]))
 
@@ -966,7 +973,7 @@ print(math.sqrt(64), random.randint(1, 6), statistics.mean([10, 20, 30]))
 # main.py -&gt; from mymath import add; print(add(3, 4))</pre>
 <p class="note"><strong>Conclusion:</strong> Standard and custom modules prevent code duplication across Data Science scripts.</p>
 <div class="keywords-section"><span class="keywords-label">Keywords for Examiner:</span><span class="kw-chip">import Statement</span><span class="kw-chip">math Module</span><span class="kw-chip">random Module</span><span class="kw-chip">statistics Module</span><span class="kw-chip">User-Defined Module</span></div></div></div></article>
-<article class="question-card" data-qid="q008-file-handling-modes-text" data-index="8" data-unit="U2" data-marks="7"><div class="q-header"><div class="q-kicker-row"><span class="q-kicker">Q08 · U2 · Theory · 7 Marks</span><div class="q-header-actions"><button type="button" class="done-toggle-btn interactive" data-qid="q008-file-handling-modes-text" onclick="toggleDone(this.dataset.qid)">✓ Mark Done</button></div></div><h2 class="question-title">Explain Python File Handling Modes (r, w, a, x), with Statement, and Text File Operations.</h2><div class="q-meta-row"><span class="badge badge-high" role="status">HIGH</span><span class="stars" aria-label="Probability 3 of 3">★★★</span><span class="meta-chip co-chip">CO-1 · A</span><button type="button" class="meta-chip pair-chip interactive" data-partner="q011-python-mysql-crud" onclick="selectQuestion(this.dataset.partner)" title="Jump to Q4/Q5 pair partner">PAIR P1 &rarr; partner: q011-python-mysq</button><span class="meta-chip pred-chip">PREDICTED</span><span class="meta-chip new-chip">NEW</span></div><div class="q-appearances">PYQ / Source: 0 old PYQs (Brand-New U2 8h); QB U2 Q1,Q3,Q4,Q8; LJ Q6,Q7,Q34</div></div><div class="tab-bar" data-qid="q008-file-handling-modes-text"><button type="button" class="tab active" data-tab="answer" data-qid="q008-file-handling-modes-text" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button></div><div class="tab-content active" id="answer-q008-file-handling-modes-text"><div class="answer-body">
+<article class="question-card" data-qid="q008-file-handling-modes-text" data-index="8" data-unit="U2" data-marks="7"><div class="q-header"><div class="q-kicker-row"><span class="q-kicker">Q08 · U2 · Theory · 7 Marks</span><div class="q-header-actions"><button type="button" class="done-toggle-btn interactive" data-qid="q008-file-handling-modes-text" onclick="toggleDone(this.dataset.qid)">✓ Mark Done</button></div></div><h2 class="question-title">Explain Python File Handling Modes (r, w, a, x), with Statement, and Text File Operations.</h2><div class="q-meta-row"><span class="badge badge-high" role="status">HIGH</span><span class="stars" aria-label="Probability 3 of 3">★★★</span><span class="meta-chip co-chip">CO-1 · A</span><button type="button" class="meta-chip pair-chip interactive" data-partner="q011-python-mysql-crud" onclick="selectQuestion(this.dataset.partner)" title="Jump to Q4/Q5 pair partner">PAIR P1 &rarr; Q11 (MySQL CRUD)</button><span class="meta-chip pred-chip">PREDICTED</span><span class="meta-chip new-chip">NEW</span></div><div class="q-appearances">PYQ / Source: 0 old PYQs (Brand-New U2 8h); QB U2 Q1,Q3,Q4,Q8; LJ Q6,Q7,Q34</div></div><div class="tab-bar" data-qid="q008-file-handling-modes-text"><button type="button" class="tab active" data-tab="answer" data-qid="q008-file-handling-modes-text" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button></div><div class="tab-content active" id="answer-q008-file-handling-modes-text"><div class="answer-body">
 <p class="def"><strong>File handling</strong> enables Python programs to persist, read, and update data on secondary storage using <code>open(filename, mode)</code> and file objects.</p>
 <div class="simple-box"><strong>In simple words:</strong>
   <ul>
@@ -1090,6 +1097,7 @@ with open("students.dat", "rb") as bf:
   <li><strong><code>raise</code> Keyword:</strong> Explicitly throws an exception when custom validation fails (e.g., negative marks).</li>
   <li><strong>Specific-First Rule:</strong> Always place specific <code>except</code> clauses before generic <code>except Exception as e:</code>.</li>
 </ul>
+<h4>Exception Raising &amp; Handling Demo</h4>
 <pre class="code">def withdraw(balance, amount):
     try:
         if amount &lt;= 0:
@@ -1107,7 +1115,7 @@ with open("students.dat", "rb") as bf:
         print("Session logged and closed.")</pre>
 <p class="note"><strong>Conclusion:</strong> Structured <code>try-except-else-finally</code> with <code>raise</code> ensures safe cleanup and clear error diagnosis.</p>
 <div class="tier-cuts-wrap"><div class="label-sm" style="margin-bottom:8px;">W26 Mark-Tier Cuts (Stop at your question's mark weight)</div><details class="tier-cut" data-tier="3"><summary>✂️ 3-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Define an exception, name 2 built-in exceptions (<code>ZeroDivisionError</code>, <code>FileNotFoundError</code>), and show a 4-line <code>try-except</code> snippet.</p></div></details><details class="tier-cut" data-tier="4"><summary>✂️ 4-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Explain <code>try</code>, <code>except</code>, and <code>finally</code> blocks with Fig 2.1 flow and a small division-by-zero handler.</p></div></details><details class="tier-cut" data-tier="5"><summary>✂️ 5-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Describe all 5 clauses (<code>try</code>, multiple <code>except</code>, <code>else</code>, <code>finally</code>, <code>raise</code>), Fig 2.1 diagram, and the runnable validation snippet.</p></div></details></div><div class="keywords-section"><span class="keywords-label">Keywords for Examiner:</span><span class="kw-chip">try-except</span><span class="kw-chip">else Block</span><span class="kw-chip">finally Block</span><span class="kw-chip">raise Keyword</span><span class="kw-chip">Built-in Exceptions</span><span class="kw-chip">ZeroDivisionError</span><span class="kw-chip">FileNotFoundError</span></div></div></div></article>
-<article class="question-card" data-qid="q011-python-mysql-crud" data-index="11" data-unit="U2" data-marks="9"><div class="q-header"><div class="q-kicker-row"><span class="q-kicker">Q11 · U2 · Theory · 9 Marks</span><div class="q-header-actions"><button type="button" class="done-toggle-btn interactive" data-qid="q011-python-mysql-crud" onclick="toggleDone(this.dataset.qid)">✓ Mark Done</button></div></div><h2 class="question-title">Explain Python–MySQL Connectivity and Write a Complete CRUD Application using mysql.connector.</h2><div class="q-meta-row"><span class="badge badge-high" role="status">HIGH</span><span class="stars" aria-label="Probability 3 of 3">★★★</span><span class="meta-chip co-chip">CO-1 · A</span><button type="button" class="meta-chip pair-chip interactive" data-partner="q008-file-handling-modes-text" onclick="selectQuestion(this.dataset.partner)" title="Jump to Q4/Q5 pair partner">PAIR P1 &rarr; partner: q008-file-handli</button><span class="meta-chip pred-chip">PREDICTED</span><span class="meta-chip new-chip">NEW</span></div><div class="q-appearances">PYQ / Source: 0 old PYQs (Brand-New U2 8h); QB U2 Q7,Q10; LJ Q12,Q13,Q36</div></div><div class="tab-bar" data-qid="q011-python-mysql-crud"><button type="button" class="tab active" data-tab="answer" data-qid="q011-python-mysql-crud" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button></div><div class="tab-content active" id="answer-q011-python-mysql-crud"><div class="answer-body">
+<article class="question-card" data-qid="q011-python-mysql-crud" data-index="11" data-unit="U2" data-marks="9"><div class="q-header"><div class="q-kicker-row"><span class="q-kicker">Q11 · U2 · Theory · 9 Marks</span><div class="q-header-actions"><button type="button" class="done-toggle-btn interactive" data-qid="q011-python-mysql-crud" onclick="toggleDone(this.dataset.qid)">✓ Mark Done</button></div></div><h2 class="question-title">Explain Python–MySQL Connectivity and Write a Complete CRUD Application using mysql.connector.</h2><div class="q-meta-row"><span class="badge badge-high" role="status">HIGH</span><span class="stars" aria-label="Probability 3 of 3">★★★</span><span class="meta-chip co-chip">CO-1 · A</span><button type="button" class="meta-chip pair-chip interactive" data-partner="q008-file-handling-modes-text" onclick="selectQuestion(this.dataset.partner)" title="Jump to Q4/Q5 pair partner">PAIR P1 &rarr; Q08 (File I/O)</button><span class="meta-chip pred-chip">PREDICTED</span><span class="meta-chip new-chip">NEW</span></div><div class="q-appearances">PYQ / Source: 0 old PYQs (Brand-New U2 8h); QB U2 Q7,Q10; LJ Q12,Q13,Q36</div></div><div class="tab-bar" data-qid="q011-python-mysql-crud"><button type="button" class="tab active" data-tab="answer" data-qid="q011-python-mysql-crud" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button></div><div class="tab-content active" id="answer-q011-python-mysql-crud"><div class="answer-body">
 <p class="def"><strong>Python–MySQL connectivity</strong> uses the <code>mysql.connector</code> DB-API driver to connect Python applications to MySQL databases and execute SQL CRUD operations.</p>
 <div class="simple-box"><strong>In simple words:</strong>
   <ul>
@@ -1141,10 +1149,15 @@ with open("students.dat", "rb") as bf:
 </svg>
 <p class="figcap">Fig 2.2: Python–MySQL DB-API Connection &amp; Transaction Lifecycle</p>
 </div>
+<h4>DB-API Lifecycle &amp; Cleanup Rules</h4>
+<ul>
+  <li><strong>Initialize Handles First:</strong> Set <code>con, cur = None, None</code> before <code>try:</code> so <code>finally:</code> never raises <code>UnboundLocalError</code> if connecting fails.</li>
+  <li><strong>Guard Resource Cleanup:</strong> Close <code>cur</code> only when created and close <code>con</code> only when still connected.</li>
+</ul>
 <h4>Complete Employee CRUD Application (QB U2 Q10 &amp; LJ Q36)</h4>
 <pre class="code">import mysql.connector
 
-con = None
+con, cur = None, None
 try:
     con = mysql.connector.connect(
         host="localhost", user="root", password="pwd", database="company"
@@ -1174,12 +1187,13 @@ try:
 except mysql.connector.Error as err:
     print("MySQL Error:", err)
 finally:
-    if con and con.is_connected():
+    if cur:
         cur.close()
+    if con and con.is_connected():
         con.close()</pre>
 <p class="note"><strong>Conclusion:</strong> Always call <code>con.commit()</code> after <code>INSERT/UPDATE/DELETE</code> and close cursor/connection inside <code>finally</code>.</p>
 <div class="tier-cuts-wrap"><div class="label-sm" style="margin-bottom:8px;">W26 Mark-Tier Cuts (Stop at your question's mark weight)</div><details class="tier-cut" data-tier="3"><summary>✂️ 3-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Define CRUD (Create/Insert, Read/Select, Update, Delete) and list the 5 DB-API steps shown in Fig 2.2.</p></div></details><details class="tier-cut" data-tier="4"><summary>✂️ 4-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Explain <code>mysql.connector.connect()</code>, <code>cursor()</code>, <code>commit()</code>, and write an INSERT + SELECT snippet.</p></div></details><details class="tier-cut" data-tier="5"><summary>✂️ 5-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Include Fig 2.2 workflow, SQL CRUD operations, and exception handling with <code>finally</code> close.</p></div></details><details class="tier-cut" data-tier="7"><summary>✂️ 7-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Write the full workflow, parameterized <code>%s</code> safety note, and the complete Employee CRUD code (Create, Insert, Search, Update, Delete).</p></div></details></div><div class="keywords-section"><span class="keywords-label">Keywords for Examiner:</span><span class="kw-chip">mysql.connector</span><span class="kw-chip">cursor()</span><span class="kw-chip">con.commit()</span><span class="kw-chip">fetchall()</span><span class="kw-chip">CRUD Operations</span><span class="kw-chip">Parameterized %s</span><span class="kw-chip">finally Close</span></div></div></div></article>
-<article class="question-card" data-qid="q012-data-science-lifecycle" data-index="12" data-unit="U3" data-marks="7"><div class="q-header"><div class="q-kicker-row"><span class="q-kicker">Q12 · U3 · Theory · 7 Marks</span><div class="q-header-actions"><button type="button" class="done-toggle-btn interactive" data-qid="q012-data-science-lifecycle" onclick="toggleDone(this.dataset.qid)">✓ Mark Done</button></div></div><h2 class="question-title">Explain Data Science Emergence, Fundamentals, and the Data Science Life Cycle with Diagram.</h2><div class="q-meta-row"><span class="badge badge-high" role="status">HIGH</span><span class="stars" aria-label="Probability 3 of 3">★★★</span><span class="meta-chip co-chip">CO-3 · U</span><button type="button" class="meta-chip pair-chip interactive" data-partner="q017-descriptive-statistics" onclick="selectQuestion(this.dataset.partner)" title="Jump to Q4/Q5 pair partner">PAIR P6 &rarr; partner: q017-descriptive</button><span class="meta-chip pred-chip">PREDICTED</span></div><div class="q-appearances">PYQ / Source: W-25 Q2(c) 7M; W-24 Q2(b) 4M; S-24 Q2(c) 7M; W-23 Q2(b) 4M; QB U3 Q1,Q4,Q10; LJ Q14</div></div><div class="tab-bar" data-qid="q012-data-science-lifecycle"><button type="button" class="tab active" data-tab="answer" data-qid="q012-data-science-lifecycle" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button></div><div class="tab-content active" id="answer-q012-data-science-lifecycle"><div class="answer-body">
+<article class="question-card" data-qid="q012-data-science-lifecycle" data-index="12" data-unit="U3" data-marks="7"><div class="q-header"><div class="q-kicker-row"><span class="q-kicker">Q12 · U3 · Theory · 7 Marks</span><div class="q-header-actions"><button type="button" class="done-toggle-btn interactive" data-qid="q012-data-science-lifecycle" onclick="toggleDone(this.dataset.qid)">✓ Mark Done</button></div></div><h2 class="question-title">Explain Data Science Emergence, Fundamentals, and the Data Science Life Cycle with Diagram.</h2><div class="q-meta-row"><span class="badge badge-high" role="status">HIGH</span><span class="stars" aria-label="Probability 3 of 3">★★★</span><span class="meta-chip co-chip">CO-3 · U</span><button type="button" class="meta-chip pair-chip interactive" data-partner="q017-descriptive-statistics" onclick="selectQuestion(this.dataset.partner)" title="Jump to Q4/Q5 pair partner">PAIR P6 &rarr; Q17 (Descriptive Stats)</button><span class="meta-chip pred-chip">PREDICTED</span></div><div class="q-appearances">PYQ / Source: W-25 Q2(c) 7M; W-24 Q2(b) 4M; S-24 Q2(c) 7M; W-23 Q2(b) 4M; QB U3 Q1,Q4,Q10; LJ Q14</div></div><div class="tab-bar" data-qid="q012-data-science-lifecycle"><button type="button" class="tab active" data-tab="answer" data-qid="q012-data-science-lifecycle" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button></div><div class="tab-content active" id="answer-q012-data-science-lifecycle"><div class="answer-body">
 <p class="def"><strong>Data Science</strong> is an interdisciplinary field combining statistics, programming, machine learning, and domain expertise to extract actionable insights from raw data.</p>
 <div class="simple-box"><strong>In simple words:</strong>
   <ul>
@@ -1227,12 +1241,23 @@ finally:
 </svg>
 <p class="figcap">Fig 3.1: 8-Stage Iterative Data Science Life Cycle / Pipeline</p>
 </div>
-<h4>Emergence Drivers &amp; Pipeline Stages</h4>
+<h4>Emergence Drivers &amp; Key Fundamentals</h4>
 <ul>
-  <li><strong>Why It Emerged:</strong> Big data explosion, cheap cloud storage, GPU compute power, and business automation needs.</li>
-  <li><strong>Stages 1–4 (Prep &amp; EDA):</strong> Define KPIs, gather multi-source data, clean missing/duplicate values, and visualize distributions.</li>
-  <li><strong>Stages 5–8 (Model &amp; Ops):</strong> Fit ML models, evaluate on unseen test splits, deploy to production, and monitor drift.</li>
+  <li><strong>Data &amp; Storage Growth:</strong> Petabyte web/IoT logs combined with affordable cloud storage made large-scale analytics practical.</li>
+  <li><strong>Compute &amp; Open Tooling:</strong> Multi-core GPUs plus Python, NumPy, Pandas, and Scikit-learn democratized statistical modeling.</li>
+  <li><strong>Core Pillar Blend:</strong> Data Science integrates statistics, domain expertise, and software engineering to turn raw data into decisions.</li>
 </ul>
+<h4>8-Stage Data Science Life Cycle</h4>
+<ol>
+  <li><strong>1. Problem Framing:</strong> Translate business goals into measurable ML metrics such as accuracy, RMSE, or churn rate.</li>
+  <li><strong>2. Data Acquisition:</strong> Gather raw datasets from SQL databases, CSV logs, REST APIs, or web scrapers.</li>
+  <li><strong>3. Data Cleaning:</strong> Fix missing nulls, duplicate rows, inconsistent formats, and invalid data types.</li>
+  <li><strong>4. Exploratory Analysis (EDA):</strong> Summarize distributions, correlations, and outliers using descriptive statistics and charts.</li>
+  <li><strong>5. Feature Engineering:</strong> Create domain features, encode categorical labels, and scale numeric ranges cleanly.</li>
+  <li><strong>6. Modeling:</strong> Fit supervised or unsupervised Scikit-learn models on prepared training splits.</li>
+  <li><strong>7. Evaluation:</strong> Validate generalization on unseen test data using precision, recall, F1, or R².</li>
+  <li><strong>8. Deployment &amp; Monitoring:</strong> Serve predictions via APIs/dashboards and monitor accuracy or data drift over time.</li>
+</ol>
 <p class="note"><strong>Conclusion:</strong> The Data Science Life Cycle is iterative: evaluation or monitoring feedback often loops back to better cleaning or feature engineering.</p>
 <div class="tier-cuts-wrap"><div class="label-sm" style="margin-bottom:8px;">W26 Mark-Tier Cuts (Stop at your question's mark weight)</div><details class="tier-cut" data-tier="3"><summary>✂️ 3-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Define Data Science, list 2 applications (fraud detection, recommendations), and name the 8 pipeline stages.</p></div></details><details class="tier-cut" data-tier="4"><summary>✂️ 4-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Explain the 8 stages of Fig 3.1 concisely (2 lines per stage group) with one real-world e-commerce example.</p></div></details><details class="tier-cut" data-tier="5"><summary>✂️ 5-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Include Emergence drivers, Fig 3.1 diagram, and purpose of each of the 8 stages with the telecom churn example.</p></div></details></div><div class="keywords-section"><span class="keywords-label">Keywords for Examiner:</span><span class="kw-chip">Data Science Life Cycle</span><span class="kw-chip">Problem Definition</span><span class="kw-chip">Data Cleaning</span><span class="kw-chip">Exploratory Data Analysis</span><span class="kw-chip">Model Evaluation</span><span class="kw-chip">Deployment &amp; Monitoring</span></div></div></div></article>
 <article class="question-card" data-qid="q013-role-of-python-in-ds" data-index="13" data-unit="U3" data-marks="7"><div class="q-header"><div class="q-kicker-row"><span class="q-kicker">Q13 · U3 · Theory · 7 Marks</span><div class="q-header-actions"><button type="button" class="done-toggle-btn interactive" data-qid="q013-role-of-python-in-ds" onclick="toggleDone(this.dataset.qid)">✓ Mark Done</button></div></div><h2 class="question-title">Explain the Role of Python and Its Library Ecosystem in Data Science.</h2><div class="q-meta-row"><span class="badge badge-high" role="status">HIGH</span><span class="stars" aria-label="Probability 3 of 3">★★★</span><span class="meta-chip co-chip">CO-3 · U</span><span class="meta-chip pred-chip">PREDICTED</span></div><div class="q-appearances">PYQ / Source: S-26 Q1(b) 4M; W-25 Q1(a) 3M, Q2(c)OR 7M; S-24 Q2(c)OR 7M; QB U3 Q11; LJ Q18</div></div><div class="tab-bar" data-qid="q013-role-of-python-in-ds"><button type="button" class="tab active" data-tab="answer" data-qid="q013-role-of-python-in-ds" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button></div><div class="tab-content active" id="answer-q013-role-of-python-in-ds"><div class="answer-body">
@@ -1288,6 +1313,11 @@ print("Mean Sales:", df["Sales"].mean())</pre>
   </tbody>
 </table>
 </div>
+<h4>Selecting Statistics by Measurement Scale</h4>
+<ul>
+  <li><strong>Categorical (Nominal / Ordinal):</strong> Summarize with mode, frequency counts, bar charts, or median ranks — never compute an arithmetic mean.</li>
+  <li><strong>Numeric (Interval / Ratio):</strong> Use mean, variance, correlation, histograms, and scatter plots; percentage ratios require Ratio scale with true zero.</li>
+</ul>
 <p class="note"><strong>Conclusion:</strong> Identifying whether data is categorical (Nominal/Ordinal) or quantitative (Interval/Ratio) dictates valid summary metrics and chart choices.</p>
 <div class="keywords-section"><span class="keywords-label">Keywords for Examiner:</span><span class="kw-chip">Categorical Data</span><span class="kw-chip">Nominal Scale</span><span class="kw-chip">Ordinal Scale</span><span class="kw-chip">Interval Scale</span><span class="kw-chip">Ratio Scale</span><span class="kw-chip">True Zero</span></div></div></div></article>
 <article class="question-card card-compare" data-qid="q015-four-types-data-analytics" data-index="15" data-unit="U3" data-marks="4"><div class="q-header"><div class="q-kicker-row"><span class="q-kicker">Q15 · U3 · Comparison · 4 Marks</span><div class="q-header-actions"><button type="button" class="done-toggle-btn interactive" data-qid="q015-four-types-data-analytics" onclick="toggleDone(this.dataset.qid)">✓ Mark Done</button></div></div><h2 class="question-title">Explain the Four Types of Data Analytics: Descriptive, Diagnostic, Predictive, and Prescriptive.</h2><div class="q-meta-row"><span class="badge badge-medium" role="status">MEDIUM</span><span class="stars" aria-label="Probability 2 of 3">★★☆</span><span class="meta-chip co-chip">CO-3 · U</span><span class="meta-chip pred-chip">PREDICTED</span><span class="meta-chip new-chip">NEW</span></div><div class="q-appearances">PYQ / Source: 0 old PYQs (BE05000231 Syllabus U3); QB U3 Q6; LJ Q18</div></div><div class="tab-bar" data-qid="q015-four-types-data-analytics"><button type="button" class="tab active" data-tab="answer" data-qid="q015-four-types-data-analytics" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button></div><div class="tab-content active" id="answer-q015-four-types-data-analytics"><div class="answer-body">
@@ -1308,6 +1338,11 @@ print("Mean Sales:", df["Sales"].mean())</pre>
   </tbody>
 </table>
 </div>
+<h4>Analytics Maturity Progression</h4>
+<ul>
+  <li><strong>Backward-Looking (Descriptive &amp; Diagnostic):</strong> Establish baseline dashboards first to quantify KPIs and isolate historical root causes.</li>
+  <li><strong>Forward-Looking (Predictive &amp; Prescriptive):</strong> Apply ML models and optimization rules to forecast trends and automate decisions.</li>
+</ul>
 <p class="note"><strong>Conclusion:</strong> Organizations build Descriptive/Diagnostic dashboards first before deploying Predictive and Prescriptive ML models.</p>
 <div class="keywords-section"><span class="keywords-label">Keywords for Examiner:</span><span class="kw-chip">Descriptive Analytics</span><span class="kw-chip">Diagnostic Analytics</span><span class="kw-chip">Predictive Analytics</span><span class="kw-chip">Prescriptive Analytics</span><span class="kw-chip">Root-Cause Analysis</span></div></div></div></article>
 <article class="question-card card-compare" data-qid="q016-univariate-bivariate-multivariate" data-index="16" data-unit="U3" data-marks="4"><div class="q-header"><div class="q-kicker-row"><span class="q-kicker">Q16 · U3 · Comparison · 4 Marks</span><div class="q-header-actions"><button type="button" class="done-toggle-btn interactive" data-qid="q016-univariate-bivariate-multivariate" onclick="toggleDone(this.dataset.qid)">✓ Mark Done</button></div></div><h2 class="question-title">Differentiate Between Univariate, Bivariate, and Multivariate Data Analysis with Examples.</h2><div class="q-meta-row"><span class="badge badge-medium" role="status">MEDIUM</span><span class="stars" aria-label="Probability 2 of 3">★★☆</span><span class="meta-chip co-chip">CO-3 · U/N</span><span class="meta-chip pred-chip">PREDICTED</span></div><div class="q-appearances">PYQ / Source: W-23 Q5(c)OR 7M (EDA Approach); QB U3 Q2,Q5; LJ Q15</div></div><div class="tab-bar" data-qid="q016-univariate-bivariate-multivariate"><button type="button" class="tab active" data-tab="answer" data-qid="q016-univariate-bivariate-multivariate" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button></div><div class="tab-content active" id="answer-q016-univariate-bivariate-multivariate"><div class="answer-body">
@@ -1328,9 +1363,14 @@ print("Mean Sales:", df["Sales"].mean())</pre>
   </tbody>
 </table>
 </div>
+<h4>When to Apply Each Analysis Mode</h4>
+<ul>
+  <li><strong>Start Univariate:</strong> Check missingness, skewness, and outliers column-by-column before testing feature relationships.</li>
+  <li><strong>Advance to Bi/Multivariate:</strong> Use scatter plots, correlation matrices, and PCA to spot collinear predictors and clusters.</li>
+</ul>
 <p class="note"><strong>Conclusion:</strong> EDA progresses sequentially from Univariate sanity checks to Bivariate relationships and Multivariate modeling.</p>
 <div class="keywords-section"><span class="keywords-label">Keywords for Examiner:</span><span class="kw-chip">Univariate Analysis</span><span class="kw-chip">Bivariate Analysis</span><span class="kw-chip">Multivariate Analysis</span><span class="kw-chip">Exploratory Data Analysis</span><span class="kw-chip">Scatter Plot</span><span class="kw-chip">PCA</span></div></div></div></article>
-<article class="question-card card-numerical" data-qid="q017-descriptive-statistics" data-index="17" data-unit="U3" data-marks="7"><div class="q-header"><div class="q-kicker-row"><span class="q-kicker">Q17 · U3 · Numerical · 7 Marks</span><div class="q-header-actions"><button type="button" class="done-toggle-btn interactive" data-qid="q017-descriptive-statistics" onclick="toggleDone(this.dataset.qid)">✓ Mark Done</button></div></div><h2 class="question-title">Explain Descriptive Statistics: Central Tendency, Dispersion, Location, Skewness &amp; Kurtosis (with Numerical).</h2><div class="q-meta-row"><span class="badge badge-high" role="status">HIGH</span><span class="stars" aria-label="Probability 3 of 3">★★★</span><span class="meta-chip co-chip">CO-3 · U/A</span><button type="button" class="meta-chip pair-chip interactive" data-partner="q012-data-science-lifecycle" onclick="selectQuestion(this.dataset.partner)" title="Jump to Q4/Q5 pair partner">PAIR P6 &rarr; partner: q012-data-scienc</button><span class="meta-chip pred-chip">PREDICTED</span></div><div class="q-appearances">PYQ / Source: S-26 Q4(c) 7M; W-25 Q5(b) 4M; W-24 Q4(c) 7M; S-24 Q5(c)OR 7M; W-23 Q5(b)OR 4M; QB U3 Q8,Q9; LJ Q16,Q17</div></div><div class="tab-bar" data-qid="q017-descriptive-statistics"><button type="button" class="tab active" data-tab="answer" data-qid="q017-descriptive-statistics" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button><button type="button" class="tab" data-tab="practice" data-qid="q017-descriptive-statistics" onclick="switchTab(this)"><span class="tab-emoji">🔢</span><span class="tab-label">Practice</span></button></div><div class="tab-content active" id="answer-q017-descriptive-statistics"><div class="answer-body">
+<article class="question-card card-numerical" data-qid="q017-descriptive-statistics" data-index="17" data-unit="U3" data-marks="7"><div class="q-header"><div class="q-kicker-row"><span class="q-kicker">Q17 · U3 · Numerical · 7 Marks</span><div class="q-header-actions"><button type="button" class="done-toggle-btn interactive" data-qid="q017-descriptive-statistics" onclick="toggleDone(this.dataset.qid)">✓ Mark Done</button></div></div><h2 class="question-title">Explain Descriptive Statistics: Central Tendency, Dispersion, Location, Skewness &amp; Kurtosis (with Numerical).</h2><div class="q-meta-row"><span class="badge badge-high" role="status">HIGH</span><span class="stars" aria-label="Probability 3 of 3">★★★</span><span class="meta-chip co-chip">CO-3 · U/A</span><button type="button" class="meta-chip pair-chip interactive" data-partner="q012-data-science-lifecycle" onclick="selectQuestion(this.dataset.partner)" title="Jump to Q4/Q5 pair partner">PAIR P6 &rarr; Q12 (DS Life Cycle)</button><span class="meta-chip pred-chip">PREDICTED</span></div><div class="q-appearances">PYQ / Source: S-26 Q4(c) 7M; W-25 Q5(b) 4M; W-24 Q4(c) 7M; S-24 Q5(c)OR 7M; W-23 Q5(b)OR 4M; QB U3 Q8,Q9; LJ Q16,Q17</div></div><div class="tab-bar" data-qid="q017-descriptive-statistics"><button type="button" class="tab active" data-tab="answer" data-qid="q017-descriptive-statistics" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button><button type="button" class="tab" data-tab="practice" data-qid="q017-descriptive-statistics" onclick="switchTab(this)"><span class="tab-emoji">🔢</span><span class="tab-label">Practice</span></button></div><div class="tab-content active" id="answer-q017-descriptive-statistics"><div class="answer-body">
 <p class="def"><strong>Descriptive statistics</strong> summarize numerical datasets using measures of central tendency, dispersion, relative location (quartiles), skewness, and kurtosis.</p>
 <div class="simple-box"><strong>In simple words:</strong>
   <ul>
@@ -1357,13 +1397,24 @@ print("Mean Sales:", df["Sales"].mean())</pre>
 </svg>
 <p class="figcap">Fig 3.2: Distribution Shape — Skewness (Asymmetry) &amp; Mean-Median Ordering</p>
 </div>
-<h4>Key Measures, Formulas &amp; Python Code</h4>
+<div class="intuition-box"><strong>Quick Example:</strong> Marks <code>[50, 55, 60, 62, 99]</code> pull Mean up to <code>65.2</code> while Median stays <code>60</code> — positive skewness flags that upper outlier.</div>
+<h4>Key Measures &amp; Formulas</h4>
 <ul>
   <li><strong>Central Tendency:</strong> Mean <code>x̄ = Σx / n</code>; Median = middle sorted value; Mode = most frequent value.</li>
   <li><strong>Dispersion:</strong> Range = <code>Max − Min</code>; Population Variance <code>σ² = Σ(x − μ)² / N</code>; Standard Deviation <code>σ = √σ²</code>.</li>
   <li><strong>Location:</strong> Quartiles <code>Q1 (25%)</code>, <code>Q2 (50% Median)</code>, <code>Q3 (75%)</code>; Interquartile Range <code>IQR = Q3 − Q1</code>.</li>
   <li><strong>Shape:</strong> Skewness = <code>0</code> (symmetric), <code>&gt;0</code> (right tail), <code>&lt;0</code> (left tail); Excess Kurtosis &gt; 0 (Leptokurtic heavy tails) vs &lt; 0 (Platykurtic flat).</li>
 </ul>
+<h4>Worked Numerical Example (X = [10, 20, 30, 40, 50])</h4>
+<div class="step-block"><strong>Step-by-Step Descriptive Calculation:</strong>
+  <ol>
+    <li><strong>Mean &amp; Median:</strong> <code>x̄ = (10+20+30+40+50) / 5 = 30</code>; middle value <code>Median = 30</code>; <code>Range = 50 − 10 = 40</code>.</li>
+    <li><strong>Squared Deviations:</strong> <code>(−20)² + (−10)² + 0² + 10² + 20² = 400 + 100 + 0 + 100 + 400 = 1000</code>.</li>
+    <li><strong>Variance &amp; SD:</strong> <code>σ² = 1000 / 5 = 200</code>; Standard Deviation <code>σ = √200 ≈ 14.14</code>; symmetric <code>Skewness = 0</code>.</li>
+  </ol>
+</div>
+<div class="result-box"><strong>Final Answer:</strong> Mean = 30, Median = 30, Range = 40, σ² = 200, σ ≈ 14.14, Skewness = 0.</div>
+<h4>Python Verification Code</h4>
 <pre class="code">import pandas as pd
 s = pd.Series([10, 20, 30, 40, 50])
 print("Mean:", s.mean(), "Median:", s.median(), "Var(ddof=0):", s.var(ddof=0))
@@ -1394,11 +1445,16 @@ print("Skewness:", s.skew(), "Excess Kurtosis:", s.kurt())</pre>
   </tbody>
 </table>
 </div>
+<h4>EDA Scaling Scenario &amp; Python Code</h4>
+<ul>
+  <li><strong>Unit Scaling Trap (W-25 Q1c):</strong> Scaling height from meters to millimeters multiplies <code>Cov(X,Y)</code> by 1000, whereas Pearson <code>r</code> stays unchanged.</li>
+</ul>
 <pre class="code">import pandas as pd
 df = pd.DataFrame({"hrs": [2, 4, 6, 8], "marks": [50, 65, 80, 95]})
-print("Cov:", df["hrs"].cov(df["marks"]), "Corr:", df["hrs"].corr(df["marks"]))</pre>
+print("Cov:", df["hrs"].cov(df["marks"]), "Corr:", df["hrs"].corr(df["marks"]))
+# Cov: 25.0  Corr: 1.0 (perfect positive linear relation)</pre>
 <p class="note"><strong>Conclusion:</strong> Always examine Correlation alongside Covariance in EDA so unit scaling never misleads relationship strength (and remember correlation ≠ causation).</p>
-<div class="tier-cuts-wrap"><div class="label-sm" style="margin-bottom:8px;">W26 Mark-Tier Cuts (Stop at your question's mark weight)</div><details class="tier-cut" data-tier="3"><summary>✂️ 3-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Define Covariance and Correlation, write their formulas, and state their ranges (unbounded vs <code>[-1, +1]</code>).</p></div></details><details class="tier-cut" data-tier="4"><summary>✂️ 4-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Include the 6-row Covariance vs Correlation comparison table above and explain scale sensitivity.</p></div></details></div><div class="keywords-section"><span class="keywords-label">Keywords for Examiner:</span><span class="kw-chip">Covariance</span><span class="kw-chip">Pearson Correlation</span><span class="kw-chip">Scale Invariance</span><span class="kw-chip">[-1, +1] Range</span><span class="kw-chip">Multicollinearity</span><span class="kw-chip">df.corr()</span></div></div></div></article>
+<div class="tier-cuts-wrap"><div class="label-sm" style="margin-bottom:8px;">W26 Mark-Tier Cuts (Stop at your question's mark weight)</div><details class="tier-cut" data-tier="3"><summary>✂️ 3-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Define Covariance and Correlation, write their formulas, and state their ranges (unbounded vs <code>[-1, +1]</code>).</p></div></details><details class="tier-cut" data-tier="4"><summary>✂️ 4-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Include the 6-row Covariance vs Correlation comparison table above and explain scale sensitivity.</p></div></details><details class="tier-cut" data-tier="5"><summary>✂️ 5-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Include the 6-row comparison table, the meter-to-mm scaling scenario, and the Pandas <code>cov()</code>/<code>corr()</code> code.</p></div></details><details class="tier-cut" data-tier="7"><summary>✂️ 7-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Write formulas, the 6-row Covariance vs Correlation table, the unit-scaling scenario, and runnable Pandas code.</p></div></details></div><div class="keywords-section"><span class="keywords-label">Keywords for Examiner:</span><span class="kw-chip">Covariance</span><span class="kw-chip">Pearson Correlation</span><span class="kw-chip">Scale Invariance</span><span class="kw-chip">[-1, +1] Range</span><span class="kw-chip">Multicollinearity</span><span class="kw-chip">df.corr()</span></div></div></div></article>
 <article class="question-card card-compare" data-qid="q019-numpy-multidimensional-arrays" data-index="19" data-unit="U4" data-marks="7"><div class="q-header"><div class="q-kicker-row"><span class="q-kicker">Q19 · U4 · Comparison · 7 Marks</span><div class="q-header-actions"><button type="button" class="done-toggle-btn interactive" data-qid="q019-numpy-multidimensional-arrays" onclick="toggleDone(this.dataset.qid)">✓ Mark Done</button></div></div><h2 class="question-title">Explain NumPy Multidimensional Arrays, Indexing, Operations, and Compare NumPy Array vs Python List.</h2><div class="q-meta-row"><span class="badge badge-high" role="status">HIGH</span><span class="stars" aria-label="Probability 3 of 3">★★★</span><span class="meta-chip co-chip">CO-2 · A</span><span class="meta-chip pred-chip">PREDICTED</span></div><div class="q-appearances">PYQ / Source: S-24 Q1(b) 4M; QB U4 Q2,Q5,Q8; LJ Q18</div></div><div class="tab-bar" data-qid="q019-numpy-multidimensional-arrays"><button type="button" class="tab active" data-tab="answer" data-qid="q019-numpy-multidimensional-arrays" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button></div><div class="tab-content active" id="answer-q019-numpy-multidimensional-arrays"><div class="answer-body">
 <p class="def"><strong>NumPy (Numerical Python)</strong> provides the homogeneous N-dimensional <code>ndarray</code> object and vectorized C-speed routines for scientific computing.</p>
 <div class="simple-box"><strong>In simple words:</strong>
@@ -1424,12 +1480,12 @@ print("Cov:", df["hrs"].cov(df["marks"]), "Corr:", df["hrs"].corr(df["marks"]))<
   </tbody>
 </table>
 </div>
+<h4>Array Attributes, Slicing &amp; Vectorized Code</h4>
 <pre class="code">import numpy as np
 a = np.array([[1, 2.5, 3], [4, 5, 6.5]])
 print(a.shape, a.ndim, a.itemsize, a.nbytes)   # (2, 3) 2 8 48
 print("Slice row 1, cols 0:2:", a[1, 0:2])     # [4. 5.]
-print("Vectorized x2 + 1:
-", a * 2 + 1)</pre>
+print("Vectorized x2 + 1:\n", a * 2 + 1)</pre>
 <p class="note"><strong>Trade-off Conclusion:</strong> Use NumPy arrays for large numerical matrices and broadcasting, and Python lists for small heterogeneous sequences.</p>
 <div class="tier-cuts-wrap"><div class="label-sm" style="margin-bottom:8px;">W26 Mark-Tier Cuts (Stop at your question's mark weight)</div><details class="tier-cut" data-tier="3"><summary>✂️ 3-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Define NumPy, list 2 advantages (speed, memory), and state 4 differences between <code>ndarray</code> and Python <code>list</code>.</p></div></details><details class="tier-cut" data-tier="4"><summary>✂️ 4-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Trace <code>shape</code>, <code>ndim</code>, <code>itemsize</code>, and <code>nbytes</code> for a 2×3 <code>float64</code> array plus 4 comparison rows.</p></div></details><details class="tier-cut" data-tier="5"><summary>✂️ 5-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Include the full 7-row comparison table and runnable <code>ndarray</code> creation, 2D slicing, and vectorized arithmetic code.</p></div></details></div><div class="keywords-section"><span class="keywords-label">Keywords for Examiner:</span><span class="kw-chip">ndarray</span><span class="kw-chip">Contiguous Memory</span><span class="kw-chip">Vectorized Operations</span><span class="kw-chip">Broadcasting</span><span class="kw-chip">shape &amp; ndim</span><span class="kw-chip">itemsize &amp; nbytes</span></div></div></div></article>
 <article class="question-card card-compare" data-qid="q020-pandas-series-dataframe" data-index="20" data-unit="U4" data-marks="7"><div class="q-header"><div class="q-kicker-row"><span class="q-kicker">Q20 · U4 · Comparison · 7 Marks</span><div class="q-header-actions"><button type="button" class="done-toggle-btn interactive" data-qid="q020-pandas-series-dataframe" onclick="toggleDone(this.dataset.qid)">✓ Mark Done</button></div></div><h2 class="question-title">Explain Pandas Series and DataFrame, Key Attributes (shape, tail, describe), and Compare NumPy vs Pandas.</h2><div class="q-meta-row"><span class="badge badge-high" role="status">HIGH</span><span class="stars" aria-label="Probability 3 of 3">★★★</span><span class="meta-chip co-chip">CO-2 · U/A</span><span class="meta-chip pred-chip">PREDICTED</span></div><div class="q-appearances">PYQ / Source: W-25 Q3(a)OR 3M; W-24 Q2(c)OR 7M; S-24 Q3(a) 3M; W-23 Q3(b)OR 4M; QB U4 Q3,Q6,Q9</div></div><div class="tab-bar" data-qid="q020-pandas-series-dataframe"><button type="button" class="tab active" data-tab="answer" data-qid="q020-pandas-series-dataframe" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button></div><div class="tab-content active" id="answer-q020-pandas-series-dataframe"><div class="answer-body">
@@ -1456,16 +1512,14 @@ print("Vectorized x2 + 1:
   </tbody>
 </table>
 </div>
+<h4>Series &amp; DataFrame Attributes Demo</h4>
 <pre class="code">import pandas as pd
 s = pd.Series([85, 90, 78], index=["A", "B", "C"])
 df = pd.DataFrame({"Name": ["Rahul", "Priya", "Amit"], "Marks": [85, 90, 78]})
 print("Shape:", df.shape)          # (3, 2)
-print("Last 2 rows:
-", df.tail(2))
-print("Summary:
-", df.describe())
-print("Marks column:
-", df["Marks"])</pre>
+print("Last 2 rows:\n", df.tail(2))
+print("Summary:\n", df.describe())
+print("Marks column:\n", df["Marks"])</pre>
 <p class="note"><strong>Trade-off Conclusion:</strong> Load and clean tabular datasets in Pandas DataFrames, then pass numeric feature arrays to NumPy/Scikit-learn.</p>
 <div class="tier-cuts-wrap"><div class="label-sm" style="margin-bottom:8px;">W26 Mark-Tier Cuts (Stop at your question's mark weight)</div><details class="tier-cut" data-tier="3"><summary>✂️ 3-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Define Pandas, name its two structures (<code>Series</code> 1D, <code>DataFrame</code> 2D), and list 3 advantages.</p></div></details><details class="tier-cut" data-tier="4"><summary>✂️ 4-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Include the 6-row <strong>NumPy vs Pandas</strong> comparison table above with one DataFrame creation snippet.</p></div></details><details class="tier-cut" data-tier="5"><summary>✂️ 5-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Explain Series vs DataFrame, demonstrate <code>shape</code>, <code>tail()</code>, and <code>describe()</code>, and include the NumPy vs Pandas table.</p></div></details></div><div class="keywords-section"><span class="keywords-label">Keywords for Examiner:</span><span class="kw-chip">Series (1D)</span><span class="kw-chip">DataFrame (2D)</span><span class="kw-chip">df.shape</span><span class="kw-chip">df.tail()</span><span class="kw-chip">df.describe()</span><span class="kw-chip">Labeled Indexing</span></div></div></div></article>
 <article class="question-card card-compare" data-qid="q021-supervised-unsupervised-interfaces" data-index="21" data-unit="U4" data-marks="4"><div class="q-header"><div class="q-kicker-row"><span class="q-kicker">Q21 · U4 · Comparison · 4 Marks</span><div class="q-header-actions"><button type="button" class="done-toggle-btn interactive" data-qid="q021-supervised-unsupervised-interfaces" onclick="toggleDone(this.dataset.qid)">✓ Mark Done</button></div></div><h2 class="question-title">Compare Supervised vs Unsupervised Learning and Explain Scikit-learn Interfaces &amp; Core Functions.</h2><div class="q-meta-row"><span class="badge badge-medium" role="status">MEDIUM</span><span class="stars" aria-label="Probability 3 of 3">★★★</span><span class="meta-chip co-chip">CO-2 · U</span><span class="meta-chip pred-chip">PREDICTED</span></div><div class="q-appearances">PYQ / Source: S-26 Q4(a)OR 3M, Q5(a)OR 3M; W-24 Q4(a)OR 3M, Q5(a)OR 3M; S-24 Q5(a)OR 3M; W-23 Q3(b) 4M; QB U4 Q7</div></div><div class="tab-bar" data-qid="q021-supervised-unsupervised-interfaces"><button type="button" class="tab active" data-tab="answer" data-qid="q021-supervised-unsupervised-interfaces" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button></div><div class="tab-content active" id="answer-q021-supervised-unsupervised-interfaces"><div class="answer-body">
@@ -1500,7 +1554,7 @@ print("Marks column:
 </ul>
 <p class="note"><strong>Conclusion:</strong> Scikit-learn's consistent <code>fit / transform / predict</code> API lets you swap Supervised and Unsupervised algorithms effortlessly.</p>
 <div class="keywords-section"><span class="keywords-label">Keywords for Examiner:</span><span class="kw-chip">Supervised Learning</span><span class="kw-chip">Unsupervised Learning</span><span class="kw-chip">Estimator API</span><span class="kw-chip">fit() &amp; predict()</span><span class="kw-chip">fit_transform()</span><span class="kw-chip">train_test_split()</span></div></div></div></article>
-<article class="question-card" data-qid="q022-sklearn-ml-tasks-pipelines" data-index="22" data-unit="U4" data-marks="7"><div class="q-header"><div class="q-kicker-row"><span class="q-kicker">Q22 · U4 · Theory · 7 Marks</span><div class="q-header-actions"><button type="button" class="done-toggle-btn interactive" data-qid="q022-sklearn-ml-tasks-pipelines" onclick="toggleDone(this.dataset.qid)">✓ Mark Done</button></div></div><h2 class="question-title">Explain Classification, Regression, and Clustering in Scikit-learn with Runnable Pipelines.</h2><div class="q-meta-row"><span class="badge badge-high" role="status">HIGH</span><span class="stars" aria-label="Probability 3 of 3">★★★</span><span class="meta-chip co-chip">CO-2 · U/A</span><button type="button" class="meta-chip pair-chip interactive" data-partner="q023-beautifulsoup-web-scraping" onclick="selectQuestion(this.dataset.partner)" title="Jump to Q4/Q5 pair partner">PAIR P2 &rarr; partner: q023-beautifulso</button><span class="meta-chip pred-chip">PREDICTED</span></div><div class="q-appearances">PYQ / Source: S-26 Q4(b)OR 4M, Q5(b) 4M; W-24 Q4(b)OR 4M, Q5(b) 4M; S-24 Q5(c) 7M; W-23 Q5(a) 3M, Q5(b) 4M; QB U4 Q7</div></div><div class="tab-bar" data-qid="q022-sklearn-ml-tasks-pipelines"><button type="button" class="tab active" data-tab="answer" data-qid="q022-sklearn-ml-tasks-pipelines" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button></div><div class="tab-content active" id="answer-q022-sklearn-ml-tasks-pipelines"><div class="answer-body">
+<article class="question-card" data-qid="q022-sklearn-ml-tasks-pipelines" data-index="22" data-unit="U4" data-marks="7"><div class="q-header"><div class="q-kicker-row"><span class="q-kicker">Q22 · U4 · Theory · 7 Marks</span><div class="q-header-actions"><button type="button" class="done-toggle-btn interactive" data-qid="q022-sklearn-ml-tasks-pipelines" onclick="toggleDone(this.dataset.qid)">✓ Mark Done</button></div></div><h2 class="question-title">Explain Classification, Regression, and Clustering in Scikit-learn with Runnable Pipelines.</h2><div class="q-meta-row"><span class="badge badge-high" role="status">HIGH</span><span class="stars" aria-label="Probability 3 of 3">★★★</span><span class="meta-chip co-chip">CO-2 · U/A</span><button type="button" class="meta-chip pair-chip interactive" data-partner="q023-beautifulsoup-web-scraping" onclick="selectQuestion(this.dataset.partner)" title="Jump to Q4/Q5 pair partner">PAIR P2 &rarr; Q23 (BeautifulSoup)</button><span class="meta-chip pred-chip">PREDICTED</span></div><div class="q-appearances">PYQ / Source: S-26 Q4(b)OR 4M, Q5(b) 4M; W-24 Q4(b)OR 4M, Q5(b) 4M; S-24 Q5(c) 7M; W-23 Q5(a) 3M, Q5(b) 4M; QB U4 Q7</div></div><div class="tab-bar" data-qid="q022-sklearn-ml-tasks-pipelines"><button type="button" class="tab active" data-tab="answer" data-qid="q022-sklearn-ml-tasks-pipelines" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button></div><div class="tab-content active" id="answer-q022-sklearn-ml-tasks-pipelines"><div class="answer-body">
 <p class="def"><strong>Scikit-learn ML pipelines</strong> solve Classification (discrete labels), Regression (continuous values), and Clustering (unlabeled groups) through a standard train-test workflow.</p>
 <div class="simple-box"><strong>In simple words:</strong>
   <ul>
@@ -1530,6 +1584,12 @@ print("Marks column:
 </svg>
 <p class="figcap">Fig 4.1: Standard Scikit-learn Estimator Workflow (Split &rarr; Instantiate &rarr; Fit &rarr; Predict &amp; Score)</p>
 </div>
+<h4>Core ML Task Types</h4>
+<ul>
+  <li><strong>Classification (Supervised):</strong> Predicts discrete class labels (<code>0/1</code>, Spam/Ham) using estimators such as <code>LogisticRegression</code> or Decision Trees.</li>
+  <li><strong>Regression (Supervised):</strong> Predicts continuous numbers (marks, house price) using <code>LinearRegression</code> evaluated by RMSE or R².</li>
+  <li><strong>Clustering (Unsupervised):</strong> Discovers natural customer or point clusters via distance metrics (<code>KMeans</code>) without labels.</li>
+</ul>
 <h4>Runnable Classification, Regression &amp; Clustering Code</h4>
 <pre class="code">from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LogisticRegression, LinearRegression
@@ -1553,7 +1613,7 @@ kmeans = KMeans(n_clusters=2, n_init=10, random_state=42).fit(X)
 print("Cluster labels:", kmeans.labels_)</pre>
 <p class="note"><strong>Conclusion:</strong> Classification predicts discrete categories, Regression predicts continuous quantities, and Clustering groups unlabeled points via distance metrics.</p>
 <div class="tier-cuts-wrap"><div class="label-sm" style="margin-bottom:8px;">W26 Mark-Tier Cuts (Stop at your question's mark weight)</div><details class="tier-cut" data-tier="3"><summary>✂️ 3-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Define Classification (discrete labels) vs Clustering (unlabeled groups) and name 1 Scikit-learn class for each.</p></div></details><details class="tier-cut" data-tier="4"><summary>✂️ 4-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Define Classification (or Regression), outline the 4 workflow steps in Fig 4.1, and write the 5-line <code>fit/predict</code> snippet.</p></div></details><details class="tier-cut" data-tier="5"><summary>✂️ 5-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Include Fig 4.1 workflow plus runnable Classification and Regression Scikit-learn code examples.</p></div></details></div><div class="keywords-section"><span class="keywords-label">Keywords for Examiner:</span><span class="kw-chip">Classification</span><span class="kw-chip">Regression</span><span class="kw-chip">KMeans Clustering</span><span class="kw-chip">LogisticRegression</span><span class="kw-chip">LinearRegression</span><span class="kw-chip">train_test_split</span><span class="kw-chip">accuracy_score</span></div></div></div></article>
-<article class="question-card" data-qid="q023-beautifulsoup-web-scraping" data-index="23" data-unit="U4" data-marks="7"><div class="q-header"><div class="q-kicker-row"><span class="q-kicker">Q23 · U4 · Theory · 7 Marks</span><div class="q-header-actions"><button type="button" class="done-toggle-btn interactive" data-qid="q023-beautifulsoup-web-scraping" onclick="toggleDone(this.dataset.qid)">✓ Mark Done</button></div></div><h2 class="question-title">Explain Web Scraping and HTML Parsing using BeautifulSoup with a Complete Python Program.</h2><div class="q-meta-row"><span class="badge badge-high" role="status">HIGH</span><span class="stars" aria-label="Probability 3 of 3">★★★</span><span class="meta-chip co-chip">CO-2 · A</span><button type="button" class="meta-chip pair-chip interactive" data-partner="q022-sklearn-ml-tasks-pipelines" onclick="selectQuestion(this.dataset.partner)" title="Jump to Q4/Q5 pair partner">PAIR P2 &rarr; partner: q022-sklearn-ml-</button><span class="meta-chip pred-chip">PREDICTED</span></div><div class="q-appearances">PYQ / Source: W-25 Q3(c) 7M; QB U4 Q4,Q10</div></div><div class="tab-bar" data-qid="q023-beautifulsoup-web-scraping"><button type="button" class="tab active" data-tab="answer" data-qid="q023-beautifulsoup-web-scraping" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button></div><div class="tab-content active" id="answer-q023-beautifulsoup-web-scraping"><div class="answer-body">
+<article class="question-card" data-qid="q023-beautifulsoup-web-scraping" data-index="23" data-unit="U4" data-marks="7"><div class="q-header"><div class="q-kicker-row"><span class="q-kicker">Q23 · U4 · Theory · 7 Marks</span><div class="q-header-actions"><button type="button" class="done-toggle-btn interactive" data-qid="q023-beautifulsoup-web-scraping" onclick="toggleDone(this.dataset.qid)">✓ Mark Done</button></div></div><h2 class="question-title">Explain Web Scraping and HTML Parsing using BeautifulSoup with a Complete Python Program.</h2><div class="q-meta-row"><span class="badge badge-high" role="status">HIGH</span><span class="stars" aria-label="Probability 3 of 3">★★★</span><span class="meta-chip co-chip">CO-2 · A</span><button type="button" class="meta-chip pair-chip interactive" data-partner="q022-sklearn-ml-tasks-pipelines" onclick="selectQuestion(this.dataset.partner)" title="Jump to Q4/Q5 pair partner">PAIR P2 &rarr; Q22 (Scikit-learn ML)</button><span class="meta-chip pred-chip">PREDICTED</span></div><div class="q-appearances">PYQ / Source: W-25 Q3(c) 7M; QB U4 Q4,Q10</div></div><div class="tab-bar" data-qid="q023-beautifulsoup-web-scraping"><button type="button" class="tab active" data-tab="answer" data-qid="q023-beautifulsoup-web-scraping" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button></div><div class="tab-content active" id="answer-q023-beautifulsoup-web-scraping"><div class="answer-body">
 <p class="def"><strong>BeautifulSoup</strong> (<code>bs4</code>) parses raw HTML/XML documents into a navigable DOM tree to extract structured text, links, and tables for Data Science.</p>
 <div class="simple-box"><strong>In simple words:</strong>
   <ul>
@@ -1583,12 +1643,13 @@ print("Cluster labels:", kmeans.labels_)</pre>
 </svg>
 <p class="figcap">Fig 4.2: BeautifulSoup Web Scraping &amp; HTML DOM Extraction Pipeline</p>
 </div>
-<h4>Key BeautifulSoup Methods &amp; Runnable Program</h4>
+<h4>Key BeautifulSoup Methods</h4>
 <ul>
   <li><strong><code>BeautifulSoup(html, "html.parser")</code>:</strong> Parses HTML string into a DOM tree.</li>
   <li><strong><code>find(tag, attrs)</code> / <code>find_all(tag, class_=...)</code>:</strong> Locates first match or list of all matching tags.</li>
   <li><strong><code>select(css_selector)</code> &amp; <code>.get_text(strip=True)</code>:</strong> Queries via CSS selectors and extracts clean text or attributes like <code>tag["href"]</code>.</li>
 </ul>
+<h4>Runnable HTML Parsing Program</h4>
 <pre class="code">from bs4 import BeautifulSoup
 
 html_doc = '''
@@ -1616,6 +1677,7 @@ for link in soup.find_all("a"):
   <li><strong>Hypothesis Testing:</strong> Computes t-statistics and p-values via <code>ttest_1samp()</code>.</li>
   <li><strong>Descriptive &amp; Shape Metrics:</strong> Calculates <code>stats.skew()</code>, <code>stats.kurtosis()</code>, and <code>stats.zscore()</code>.</li>
 </ul>
+<h4>SciPy Normal Distribution Demo</h4>
 <pre class="code">from scipy import stats
 print("Normal CDF at Z=1.96:", round(stats.norm.cdf(1.96), 4))  # 0.9750</pre>
 <p class="note"><strong>Conclusion:</strong> <code>scipy.stats</code> bridges theoretical probability formulas from Unit 5 directly into one-line Python computations.</p>
@@ -1669,9 +1731,14 @@ print("Normal CDF at Z=1.96:", round(stats.norm.cdf(1.96), 4))  # 0.9750</pre>
   </tbody>
 </table>
 </div>
+<h4>Probability Evaluation Rules</h4>
+<ul>
+  <li><strong>Point vs Interval:</strong> Discrete PMF assigns positive probability to exact points; continuous PDF gives probability only via area under curves.</li>
+  <li><strong>CDF Bridge:</strong> Both discrete and continuous CDFs convert tail queries directly into subtraction: <code>P(a &lt; X ≤ b) = F(b) − F(a)</code>.</li>
+</ul>
 <p class="note"><strong>Trade-off Conclusion:</strong> For continuous variables, single-point probability is always <code>P(X = x) = 0</code>; probabilities are computed over intervals via PDF integrals or CDF differences.</p>
 <div class="tier-cuts-wrap"><div class="label-sm" style="margin-bottom:8px;">W26 Mark-Tier Cuts (Stop at your question's mark weight)</div><details class="tier-cut" data-tier="3"><summary>✂️ 3-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Define Random Variable (discrete vs continuous) and write 3 differences between PMF and PDF.</p></div></details><details class="tier-cut" data-tier="4"><summary>✂️ 4-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Define PMF, PDF, and CDF, state their normalization laws (<code>Σp=1</code>, <code>∫f=1</code>), and include Fig 5.1 intuition.</p></div></details><details class="tier-cut" data-tier="5"><summary>✂️ 5-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Include definitions, Fig 5.1 diagram, and the complete 6-row PMF vs PDF vs CDF comparison table.</p></div></details></div><div class="keywords-section"><span class="keywords-label">Keywords for Examiner:</span><span class="kw-chip">Random Variable</span><span class="kw-chip">Discrete vs Continuous</span><span class="kw-chip">PMF P(X=x)</span><span class="kw-chip">PDF Density</span><span class="kw-chip">CDF P(X≤x)</span><span class="kw-chip">Interval Probability</span></div></div></div></article>
-<article class="question-card card-numerical" data-qid="q026-probability-distributions" data-index="26" data-unit="U5" data-marks="9"><div class="q-header"><div class="q-kicker-row"><span class="q-kicker">Q26 · U5 · Numerical · 9 Marks</span><div class="q-header-actions"><button type="button" class="done-toggle-btn interactive" data-qid="q026-probability-distributions" onclick="toggleDone(this.dataset.qid)">✓ Mark Done</button></div></div><h2 class="question-title">Explain Binomial, Poisson, and Normal Distributions (+ Standard Normal Z-Score) with Numerical &amp; Python Code.</h2><div class="q-meta-row"><span class="badge badge-high" role="status">HIGH</span><span class="stars" aria-label="Probability 3 of 3">★★★</span><span class="meta-chip co-chip">CO-3 · A/N</span><button type="button" class="meta-chip pair-chip interactive" data-partner="q028-one-sample-hypothesis-test" onclick="selectQuestion(this.dataset.partner)" title="Jump to Q4/Q5 pair partner">PAIR P3 &rarr; partner: q028-one-sample-</button><span class="meta-chip pred-chip">PREDICTED</span><span class="meta-chip new-chip">NEW</span></div><div class="q-appearances">PYQ / Source: 0 old PYQs (Brand-New U5); QB U5 Q4,Q6,Q8,Q9; LJ Q20,Q22</div></div><div class="tab-bar" data-qid="q026-probability-distributions"><button type="button" class="tab active" data-tab="answer" data-qid="q026-probability-distributions" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button><button type="button" class="tab" data-tab="practice" data-qid="q026-probability-distributions" onclick="switchTab(this)"><span class="tab-emoji">🔢</span><span class="tab-label">Practice</span></button></div><div class="tab-content active" id="answer-q026-probability-distributions"><div class="answer-body">
+<article class="question-card card-numerical" data-qid="q026-probability-distributions" data-index="26" data-unit="U5" data-marks="9"><div class="q-header"><div class="q-kicker-row"><span class="q-kicker">Q26 · U5 · Numerical · 9 Marks</span><div class="q-header-actions"><button type="button" class="done-toggle-btn interactive" data-qid="q026-probability-distributions" onclick="toggleDone(this.dataset.qid)">✓ Mark Done</button></div></div><h2 class="question-title">Explain Binomial, Poisson, and Normal Distributions (+ Standard Normal Z-Score) with Numerical &amp; Python Code.</h2><div class="q-meta-row"><span class="badge badge-high" role="status">HIGH</span><span class="stars" aria-label="Probability 3 of 3">★★★</span><span class="meta-chip co-chip">CO-3 · A/N</span><button type="button" class="meta-chip pair-chip interactive" data-partner="q028-one-sample-hypothesis-test" onclick="selectQuestion(this.dataset.partner)" title="Jump to Q4/Q5 pair partner">PAIR P3 &rarr; Q28 (t-Test)</button><span class="meta-chip pred-chip">PREDICTED</span><span class="meta-chip new-chip">NEW</span></div><div class="q-appearances">PYQ / Source: 0 old PYQs (Brand-New U5); QB U5 Q4,Q6,Q8,Q9; LJ Q20,Q22</div></div><div class="tab-bar" data-qid="q026-probability-distributions"><button type="button" class="tab active" data-tab="answer" data-qid="q026-probability-distributions" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button><button type="button" class="tab" data-tab="practice" data-qid="q026-probability-distributions" onclick="switchTab(this)"><span class="tab-emoji">🔢</span><span class="tab-label">Practice</span></button></div><div class="tab-content active" id="answer-q026-probability-distributions"><div class="answer-body">
 <p class="def"><strong>Probability distributions</strong> model random phenomena mathematically: <strong>Binomial</strong> and <strong>Poisson</strong> model discrete counts, while <strong>Normal</strong> models continuous symmetric measurements.</p>
 <div class="simple-box"><strong>In simple words:</strong>
   <ul>
@@ -1696,6 +1763,14 @@ print("Normal CDF at Z=1.96:", round(stats.norm.cdf(1.96), 4))  # 0.9750</pre>
 </svg>
 <p class="figcap">Fig 5.2: Normal Distribution Bell Curve &amp; Empirical 68–95–99.7 Rule</p>
 </div>
+<div class="intuition-box"><strong>Quick Example:</strong> Coin flips follow <strong>Binomial</strong> (<code>n=5, p=0.5</code>), hourly helpdesk calls follow <strong>Poisson</strong> (<code>λ=5</code>), and student marks follow <strong>Normal</strong> (<code>μ=60, σ=10</code>).</div>
+<h4>Binomial Conditions &amp; Normal Distribution Properties</h4>
+<ul>
+  <li><strong>4 Binomial Conditions (QB U5 Q8):</strong> Fixed <code>n</code> trials; mutually independent trials; exactly 2 outcomes (Success/Failure); constant probability <code>p</code>.</li>
+  <li><strong>Normal PDF (QB U5 Q9):</strong> <code>f(x) = (1 / (σ√(2π))) · exp(−½ · ((x − μ)/σ)²)</code>, with Z-score <code>Z = (x − μ) / σ</code>.</li>
+  <li><strong>Normal Properties:</strong> Symmetric bell curve (<code>Mean = Median = Mode</code>); asymptotic tails; total area = <code>1</code>; obeys <strong>68.2–95.4–99.7%</strong> rule (<code>±1σ, ±2σ, ±3σ</code>).</li>
+  <li><strong>Normal Applications:</strong> Modeling natural measurements (marks, height), computing percentile Z-scores, and Six Sigma quality control (<code>±3σ</code> limits).</li>
+</ul>
 <h4>Binomial vs Poisson Distribution</h4>
 <p class="scroll-hint">&larr; Scroll table &rarr;</p>
 <div class="comparison-table-wrapper">
@@ -1705,12 +1780,21 @@ print("Normal CDF at Z=1.96:", round(stats.norm.cdf(1.96), 4))  # 0.9750</pre>
     <tr><td><strong>Definition</strong></td><td>Number of successes in <code>n</code> independent Bernoulli trials.</td><td>Number of events in a fixed time, area, or space interval.</td></tr>
     <tr><td><strong>Parameters</strong></td><td><code>n</code> (trials), <code>p</code> (success probability).</td><td><code>λ</code> (average event rate per interval).</td></tr>
     <tr><td><strong>Trial Constraint</strong></td><td>Fixed finite <code>n</code>; two outcomes (Success/Fail).</td><td>Unbounded counts (<code>0, 1, 2, ...</code>); rare independent events.</td></tr>
-    <tr><td><strong>PMF Formula</strong></td><td><code>P(X=k) = C(n,k)·pᵏ·(1−p)ⁿ⁻ᵏ</code></td><td><code>P(X=k) = (e⁻ˡ·λᵏ) / k!</code></td></tr>
+    <tr><td><strong>PMF Formula</strong></td><td><code>P(X=k) = C(n,k)·pᵏ·(1−p)ⁿ⁻ᵏ</code></td><td><code>P(X=k) = (e⁻λ·λᵏ) / k!</code></td></tr>
     <tr><td><strong>Mean &amp; Variance</strong></td><td><code>Mean = np</code>, <code>Var = np(1−p)</code> (Mean &gt; Var).</td><td><code>Mean = λ</code>, <code>Var = λ</code> (Mean = Variance).</td></tr>
     <tr><td><strong>Use Cases</strong></td><td>Coin tosses, defective items in batch of 20.</td><td>Calls per hour, server errors per day.</td></tr>
   </tbody>
 </table>
 </div>
+<h4>Worked Numericals (Binomial, Poisson &amp; Z-Score)</h4>
+<div class="step-block"><strong>3-Part Distribution Numerical Solution:</strong>
+  <ol>
+    <li><strong>Binomial (<code>n=5, p=0.5, k=3</code>):</strong> <code>P(X=3) = C(5,3)·(0.5)³·(0.5)² = 10 × 0.125 × 0.25 = 0.3125</code>.</li>
+    <li><strong>Poisson (<code>λ=5, k=3</code>):</strong> <code>P(X=3) = (e⁻⁵ × 5³) / 3! = (0.006738 × 125) / 6 ≈ 0.1404</code>.</li>
+    <li><strong>Normal Z-Score (<code>μ=60, σ=10, x=80</code>):</strong> <code>Z = (80 − 60) / 10 = +2.0</code> (+2 SD above mean).</li>
+  </ol>
+</div>
+<div class="result-box"><strong>Final Answer:</strong> Binomial P(X=3) = 0.3125 | Poisson P(X=3) ≈ 0.1404 | Normal Z = +2.0.</div>
 <h4>Python Verification via <code>scipy.stats</code></h4>
 <pre class="code">from scipy.stats import binom, poisson
 print("Binomial P(X=3 | n=5, p=0.5):", round(binom.pmf(3, 5, 0.5), 4))  # 0.3125
@@ -1742,20 +1826,30 @@ print("Poisson P(X=3 | lambda=5):  ", round(poisson.pmf(3, 5), 4))    # 0.1404</
 </svg>
 <p class="figcap">Fig 5.3: Central Limit Theorem — Skewed Population Converging to Normal Sampling Distribution</p>
 </div>
-<h4>Key Sampling Techniques &amp; CLT Simulation</h4>
+<div class="intuition-box"><strong>Quick Example:</strong> Taking sample averages of <code>n = 36</code> students shrinks Standard Error to <code>σ/6</code>, turning skewed raw scores into a symmetric bell curve.</div>
+<h4>Key Sampling Techniques &amp; CLT Rules</h4>
 <ul>
   <li><strong>Simple Random Sampling:</strong> Every population unit has an equal selection chance.</li>
   <li><strong>Stratified Sampling:</strong> Population split into strata (e.g., branches CSE/IT) then sampled proportionally.</li>
   <li><strong>Systematic &amp; Cluster Sampling:</strong> Every <code>k</code>-th item (systematic) or random whole groups/clusters.</li>
   <li><strong>Standard Error (SE):</strong> <code>SE = σ / √n</code>; larger sample size <code>n</code> shrinks sampling spread.</li>
 </ul>
+<h4>Worked Numerical Example (SE &amp; Sample Mean Z-Score)</h4>
+<div class="step-block"><strong>Given <code>μ = 50, σ = 12, n = 36, x̄ = 53</code>:</strong>
+  <ol>
+    <li><strong>Standard Error:</strong> <code>SE = σ / √n = 12 / √36 = 12 / 6 = 2.0</code>.</li>
+    <li><strong>Sampling Z-Score:</strong> <code>Z = (x̄ − μ) / SE = (53 − 50) / 2.0 = +1.5</code>.</li>
+  </ol>
+</div>
+<div class="result-box"><strong>Final Answer:</strong> Standard Error SE = 2.0, Sampling Z-score = +1.5.</div>
+<h4>Python CLT Simulation Code</h4>
 <pre class="code">import numpy as np
 pop = [10, 20, 30, 40, 80, 120]  # Right-skewed population
 means = [np.mean(np.random.choice(pop, size=30)) for _ in range(500)]
 print("Pop Mean:", round(np.mean(pop), 2), "Mean of Sample Means:", round(np.mean(means), 2))</pre>
 <p class="note"><strong>Conclusion:</strong> CLT enables Z-tests, t-tests, and confidence intervals even when underlying raw data is non-normal.</p>
-<div class="tier-cuts-wrap"><div class="label-sm" style="margin-bottom:8px;">W26 Mark-Tier Cuts (Stop at your question's mark weight)</div><details class="tier-cut" data-tier="3"><summary>✂️ 3-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Define Sampling, explain 2 methods (Random, Stratified), and state the Central Limit Theorem with <code>SE = σ/√n</code>.</p></div></details><details class="tier-cut" data-tier="4"><summary>✂️ 4-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Explain 4 sampling techniques, CLT (Fig 5.3), and solve the 2-step <code>SE = σ/√n</code> numerical.</p></div></details><details class="tier-cut" data-tier="5"><summary>✂️ 5-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Include sampling techniques, Fig 5.3 diagram, Standard Error calculation, and the NumPy CLT simulation code.</p></div></details></div><div class="keywords-section"><span class="keywords-label">Keywords for Examiner:</span><span class="kw-chip">Central Limit Theorem</span><span class="kw-chip">Standard Error σ/√n</span><span class="kw-chip">Simple Random Sampling</span><span class="kw-chip">Stratified Sampling</span><span class="kw-chip">Sampling Distribution</span></div></div></div><div class="tab-content" id="practice-q027-sampling-and-clt"><div class="practice-panel" data-qid="q027-sampling-and-clt" data-context="tab"><div class="formula-strip"><strong>Formulas / Rules:</strong> Mean of x̄ = μ &nbsp;|&nbsp; Standard Error SE = σ / √n &nbsp;|&nbsp; Z = (x̄ − μ) / SE</div><div class="given-box"><strong>Given / Problem:</strong> Population mean μ = 50, SD σ = 12. A random sample of n = 36 students gives x̄ = 53. Find SE and Z-score of sample mean.</div><div class="steps-list"><div class="step hidden"><strong>Step 1:</strong> Compute Standard Error: SE = σ / √n = 12 / √36 = 12 / 6 = 2.0.</div><div class="step hidden"><strong>Step 2:</strong> Compute sampling Z-score: Z = (x̄ − μ) / SE = (53 − 50) / 2.0 = 3 / 2 = +1.5.</div><div class="final-answer hidden"><strong>Final Answer:</strong> Standard Error SE = 2.0, Sampling Z-score = +1.5.</div></div><div class="practice-actions"><button type="button" class="reveal-btn interactive" data-next="0" data-qid="q027-sampling-and-clt" onclick="revealNextStepFromBtn(this)">Reveal Step 1</button><button type="button" class="try-again-btn interactive hidden" data-qid="q027-sampling-and-clt" onclick="resetPracticeFromBtn(this)">↻ Try Again</button></div></div></div></article>
-<article class="question-card card-numerical" data-qid="q028-one-sample-hypothesis-test" data-index="28" data-unit="U5" data-marks="7"><div class="q-header"><div class="q-kicker-row"><span class="q-kicker">Q28 · U5 · Numerical · 7 Marks</span><div class="q-header-actions"><button type="button" class="done-toggle-btn interactive" data-qid="q028-one-sample-hypothesis-test" onclick="toggleDone(this.dataset.qid)">✓ Mark Done</button></div></div><h2 class="question-title">Explain One-Sample Hypothesis Testing (H0, H1, Steps, p-value) with Numerical &amp; SciPy t-test Code.</h2><div class="q-meta-row"><span class="badge badge-high" role="status">HIGH</span><span class="stars" aria-label="Probability 3 of 3">★★★</span><span class="meta-chip co-chip">CO-3 · N</span><button type="button" class="meta-chip pair-chip interactive" data-partner="q026-probability-distributions" onclick="selectQuestion(this.dataset.partner)" title="Jump to Q4/Q5 pair partner">PAIR P3 &rarr; partner: q026-probability</button><span class="meta-chip pred-chip">PREDICTED</span></div><div class="q-appearances">PYQ / Source: S-26 Q2(c)OR 7M; QB U5 Q11; LJ Q21</div></div><div class="tab-bar" data-qid="q028-one-sample-hypothesis-test"><button type="button" class="tab active" data-tab="answer" data-qid="q028-one-sample-hypothesis-test" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button><button type="button" class="tab" data-tab="practice" data-qid="q028-one-sample-hypothesis-test" onclick="switchTab(this)"><span class="tab-emoji">🔢</span><span class="tab-label">Practice</span></button></div><div class="tab-content active" id="answer-q028-one-sample-hypothesis-test"><div class="answer-body">
+<div class="tier-cuts-wrap"><div class="label-sm" style="margin-bottom:8px;">W26 Mark-Tier Cuts (Stop at your question's mark weight)</div><details class="tier-cut" data-tier="3"><summary>✂️ 3-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Define Sampling, explain 2 methods (Random, Stratified), and state the Central Limit Theorem with <code>SE = σ/√n</code>.</p></div></details><details class="tier-cut" data-tier="4"><summary>✂️ 4-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Explain 4 sampling techniques, CLT (Fig 5.3), and solve the 2-step <code>SE = σ/√n</code> numerical.</p></div></details><details class="tier-cut" data-tier="5"><summary>✂️ 5-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Include sampling techniques, Fig 5.3 diagram, Standard Error calculation, and the NumPy CLT simulation code.</p></div></details><details class="tier-cut" data-tier="7"><summary>✂️ 7-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Cover all 4 sampling techniques, Fig 5.3 CLT convergence, worked SE + Z-score numerical, and NumPy simulation code.</p></div></details></div><div class="keywords-section"><span class="keywords-label">Keywords for Examiner:</span><span class="kw-chip">Central Limit Theorem</span><span class="kw-chip">Standard Error σ/√n</span><span class="kw-chip">Simple Random Sampling</span><span class="kw-chip">Stratified Sampling</span><span class="kw-chip">Sampling Distribution</span></div></div></div><div class="tab-content" id="practice-q027-sampling-and-clt"><div class="practice-panel" data-qid="q027-sampling-and-clt" data-context="tab"><div class="formula-strip"><strong>Formulas / Rules:</strong> Mean of x̄ = μ &nbsp;|&nbsp; Standard Error SE = σ / √n &nbsp;|&nbsp; Z = (x̄ − μ) / SE</div><div class="given-box"><strong>Given / Problem:</strong> Population mean μ = 50, SD σ = 12. A random sample of n = 36 students gives x̄ = 53. Find SE and Z-score of sample mean.</div><div class="steps-list"><div class="step hidden"><strong>Step 1:</strong> Compute Standard Error: SE = σ / √n = 12 / √36 = 12 / 6 = 2.0.</div><div class="step hidden"><strong>Step 2:</strong> Compute sampling Z-score: Z = (x̄ − μ) / SE = (53 − 50) / 2.0 = 3 / 2 = +1.5.</div><div class="final-answer hidden"><strong>Final Answer:</strong> Standard Error SE = 2.0, Sampling Z-score = +1.5.</div></div><div class="practice-actions"><button type="button" class="reveal-btn interactive" data-next="0" data-qid="q027-sampling-and-clt" onclick="revealNextStepFromBtn(this)">Reveal Step 1</button><button type="button" class="try-again-btn interactive hidden" data-qid="q027-sampling-and-clt" onclick="resetPracticeFromBtn(this)">↻ Try Again</button></div></div></div></article>
+<article class="question-card card-numerical" data-qid="q028-one-sample-hypothesis-test" data-index="28" data-unit="U5" data-marks="7"><div class="q-header"><div class="q-kicker-row"><span class="q-kicker">Q28 · U5 · Numerical · 7 Marks</span><div class="q-header-actions"><button type="button" class="done-toggle-btn interactive" data-qid="q028-one-sample-hypothesis-test" onclick="toggleDone(this.dataset.qid)">✓ Mark Done</button></div></div><h2 class="question-title">Explain One-Sample Hypothesis Testing (H0, H1, Steps, p-value) with Numerical &amp; SciPy t-test Code.</h2><div class="q-meta-row"><span class="badge badge-high" role="status">HIGH</span><span class="stars" aria-label="Probability 3 of 3">★★★</span><span class="meta-chip co-chip">CO-3 · N</span><button type="button" class="meta-chip pair-chip interactive" data-partner="q026-probability-distributions" onclick="selectQuestion(this.dataset.partner)" title="Jump to Q4/Q5 pair partner">PAIR P3 &rarr; Q26 (Distributions)</button><span class="meta-chip pred-chip">PREDICTED</span></div><div class="q-appearances">PYQ / Source: S-26 Q2(c)OR 7M; QB U5 Q11; LJ Q21</div></div><div class="tab-bar" data-qid="q028-one-sample-hypothesis-test"><button type="button" class="tab active" data-tab="answer" data-qid="q028-one-sample-hypothesis-test" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button><button type="button" class="tab" data-tab="practice" data-qid="q028-one-sample-hypothesis-test" onclick="switchTab(this)"><span class="tab-emoji">🔢</span><span class="tab-label">Practice</span></button></div><div class="tab-content active" id="answer-q028-one-sample-hypothesis-test"><div class="answer-body">
 <p class="def"><strong>Hypothesis testing</strong> is an inferential procedure evaluating whether sample evidence statistically contradicts a baseline population claim (null hypothesis <code>H₀</code>).</p>
 <div class="simple-box"><strong>In simple words:</strong>
   <ul>
@@ -1776,6 +1870,7 @@ print("Pop Mean:", round(np.mean(pop), 2), "Mean of Sample Means:", round(np.mea
 </svg>
 <p class="figcap">Fig 5.4: Two-Tailed Hypothesis Test Acceptance vs Critical Rejection Regions (α = 0.05)</p>
 </div>
+<div class="intuition-box"><strong>Quick Example:</strong> Testing whether bulbs average 1000 hrs using <code>n=25</code> sample bulbs (<code>x̄=980, s=50</code>) yields <code>|t| = 2.0 &lt; 2.064</code> — insufficient evidence to reject <code>H₀</code>.</div>
 <h4>Six Steps of One-Sample Hypothesis Testing</h4>
 <ol>
   <li>State Null <code>H₀: μ = μ₀</code> and Alternative <code>H₁: μ ≠ μ₀</code> (or one-tailed <code>&lt;</code> / <code>&gt;</code>).</li>
@@ -1785,13 +1880,23 @@ print("Pop Mean:", round(np.mean(pop), 2), "Mean of Sample Means:", round(np.mea
   <li>Apply decision rule: Reject <code>H₀</code> if <code>p ≤ α</code> (or <code>|t| &gt; t_crit</code>).</li>
   <li>Interpret conclusion in problem context.</li>
 </ol>
+<h4>Worked Numerical Example (Bulb Life t-Test)</h4>
+<div class="step-block"><strong>Given <code>n = 25, x̄ = 980, s = 50, μ₀ = 1000, α = 0.05, t_crit = 2.064</code>:</strong>
+  <ol>
+    <li><strong>Hypotheses &amp; df:</strong> <code>H₀: μ = 1000</code> vs <code>H₁: μ ≠ 1000</code> (two-tailed, <code>df = 24</code>).</li>
+    <li><strong>Standard Error:</strong> <code>SE = s / √n = 50 / √25 = 50 / 5 = 10</code> hrs.</li>
+    <li><strong>Test Statistic:</strong> <code>t = (980 − 1000) / 10 = −2.0</code>; compare <code>|t| = 2.0 &lt; t_crit = 2.064</code>.</li>
+  </ol>
+</div>
+<div class="result-box"><strong>Final Answer:</strong> t = −2.0 (|t| = 2.0 &lt; 2.064) — Fail to reject H₀; mean life does not significantly differ from 1000 hrs.</div>
+<h4>Python SciPy Hypothesis Test Code</h4>
 <pre class="code">from scipy.stats import ttest_1samp
 marks = [58, 62, 60, 59, 61, 63, 57, 60]
 t_stat, p_val = ttest_1samp(marks, popmean=60)
 print("t-stat:", round(t_stat, 3), "p-value:", round(p_val, 4))  # 0.0, 1.0 -&gt; Fail to reject H0</pre>
 <p class="note"><strong>Conclusion:</strong> One-sample t-testing validates population mean assumptions when population standard deviation <code>σ</code> is unknown.</p>
-<div class="tier-cuts-wrap"><div class="label-sm" style="margin-bottom:8px;">W26 Mark-Tier Cuts (Stop at your question's mark weight)</div><details class="tier-cut" data-tier="3"><summary>✂️ 3-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Define <code>H₀</code>, <code>H₁</code>, and <code>p-value</code> decision rule, and write the 3-line <code>ttest_1samp()</code> call.</p></div></details><details class="tier-cut" data-tier="4"><summary>✂️ 4-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>List the 6 hypothesis-testing steps and sketch Fig 5.4 rejection regions.</p></div></details><details class="tier-cut" data-tier="5"><summary>✂️ 5-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Include the 6 steps, t-statistic formula, Fig 5.4 diagram, and <code>scipy.stats.ttest_1samp</code> code.</p></div></details></div><div class="keywords-section"><span class="keywords-label">Keywords for Examiner:</span><span class="kw-chip">Null Hypothesis H0</span><span class="kw-chip">Alternative Hypothesis H1</span><span class="kw-chip">One-Sample t-Test</span><span class="kw-chip">p-value &lt;= alpha</span><span class="kw-chip">Degrees of Freedom</span><span class="kw-chip">ttest_1samp()</span></div></div></div><div class="tab-content" id="practice-q028-one-sample-hypothesis-test"><div class="practice-panel" data-qid="q028-one-sample-hypothesis-test" data-context="tab"><div class="formula-strip"><strong>Formulas / Rules:</strong> t = (x̄ − μ₀) / (s / √n) &nbsp;|&nbsp; df = n − 1 &nbsp;|&nbsp; Reject H₀ if p ≤ α</div><div class="given-box"><strong>Given / Problem:</strong> Sample of n = 25 bulbs has mean life x̄ = 980 hrs, sample SD s = 50 hrs. Test H₀: μ = 1000 vs H₁: μ ≠ 1000 at α = 0.05 (t_crit = 2.064).</div><div class="steps-list"><div class="step hidden"><strong>Step 1:</strong> Hypotheses: H₀: μ = 1000 hrs vs H₁: μ ≠ 1000 hrs (two-tailed, α = 0.05, df = 24).</div><div class="step hidden"><strong>Step 2:</strong> Standard Error: SE = s / √n = 50 / √25 = 50 / 5 = 10 hrs.</div><div class="step hidden"><strong>Step 3:</strong> Test Statistic: t = (x̄ − μ₀) / SE = (980 − 1000) / 10 = −20 / 10 = −2.0.</div><div class="step hidden"><strong>Step 4:</strong> Compare |t| = 2.0 with t_crit = 2.064: since 2.0 &lt; 2.064, fail to reject H₀.</div><div class="final-answer hidden"><strong>Final Answer:</strong> t = −2.0 (|t| = 2.0 &lt; 2.064) -&gt; Fail to reject H₀; insufficient evidence that mean life differs from 1000 hrs.</div></div><div class="practice-actions"><button type="button" class="reveal-btn interactive" data-next="0" data-qid="q028-one-sample-hypothesis-test" onclick="revealNextStepFromBtn(this)">Reveal Step 1</button><button type="button" class="try-again-btn interactive hidden" data-qid="q028-one-sample-hypothesis-test" onclick="resetPracticeFromBtn(this)">↻ Try Again</button></div></div></div></article>
-<article class="question-card" data-qid="q029-pandas-loading-slicing-dicing" data-index="29" data-unit="U6" data-marks="7"><div class="q-header"><div class="q-kicker-row"><span class="q-kicker">Q29 · U6 · Theory · 7 Marks</span><div class="q-header-actions"><button type="button" class="done-toggle-btn interactive" data-qid="q029-pandas-loading-slicing-dicing" onclick="toggleDone(this.dataset.qid)">✓ Mark Done</button></div></div><h2 class="question-title">Explain Data Loading (CSV), Slicing, Dicing, Filtering, and Selecting (loc / iloc) in Pandas.</h2><div class="q-meta-row"><span class="badge badge-high" role="status">HIGH</span><span class="stars" aria-label="Probability 3 of 3">★★★</span><span class="meta-chip co-chip">CO-4 · A</span><button type="button" class="meta-chip pair-chip interactive" data-partner="q030-data-cleaning-missing-dups" onclick="selectQuestion(this.dataset.partner)" title="Jump to Q4/Q5 pair partner">PAIR P4 &rarr; partner: q030-data-cleani</button><span class="meta-chip pred-chip">PREDICTED</span></div><div class="q-appearances">PYQ / Source: S-26 Q1(c) 7M, Q2(a) 3M; W-25 Q4(b)OR 4M, Q5(c) 7M; W-24 Q1(c) 7M; S-24 Q3(b) 4M; QB U6 Q5; LJ Q24b</div></div><div class="tab-bar" data-qid="q029-pandas-loading-slicing-dicing"><button type="button" class="tab active" data-tab="answer" data-qid="q029-pandas-loading-slicing-dicing" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button></div><div class="tab-content active" id="answer-q029-pandas-loading-slicing-dicing"><div class="answer-body">
+<div class="tier-cuts-wrap"><div class="label-sm" style="margin-bottom:8px;">W26 Mark-Tier Cuts (Stop at your question's mark weight)</div><details class="tier-cut" data-tier="3"><summary>✂️ 3-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Define <code>H₀</code>, <code>H₁</code>, and <code>p-value</code> decision rule, and write the 3-line <code>ttest_1samp()</code> call.</p></div></details><details class="tier-cut" data-tier="4"><summary>✂️ 4-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>List the 6 hypothesis-testing steps and sketch Fig 5.4 rejection regions.</p></div></details><details class="tier-cut" data-tier="5"><summary>✂️ 5-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Include the 6 steps, t-statistic formula, Fig 5.4 diagram, and <code>scipy.stats.ttest_1samp</code> code.</p></div></details><details class="tier-cut" data-tier="7"><summary>✂️ 7-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Cover all 6 steps, Fig 5.4 critical regions, complete worked one-sample t-test numerical, and SciPy verification code.</p></div></details></div><div class="keywords-section"><span class="keywords-label">Keywords for Examiner:</span><span class="kw-chip">Null Hypothesis H0</span><span class="kw-chip">Alternative Hypothesis H1</span><span class="kw-chip">One-Sample t-Test</span><span class="kw-chip">p-value &lt;= alpha</span><span class="kw-chip">Degrees of Freedom</span><span class="kw-chip">ttest_1samp()</span></div></div></div><div class="tab-content" id="practice-q028-one-sample-hypothesis-test"><div class="practice-panel" data-qid="q028-one-sample-hypothesis-test" data-context="tab"><div class="formula-strip"><strong>Formulas / Rules:</strong> t = (x̄ − μ₀) / (s / √n) &nbsp;|&nbsp; df = n − 1 &nbsp;|&nbsp; Reject H₀ if p ≤ α</div><div class="given-box"><strong>Given / Problem:</strong> Sample of n = 25 bulbs has mean life x̄ = 980 hrs, sample SD s = 50 hrs. Test H₀: μ = 1000 vs H₁: μ ≠ 1000 at α = 0.05 (t_crit = 2.064).</div><div class="steps-list"><div class="step hidden"><strong>Step 1:</strong> Hypotheses: H₀: μ = 1000 hrs vs H₁: μ ≠ 1000 hrs (two-tailed, α = 0.05, df = 24).</div><div class="step hidden"><strong>Step 2:</strong> Standard Error: SE = s / √n = 50 / √25 = 50 / 5 = 10 hrs.</div><div class="step hidden"><strong>Step 3:</strong> Test Statistic: t = (x̄ − μ₀) / SE = (980 − 1000) / 10 = −20 / 10 = −2.0.</div><div class="step hidden"><strong>Step 4:</strong> Compare |t| = 2.0 with t_crit = 2.064: since 2.0 &lt; 2.064, fail to reject H₀.</div><div class="final-answer hidden"><strong>Final Answer:</strong> t = −2.0 (|t| = 2.0 &lt; 2.064) -&gt; Fail to reject H₀; insufficient evidence that mean life differs from 1000 hrs.</div></div><div class="practice-actions"><button type="button" class="reveal-btn interactive" data-next="0" data-qid="q028-one-sample-hypothesis-test" onclick="revealNextStepFromBtn(this)">Reveal Step 1</button><button type="button" class="try-again-btn interactive hidden" data-qid="q028-one-sample-hypothesis-test" onclick="resetPracticeFromBtn(this)">↻ Try Again</button></div></div></div></article>
+<article class="question-card" data-qid="q029-pandas-loading-slicing-dicing" data-index="29" data-unit="U6" data-marks="7"><div class="q-header"><div class="q-kicker-row"><span class="q-kicker">Q29 · U6 · Theory · 7 Marks</span><div class="q-header-actions"><button type="button" class="done-toggle-btn interactive" data-qid="q029-pandas-loading-slicing-dicing" onclick="toggleDone(this.dataset.qid)">✓ Mark Done</button></div></div><h2 class="question-title">Explain Data Loading (CSV), Slicing, Dicing, Filtering, and Selecting (loc / iloc) in Pandas.</h2><div class="q-meta-row"><span class="badge badge-high" role="status">HIGH</span><span class="stars" aria-label="Probability 3 of 3">★★★</span><span class="meta-chip co-chip">CO-4 · A</span><button type="button" class="meta-chip pair-chip interactive" data-partner="q030-data-cleaning-missing-dups" onclick="selectQuestion(this.dataset.partner)" title="Jump to Q4/Q5 pair partner">PAIR P4 &rarr; Q30 (Data Cleaning)</button><span class="meta-chip pred-chip">PREDICTED</span></div><div class="q-appearances">PYQ / Source: S-26 Q1(c) 7M, Q2(a) 3M; W-25 Q4(b)OR 4M, Q5(c) 7M; W-24 Q1(c) 7M; S-24 Q3(b) 4M; QB U6 Q5; LJ Q24b</div></div><div class="tab-bar" data-qid="q029-pandas-loading-slicing-dicing"><button type="button" class="tab active" data-tab="answer" data-qid="q029-pandas-loading-slicing-dicing" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button></div><div class="tab-content active" id="answer-q029-pandas-loading-slicing-dicing"><div class="answer-body">
 <p class="def"><strong>Pandas data selection</strong> loads external tables via <code>pd.read_csv()</code> and subsets rows and columns using label-based <code>loc[]</code>, integer-based <code>iloc[]</code>, and boolean masks.</p>
 <div class="simple-box"><strong>In simple words:</strong>
   <ul>
@@ -1808,6 +1913,7 @@ print("t-stat:", round(t_stat, 3), "p-value:", round(p_val, 4))  # 0.0, 1.0 -&gt
   <li><strong>Position Slicing (<code>iloc</code>):</strong> <code>df.iloc[0:3, 0:2]</code> excludes stop index <code>3</code> and column <code>2</code>.</li>
   <li><strong>Boolean Filtering (Dicing):</strong> Combine conditions using bitwise <code>&amp;</code> (AND) and <code>|</code> (OR) inside parentheses.</li>
 </ul>
+<h4>Runnable Data Loading &amp; Subsetting Code</h4>
 <pre class="code">import pandas as pd
 
 # Read CSV (e.g., trigonometry_data.csv / students.csv)
@@ -1824,7 +1930,7 @@ print(data.loc[1:2, ["Name", "Marks"]])            # Label slice
 print(data[(data["Branch"] == "CSE") &amp; (data["Marks"] &gt; 80)])  # Dicing</pre>
 <p class="note"><strong>Conclusion:</strong> Master <code>read_csv()</code>, <code>loc</code>/<code>iloc</code> slicing, and parenthesized boolean masks for clean feature subsetting.</p>
 <div class="tier-cuts-wrap"><div class="label-sm" style="margin-bottom:8px;">W26 Mark-Tier Cuts (Stop at your question's mark weight)</div><details class="tier-cut" data-tier="3"><summary>✂️ 3-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Distinguish <code>loc[]</code> (label-based, inclusive) from <code>iloc[]</code> (integer-based, exclusive) with a 2-line slice example.</p></div></details><details class="tier-cut" data-tier="4"><summary>✂️ 4-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Write a Pandas snippet reading <code>data.csv</code> via <code>pd.read_csv()</code> and printing selected columns or rows.</p></div></details><details class="tier-cut" data-tier="5"><summary>✂️ 5-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Explain Slicing, Dicing, <code>loc</code>, <code>iloc</code>, and boolean filtering with the complete <code>students.csv</code> runnable script.</p></div></details></div><div class="keywords-section"><span class="keywords-label">Keywords for Examiner:</span><span class="kw-chip">pd.read_csv()</span><span class="kw-chip">loc[] Label Slice</span><span class="kw-chip">iloc[] Position Slice</span><span class="kw-chip">Boolean Filtering</span><span class="kw-chip">Slicing &amp; Dicing</span></div></div></div></article>
-<article class="question-card" data-qid="q030-data-cleaning-missing-dups" data-index="30" data-unit="U6" data-marks="7"><div class="q-header"><div class="q-kicker-row"><span class="q-kicker">Q30 · U6 · Theory · 7 Marks</span><div class="q-header-actions"><button type="button" class="done-toggle-btn interactive" data-qid="q030-data-cleaning-missing-dups" onclick="toggleDone(this.dataset.qid)">✓ Mark Done</button></div></div><h2 class="question-title">Explain Data Cleaning: Techniques for Handling Missing Data and Removing Duplicate Records in Pandas.</h2><div class="q-meta-row"><span class="badge badge-high" role="status">HIGH</span><span class="stars" aria-label="Probability 3 of 3">★★★</span><span class="meta-chip co-chip">CO-4 · A</span><button type="button" class="meta-chip pair-chip interactive" data-partner="q029-pandas-loading-slicing-dicing" onclick="selectQuestion(this.dataset.partner)" title="Jump to Q4/Q5 pair partner">PAIR P4 &rarr; partner: q029-pandas-load</button><span class="meta-chip pred-chip">PREDICTED</span></div><div class="q-appearances">PYQ / Source: S-26 Q5(c)OR 7M; W-25 Q3(c)OR 7M; W-24 Q5(c)OR 7M; S-24 Q3(c) 7M; QB U6 Q1,Q2,Q3,Q8; LJ Q27</div></div><div class="tab-bar" data-qid="q030-data-cleaning-missing-dups"><button type="button" class="tab active" data-tab="answer" data-qid="q030-data-cleaning-missing-dups" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button></div><div class="tab-content active" id="answer-q030-data-cleaning-missing-dups"><div class="answer-body">
+<article class="question-card" data-qid="q030-data-cleaning-missing-dups" data-index="30" data-unit="U6" data-marks="7"><div class="q-header"><div class="q-kicker-row"><span class="q-kicker">Q30 · U6 · Theory · 7 Marks</span><div class="q-header-actions"><button type="button" class="done-toggle-btn interactive" data-qid="q030-data-cleaning-missing-dups" onclick="toggleDone(this.dataset.qid)">✓ Mark Done</button></div></div><h2 class="question-title">Explain Data Cleaning: Techniques for Handling Missing Data and Removing Duplicate Records in Pandas.</h2><div class="q-meta-row"><span class="badge badge-high" role="status">HIGH</span><span class="stars" aria-label="Probability 3 of 3">★★★</span><span class="meta-chip co-chip">CO-4 · A</span><button type="button" class="meta-chip pair-chip interactive" data-partner="q029-pandas-loading-slicing-dicing" onclick="selectQuestion(this.dataset.partner)" title="Jump to Q4/Q5 pair partner">PAIR P4 &rarr; Q29 (Slicing/Dicing)</button><span class="meta-chip pred-chip">PREDICTED</span></div><div class="q-appearances">PYQ / Source: S-26 Q5(c)OR 7M; W-25 Q3(c)OR 7M; W-24 Q5(c)OR 7M; S-24 Q3(c) 7M; QB U6 Q1,Q2,Q3,Q8; LJ Q27</div></div><div class="tab-bar" data-qid="q030-data-cleaning-missing-dups"><button type="button" class="tab active" data-tab="answer" data-qid="q030-data-cleaning-missing-dups" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button></div><div class="tab-content active" id="answer-q030-data-cleaning-missing-dups"><div class="answer-body">
 <p class="def"><strong>Data cleaning</strong> identifies and repairs missing values (<code>NaN</code>) and duplicate records to prevent biased statistics and broken ML pipelines.</p>
 <div class="simple-box"><strong>In simple words:</strong>
   <ul>
@@ -1841,6 +1947,7 @@ print(data[(data["Branch"] == "CSE") &amp; (data["Marks"] &gt; 80)])  # Dicing</
   <li><strong>Forward/Backward Fill:</strong> <code>ffill()</code> / <code>bfill()</code> or <code>interpolate()</code> for ordered time-series logs.</li>
   <li><strong>Deduplication:</strong> <code>df.drop_duplicates(subset=["ID"], keep="first")</code> keeps first occurrence and drops repeats.</li>
 </ul>
+<h4>Runnable Cleaning &amp; Deduplication Code</h4>
 <pre class="code">import pandas as pd, numpy as np
 
 df = pd.DataFrame({
@@ -1848,13 +1955,11 @@ df = pd.DataFrame({
     "Age": [20, 22, 22, np.nan],
     "City": ["Ahm", "Srt", "Srt", None]
 })
-print("Nulls:
-", df.isnull().sum())
+print("Nulls:\n", df.isnull().sum())
 df = df.drop_duplicates(subset=["ID"], keep="first")
 df["Age"] = df["Age"].fillna(df["Age"].median())
 df["City"] = df["City"].fillna(df["City"].mode()[0])
-print("Cleaned:
-", df)</pre>
+print("Cleaned:\n", df)</pre>
 <p class="note"><strong>Conclusion:</strong> Prefer statistical imputation over blind row deletion for missing data, and deduplicate by primary key before modeling.</p>
 <div class="tier-cuts-wrap"><div class="label-sm" style="margin-bottom:8px;">W26 Mark-Tier Cuts (Stop at your question's mark weight)</div><details class="tier-cut" data-tier="3"><summary>✂️ 3-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Define Data Cleaning, state why duplicates/nulls hurt accuracy, and list <code>dropna()</code>, <code>fillna()</code>, and <code>drop_duplicates()</code>.</p></div></details><details class="tier-cut" data-tier="4"><summary>✂️ 4-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Explain 4 methods to handle missing data (drop, mean/median fill, mode fill, ffill) with 1 Pandas example.</p></div></details><details class="tier-cut" data-tier="5"><summary>✂️ 5-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Cover missing-value detection/imputation AND duplicate removal with the runnable cleaning code above.</p></div></details></div><div class="keywords-section"><span class="keywords-label">Keywords for Examiner:</span><span class="kw-chip">isnull().sum()</span><span class="kw-chip">dropna()</span><span class="kw-chip">fillna() Imputation</span><span class="kw-chip">Mean/Median/Mode</span><span class="kw-chip">duplicated()</span><span class="kw-chip">drop_duplicates()</span></div></div></div></article>
 <article class="question-card" data-qid="q031-data-wrangling-steps" data-index="31" data-unit="U6" data-marks="7"><div class="q-header"><div class="q-kicker-row"><span class="q-kicker">Q31 · U6 · Theory · 7 Marks</span><div class="q-header-actions"><button type="button" class="done-toggle-btn interactive" data-qid="q031-data-wrangling-steps" onclick="toggleDone(this.dataset.qid)">✓ Mark Done</button></div></div><h2 class="question-title">Define Data Wrangling and Explain Its Steps, Operations, and Importance with Diagram.</h2><div class="q-meta-row"><span class="badge badge-high" role="status">HIGH</span><span class="stars" aria-label="Probability 3 of 3">★★★</span><span class="meta-chip co-chip">CO-4 · U</span><span class="meta-chip pred-chip">PREDICTED</span></div><div class="q-appearances">PYQ / Source: S-26 Q3(c)OR 7M; W-24 Q3(c)OR 7M; QB U6 Q6,Q9</div></div><div class="tab-bar" data-qid="q031-data-wrangling-steps"><button type="button" class="tab active" data-tab="answer" data-qid="q031-data-wrangling-steps" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button></div><div class="tab-content active" id="answer-q031-data-wrangling-steps"><div class="answer-body">
@@ -1890,16 +1995,28 @@ print("Cleaned:
 </svg>
 <p class="figcap">Fig 6.1: 6-Step Iterative Data Wrangling Workflow</p>
 </div>
-<h4>Importance &amp; Major Operations</h4>
+<h4>Six Wrangling Steps Explained</h4>
+<ol>
+  <li><strong>1. Discover:</strong> Profile column distributions, null ratios, and schema anomalies before touching records.</li>
+  <li><strong>2. Structure:</strong> Reshape nested JSON/wide tables into tidy tabular rows and consistent columns.</li>
+  <li><strong>3. Clean:</strong> Trim whitespace, strip currency symbols, drop duplicates, and impute missing values.</li>
+  <li><strong>4. Enrich:</strong> Join external lookup tables and engineer derived metrics like totals or ratios.</li>
+  <li><strong>5. Validate:</strong> Assert business constraints (positive prices, valid dates, non-null keys).</li>
+  <li><strong>6. Publish:</strong> Export clean DataFrames to Parquet/CSV or feed directly into ML models.</li>
+</ol>
+<h4>Importance &amp; Runnable Pandas Example</h4>
 <ul>
-  <li><strong>Garbage-In, Garbage-Out Prevention:</strong> Raises model accuracy and eliminates schema mismatches across data sources.</li>
-  <li><strong>Core Operations:</strong> Parsing strings/dates, type casting, deduplicating, imputing missing values, merging tables, and normalizing scales.</li>
+  <li><strong>Garbage-In, Garbage-Out Prevention:</strong> Raises model accuracy and eliminates schema mismatches across disparate data sources.</li>
+  <li><strong>60–80% Effort Rule:</strong> Data scientists spend most pipeline time wrangling because model quality follows data quality.</li>
 </ul>
 <pre class="code">import pandas as pd
 raw = pd.DataFrame({"User": [" rahul ", "PRIYA"], "Spend": ["$120", "$250"]})
 raw["User"] = raw["User"].str.strip().str.title()
 raw["Spend"] = raw["Spend"].str.replace("$", "", regex=False).astype(float)
-print(raw)</pre>
+print(raw)
+#     User  Spend
+# 0  Rahul  120.0
+# 1  Priya  250.0</pre>
 <p class="note"><strong>Conclusion:</strong> Data wrangling consumes ~60–80% of project time because reliable analytics depends directly on wrangled data quality.</p>
 <div class="tier-cuts-wrap"><div class="label-sm" style="margin-bottom:8px;">W26 Mark-Tier Cuts (Stop at your question's mark weight)</div><details class="tier-cut" data-tier="3"><summary>✂️ 3-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Define Data Wrangling, state 2 reasons it is essential, and list the 6 workflow steps in Fig 6.1.</p></div></details><details class="tier-cut" data-tier="4"><summary>✂️ 4-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Explain the 6 wrangling steps (Fig 6.1) with 1 short Pandas cleaning/casting example.</p></div></details><details class="tier-cut" data-tier="5"><summary>✂️ 5-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Include importance, Fig 6.1 diagram, detailed step-by-step operations, and the runnable Pandas wrangling code.</p></div></details></div><div class="keywords-section"><span class="keywords-label">Keywords for Examiner:</span><span class="kw-chip">Data Wrangling</span><span class="kw-chip">Discovery &amp; Structuring</span><span class="kw-chip">Data Enrichment</span><span class="kw-chip">Validation</span><span class="kw-chip">Type Casting</span><span class="kw-chip">Pandas Munging</span></div></div></div></article>
 <article class="question-card card-numerical" data-qid="q032-data-normalization-minmax-zscore" data-index="32" data-unit="U6" data-marks="7"><div class="q-header"><div class="q-kicker-row"><span class="q-kicker">Q32 · U6 · Numerical · 7 Marks</span><div class="q-header-actions"><button type="button" class="done-toggle-btn interactive" data-qid="q032-data-normalization-minmax-zscore" onclick="toggleDone(this.dataset.qid)">✓ Mark Done</button></div></div><h2 class="question-title">Explain Data Normalization (Min-Max Scaling vs Z-Score Standardization) with Numerical &amp; Code.</h2><div class="q-meta-row"><span class="badge badge-medium" role="status">MEDIUM</span><span class="stars" aria-label="Probability 3 of 3">★★★</span><span class="meta-chip co-chip">CO-4 · A/N</span><span class="meta-chip pred-chip">PREDICTED</span></div><div class="q-appearances">PYQ / Source: S-26 Q3(a)OR 3M; W-25 Q5(a)OR 3M; W-24 Q3(a)OR 3M; QB U6 Q4,Q10; LJ Q22</div></div><div class="tab-bar" data-qid="q032-data-normalization-minmax-zscore"><button type="button" class="tab active" data-tab="answer" data-qid="q032-data-normalization-minmax-zscore" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button><button type="button" class="tab" data-tab="practice" data-qid="q032-data-normalization-minmax-zscore" onclick="switchTab(this)"><span class="tab-emoji">🔢</span><span class="tab-label">Practice</span></button></div><div class="tab-content active" id="answer-q032-data-normalization-minmax-zscore"><div class="answer-body">
@@ -1910,6 +2027,7 @@ print(raw)</pre>
     <li><strong>Z-Score Standardization:</strong> Centers data at mean <code>0</code> and standard deviation <code>1</code>.</li>
   </ul>
 </div>
+<div class="intuition-box"><strong>Quick Example:</strong> Marks <code>[20, 40, 60, 80, 100]</code> map <code>80</code> to <code>0.75</code> under Min-Max <code>[0,1]</code> and <code>+0.71</code> under Z-Score standardization.</div>
 <h4>Min-Max Normalization vs Z-Score Standardization</h4>
 <p class="scroll-hint">&larr; Scroll table &rarr;</p>
 <div class="comparison-table-wrapper">
@@ -1925,12 +2043,27 @@ print(raw)</pre>
   </tbody>
 </table>
 </div>
+<h4>When to Choose Min-Max vs Z-Score</h4>
+<ul>
+  <li><strong>Min-Max Benefit:</strong> Preserves exact zero-to-one range needed by neural activations and image pixel intensities.</li>
+  <li><strong>Z-Score Advantage:</strong> Resists single extreme outliers and satisfies zero-mean assumptions in PCA, SVM, and K-Means.</li>
+</ul>
+<h4>Worked Numerical Example (X = [20, 40, 60, 80, 100], Normalize x = 80)</h4>
+<div class="step-block"><strong>Given <code>x_min = 20, x_max = 100, μ = 60, σ = 28.28</code>:</strong>
+  <ol>
+    <li><strong>Min-Max Scaling:</strong> <code>x' = (80 − 20) / (100 − 20) = 60 / 80 = 0.75</code> (falls cleanly inside <code>[0, 1]</code>).</li>
+    <li><strong>Z-Score Standardization:</strong> <code>z = (x − μ) / σ = (80 − 60) / 28.28 = 20 / 28.28 ≈ +0.71</code>.</li>
+  </ol>
+</div>
+<div class="result-box"><strong>Final Answer:</strong> Min-Max scaled value x' = 0.75 | Z-Score standardized value z ≈ +0.71.</div>
+<h4>Python Scaling Code &amp; Output</h4>
 <pre class="code">import numpy as np
 x = np.array([10, 20, 30, 40, 50])
 minmax = (x - x.min()) / (x.max() - x.min())
 zscore = (x - x.mean()) / x.std()
-print("Min-Max:", minmax, "
-Z-Score:", np.round(zscore, 3))</pre>
+print("Min-Max:", minmax, "\nZ-Score:", np.round(zscore, 3))
+# Output: Min-Max: [0.   0.25 0.5  0.75 1.  ]
+#         Z-Score: [-1.414 -0.707  0.     0.707  1.414]</pre>
 <p class="note"><strong>Conclusion:</strong> Use Min-Max when bounded <code>[0, 1]</code> inputs are needed and Z-score standardization when outliers exist or zero-mean unit-variance is assumed.</p>
 <div class="tier-cuts-wrap"><div class="label-sm" style="margin-bottom:8px;">W26 Mark-Tier Cuts (Stop at your question's mark weight)</div><details class="tier-cut" data-tier="3"><summary>✂️ 3-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Define Z-score standardization, write <code>z = (x − μ)/σ</code>, and explain why scaling prevents large features from dominating EDA/ML.</p></div></details><details class="tier-cut" data-tier="4"><summary>✂️ 4-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Include the 6-row Min-Max vs Z-Score table and compute one value using both formulas.</p></div></details><details class="tier-cut" data-tier="5"><summary>✂️ 5-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Include the full comparison table, worked numerical for <code>x=80</code>, and the NumPy scaling code.</p></div></details></div><div class="keywords-section"><span class="keywords-label">Keywords for Examiner:</span><span class="kw-chip">Data Normalization</span><span class="kw-chip">Min-Max Scaling</span><span class="kw-chip">Z-Score Standardization</span><span class="kw-chip">Feature Scaling</span><span class="kw-chip">StandardScaler</span><span class="kw-chip">Outlier Sensitivity</span></div></div></div><div class="tab-content" id="practice-q032-data-normalization-minmax-zscore"><div class="practice-panel" data-qid="q032-data-normalization-minmax-zscore" data-context="tab"><div class="formula-strip"><strong>Formulas / Rules:</strong> Min-Max: x&#x27; = (x − x_min) / (x_max − x_min) &nbsp;|&nbsp; Z-Score: z = (x − μ) / σ</div><div class="given-box"><strong>Given / Problem:</strong> Given feature marks X = [20, 40, 60, 80, 100]. Normalize x = 80 using (a) Min-Max scaling and (b) Z-Score standardization (population σ = 28.28).</div><div class="steps-list"><div class="step hidden"><strong>Step 1:</strong> Min-Max: x_min = 20, x_max = 100 -&gt; x&#x27; = (80 − 20) / (100 − 20) = 60 / 80 = 0.75.</div><div class="step hidden"><strong>Step 2:</strong> Mean μ = (20 + 40 + 60 + 80 + 100) / 5 = 300 / 5 = 60.</div><div class="step hidden"><strong>Step 3:</strong> Z-Score: z = (80 − 60) / 28.28 = 20 / 28.28 ≈ +0.707.</div><div class="final-answer hidden"><strong>Final Answer:</strong> For x = 80: Min-Max x&#x27; = 0.75 | Z-Score z ≈ +0.707.</div></div><div class="practice-actions"><button type="button" class="reveal-btn interactive" data-next="0" data-qid="q032-data-normalization-minmax-zscore" onclick="revealNextStepFromBtn(this)">Reveal Step 1</button><button type="button" class="try-again-btn interactive hidden" data-qid="q032-data-normalization-minmax-zscore" onclick="resetPracticeFromBtn(this)">↻ Try Again</button></div></div></div></article>
 <article class="question-card" data-qid="q033-sorting-shuffling-aggregating" data-index="33" data-unit="U6" data-marks="7"><div class="q-header"><div class="q-kicker-row"><span class="q-kicker">Q33 · U6 · Theory · 7 Marks</span><div class="q-header-actions"><button type="button" class="done-toggle-btn interactive" data-qid="q033-sorting-shuffling-aggregating" onclick="toggleDone(this.dataset.qid)">✓ Mark Done</button></div></div><h2 class="question-title">Explain Sorting, Shuffling, and Data Aggregating (sort_values, sample, groupby, agg) in Pandas.</h2><div class="q-meta-row"><span class="badge badge-medium" role="status">MEDIUM</span><span class="stars" aria-label="Probability 3 of 3">★★★</span><span class="meta-chip co-chip">CO-4 · A</span><span class="meta-chip pred-chip">PREDICTED</span></div><div class="q-appearances">PYQ / Source: W-25 Q5(c)OR 7M; W-24 Q3(a) 3M; S-24 Q3(b)OR 4M; LJ Q25,Q28</div></div><div class="tab-bar" data-qid="q033-sorting-shuffling-aggregating"><button type="button" class="tab active" data-tab="answer" data-qid="q033-sorting-shuffling-aggregating" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button></div><div class="tab-content active" id="answer-q033-sorting-shuffling-aggregating"><div class="answer-body">
@@ -1942,6 +2075,12 @@ Z-Score:", np.round(zscore, 3))</pre>
   </ul>
 </div>
 <div class="intuition-box"><strong>Quick Example:</strong> Before training a classifier on ordered records, shuffle with <code>df.sample(frac=1, random_state=42)</code>, then summarize average marks per branch with <code>df.groupby("Branch")["Marks"].mean()</code>.</div>
+<h4>Sorting, Shuffling &amp; Grouping Mechanics</h4>
+<ul>
+  <li><strong>Row vs Column Sorting:</strong> <code>sort_values(by="Marks", ascending=False)</code> ranks rows, whereas <code>sort_index(axis=1)</code> or <code>axis=1</code> sorts columns.</li>
+  <li><strong>Random Shuffling:</strong> <code>df.sample(frac=1, random_state=1).reset_index(drop=True)</code> breaks sorted ordering bias before train-test splits.</li>
+  <li><strong>Split-Apply-Combine:</strong> <code>groupby("Branch")["Marks"].agg(...)</code> splits rows by category, applies summary functions, and combines results.</li>
+</ul>
 <h4>Sorting, Shuffling &amp; Grouping Code</h4>
 <pre class="code">import pandas as pd
 
@@ -1957,14 +2096,15 @@ print(df.sort_index(axis=1))                        # Sort columns A-&gt;Z
 
 # 2. Row-wise Sorting by row 0 values (numeric frame)
 num_df = pd.DataFrame([[7, 1, 4], [2, 5, 8]], columns=["A", "B", "C"])
-print(num_df.sort_values(by=0, axis=1))
+print(num_df.sort_values(by=0, axis=1))             # Reorders cols: B(1), C(4), A(7)
 
 # 3. Shuffling Rows
 shuffled = df.sample(frac=1, random_state=1).reset_index(drop=True)
 
 # 4. Groupby &amp; Multiple Aggregations (W-24 Q3a / LJ Q28)
 summary = df.groupby("Branch")["Marks"].agg(["count", "mean", "max", "min"])
-print(summary)</pre>
+print(summary)
+# Output summary -> CSE: count=2, mean=81.5, max=85, min=78 | IT: count=2, mean=89.0, max=90, min=88</pre>
 <p class="note"><strong>Conclusion:</strong> Use <code>sort_values(axis=0/1)</code> for ranking, <code>sample(frac=1)</code> for unbiased splits, and <code>groupby().agg()</code> for group KPI summaries.</p>
 <div class="tier-cuts-wrap"><div class="label-sm" style="margin-bottom:8px;">W26 Mark-Tier Cuts (Stop at your question's mark weight)</div><details class="tier-cut" data-tier="3"><summary>✂️ 3-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Explain <code>df.groupby('col').agg(...)</code> with a 3-line branch-wise average marks snippet.</p></div></details><details class="tier-cut" data-tier="4"><summary>✂️ 4-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Show how to sort a DataFrame by column (<code>axis=0</code>) and by row 0 (<code>sort_values(by=0, axis=1)</code>).</p></div></details><details class="tier-cut" data-tier="5"><summary>✂️ 5-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Demonstrate row sorting, column sorting, <code>sample(frac=1)</code> shuffling, and <code>groupby().agg()</code> together.</p></div></details></div><div class="keywords-section"><span class="keywords-label">Keywords for Examiner:</span><span class="kw-chip">sort_values()</span><span class="kw-chip">sort_index(axis=1)</span><span class="kw-chip">sample(frac=1)</span><span class="kw-chip">groupby()</span><span class="kw-chip">agg()</span><span class="kw-chip">Split-Apply-Combine</span></div></div></div></article>
 <article class="question-card card-compare" data-qid="q034-concat-merge-join-drop" data-index="34" data-unit="U6" data-marks="4"><div class="q-header"><div class="q-kicker-row"><span class="q-kicker">Q34 · U6 · Comparison · 4 Marks</span><div class="q-header-actions"><button type="button" class="done-toggle-btn interactive" data-qid="q034-concat-merge-join-drop" onclick="toggleDone(this.dataset.qid)">✓ Mark Done</button></div></div><h2 class="question-title">Explain Concatenating, Merging, Joining, Transforming, and Dropping Data in Pandas (+ Comparison).</h2><div class="q-meta-row"><span class="badge badge-medium" role="status">MEDIUM</span><span class="stars" aria-label="Probability 2 of 3">★★☆</span><span class="meta-chip co-chip">CO-4 · A</span><span class="meta-chip pred-chip">PREDICTED</span></div><div class="q-appearances">PYQ / Source: S-26 Q3(a) 3M; S-24 Q4(b) 4M; LJ Q26</div></div><div class="tab-bar" data-qid="q034-concat-merge-join-drop"><button type="button" class="tab active" data-tab="answer" data-qid="q034-concat-merge-join-drop" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button></div><div class="tab-content active" id="answer-q034-concat-merge-join-drop"><div class="answer-body">
@@ -1985,6 +2125,7 @@ print(summary)</pre>
   </tbody>
 </table>
 </div>
+<h4>Pandas Transformation &amp; Drop Code</h4>
 <pre class="code">import pandas as pd
 df = pd.DataFrame({"ID": [1, 2], "Name": ["rahul", "priya"], "Temp": [0, 0]})
 df["Name"] = df["Name"].str.upper()             # Transform
@@ -1999,12 +2140,23 @@ df = df.drop(columns=["Temp"]).drop(index=0)    # Drop col &amp; row</pre>
     <li><strong>Treatment:</strong> Either trim (remove), cap/Winsorize at fence bounds, or apply log transformation.</li>
   </ul>
 </div>
+<div class="intuition-box"><strong>Quick Example:</strong> In scores <code>[12, 14, 15, 16, 18, 20, 95]</code>, Tukey IQR fences <code>[7.75, 25.75]</code> flag <code>95</code> as an upper outlier.</div>
 <h4>Detection &amp; Handling Methods</h4>
 <ul>
   <li><strong>IQR Rule (Tukey Fences):</strong> Robust against skewness; marks values outside <code>[Q1 − 1.5×IQR, Q3 + 1.5×IQR]</code>.</li>
   <li><strong>Z-Score Rule:</strong> For near-normal data, flags points where <code>|Z| = |x − μ| / σ &gt; 3</code>.</li>
   <li><strong>Handling Options:</strong> Drop invalid sensor glitches, cap at upper/lower fences (<code>df.clip()</code>), or take <code>np.log1p(x)</code>.</li>
 </ul>
+<h4>Worked Numerical Example (IQR Outlier Detection)</h4>
+<div class="step-block"><strong>Given sorted scores <code>[12, 14, 15, 16, 18, 20, 95]</code> with <code>Q1 = 14.5, Q3 = 19.0</code>:</strong>
+  <ol>
+    <li><strong>Interquartile Range:</strong> <code>IQR = Q3 − Q1 = 19.0 − 14.5 = 4.5</code>.</li>
+    <li><strong>Lower &amp; Upper Fences:</strong> <code>Low = 14.5 − 1.5(4.5) = 7.75</code>; <code>High = 19.0 + 1.5(4.5) = 25.75</code>.</li>
+    <li><strong>Outlier Check:</strong> Only <code>95 &gt; 25.75</code> lies outside <code>[7.75, 25.75]</code> — flagged as upper outlier.</li>
+  </ol>
+</div>
+<div class="result-box"><strong>Final Answer:</strong> IQR = 4.5 | Fences = [7.75, 25.75] | Detected Outlier = 95.</div>
+<h4>Python Outlier Detection Code</h4>
 <pre class="code">import pandas as pd
 s = pd.Series([12, 14, 15, 16, 18, 20, 95])
 Q1, Q3 = s.quantile(0.25), s.quantile(0.75)
@@ -2013,7 +2165,7 @@ low, high = Q1 - 1.5 * IQR, Q3 + 1.5 * IQR
 print("Outliers:", s[(s &lt; low) | (s &gt; high)].tolist())  # [95]</pre>
 <p class="note"><strong>Conclusion:</strong> Always verify whether an outlier is a measurement error (drop/cap) or a genuine signal (fraud/anomaly) before removing it.</p>
 <div class="keywords-section"><span class="keywords-label">Keywords for Examiner:</span><span class="kw-chip">Outliers</span><span class="kw-chip">IQR = Q3 - Q1</span><span class="kw-chip">1.5 x IQR Fences</span><span class="kw-chip">Z-Score |Z|&gt;3</span><span class="kw-chip">Winsorizing / Capping</span></div></div></div><div class="tab-content" id="practice-q035-handling-outliers"><div class="practice-panel" data-qid="q035-handling-outliers" data-context="tab"><div class="formula-strip"><strong>Formulas / Rules:</strong> IQR = Q3 − Q1 &nbsp;|&nbsp; Lower Fence = Q1 − 1.5×IQR &nbsp;|&nbsp; Upper Fence = Q3 + 1.5×IQR</div><div class="given-box"><strong>Given / Problem:</strong> Given sorted scores: [12, 14, 15, 16, 18, 20, 95] with Q1 = 14.5 and Q3 = 19.0. Detect any outlier using the IQR method.</div><div class="steps-list"><div class="step hidden"><strong>Step 1:</strong> Compute IQR = Q3 − Q1 = 19.0 − 14.5 = 4.5.</div><div class="step hidden"><strong>Step 2:</strong> Lower Fence = 14.5 − (1.5 × 4.5) = 14.5 − 6.75 = 7.75.</div><div class="step hidden"><strong>Step 3:</strong> Upper Fence = 19.0 + (1.5 × 4.5) = 19.0 + 6.75 = 25.75.</div><div class="step hidden"><strong>Step 4:</strong> Check values outside [7.75, 25.75]: 95 &gt; 25.75 -&gt; 95 is an upper outlier.</div><div class="final-answer hidden"><strong>Final Answer:</strong> IQR = 4.5; Fences = [7.75, 25.75]; Detected Outlier = 95.</div></div><div class="practice-actions"><button type="button" class="reveal-btn interactive" data-next="0" data-qid="q035-handling-outliers" onclick="revealNextStepFromBtn(this)">Reveal Step 1</button><button type="button" class="try-again-btn interactive hidden" data-qid="q035-handling-outliers" onclick="resetPracticeFromBtn(this)">↻ Try Again</button></div></div></div></article>
-<article class="question-card card-compare" data-qid="q036-matplotlib-trend-dist-plots" data-index="36" data-unit="U7" data-marks="7"><div class="q-header"><div class="q-kicker-row"><span class="q-kicker">Q36 · U7 · Comparison · 7 Marks</span><div class="q-header-actions"><button type="button" class="done-toggle-btn interactive" data-qid="q036-matplotlib-trend-dist-plots" onclick="toggleDone(this.dataset.qid)">✓ Mark Done</button></div></div><h2 class="question-title">Explain Matplotlib Line Plot, Bar Chart, and Histogram (+ Bar Chart vs Histogram) with Code.</h2><div class="q-meta-row"><span class="badge badge-high" role="status">HIGH</span><span class="stars" aria-label="Probability 3 of 3">★★★</span><span class="meta-chip co-chip">CO-5 · A</span><button type="button" class="meta-chip pair-chip interactive" data-partner="q039-matplotlib-figures-subplots" onclick="selectQuestion(this.dataset.partner)" title="Jump to Q4/Q5 pair partner">PAIR P5 &rarr; partner: q039-matplotlib-</button><span class="meta-chip pred-chip">PREDICTED</span></div><div class="q-appearances">PYQ / Source: S-26 Q4(a) 3M, Q4(c)OR 7M; W-25 Q4(c)OR 7M; S-24 Q4(c)OR 7M; W-23 Q4(c) 7M, Q4(c)OR 7M; QB U7 Q1,Q4,Q8</div></div><div class="tab-bar" data-qid="q036-matplotlib-trend-dist-plots"><button type="button" class="tab active" data-tab="answer" data-qid="q036-matplotlib-trend-dist-plots" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button></div><div class="tab-content active" id="answer-q036-matplotlib-trend-dist-plots"><div class="answer-body">
+<article class="question-card card-compare" data-qid="q036-matplotlib-trend-dist-plots" data-index="36" data-unit="U7" data-marks="7"><div class="q-header"><div class="q-kicker-row"><span class="q-kicker">Q36 · U7 · Comparison · 7 Marks</span><div class="q-header-actions"><button type="button" class="done-toggle-btn interactive" data-qid="q036-matplotlib-trend-dist-plots" onclick="toggleDone(this.dataset.qid)">✓ Mark Done</button></div></div><h2 class="question-title">Explain Matplotlib Line Plot, Bar Chart, and Histogram (+ Bar Chart vs Histogram) with Code.</h2><div class="q-meta-row"><span class="badge badge-high" role="status">HIGH</span><span class="stars" aria-label="Probability 3 of 3">★★★</span><span class="meta-chip co-chip">CO-5 · A</span><button type="button" class="meta-chip pair-chip interactive" data-partner="q039-matplotlib-figures-subplots" onclick="selectQuestion(this.dataset.partner)" title="Jump to Q4/Q5 pair partner">PAIR P5 &rarr; Q39 (Subplots)</button><span class="meta-chip pred-chip">PREDICTED</span></div><div class="q-appearances">PYQ / Source: S-26 Q4(a) 3M, Q4(c)OR 7M; W-25 Q4(c)OR 7M; S-24 Q4(c)OR 7M; W-23 Q4(c) 7M, Q4(c)OR 7M; QB U7 Q1,Q4,Q8</div></div><div class="tab-bar" data-qid="q036-matplotlib-trend-dist-plots"><button type="button" class="tab active" data-tab="answer" data-qid="q036-matplotlib-trend-dist-plots" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button></div><div class="tab-content active" id="answer-q036-matplotlib-trend-dist-plots"><div class="answer-body">
 <p class="def"><strong>Matplotlib <code>pyplot</code></strong> renders 2D charts including <code>plt.plot()</code> for continuous trends, <code>plt.bar()</code> for categorical comparisons, and <code>plt.hist()</code> for frequency distributions.</p>
 <div class="simple-box"><strong>In simple words:</strong>
   <ul>
@@ -2057,6 +2209,7 @@ print("Outliers:", s[(s &lt; low) | (s &gt; high)].tolist())  # [95]</pre>
   </tbody>
 </table>
 </div>
+<h4>Runnable Bar Chart &amp; Histogram Code</h4>
 <pre class="code">import matplotlib.pyplot as plt
 
 # Bar Chart (QB U7 Q8)
@@ -2101,6 +2254,12 @@ plt.show()</pre>
 </svg>
 <p class="figcap">Fig 7.2: Boxplot Five-Number Summary (Whiskers, Q1, Median, Q3, and Outlier Points)</p>
 </div>
+<h4>Chart Selection &amp; Key Exam Parameters</h4>
+<ul>
+  <li><strong>Pie Chart Rules:</strong> Best for ≤ 5 categories summing to 100%; highlight slices with <code>explode</code> and format labels with <code>autopct="%1.1f%%"</code>.</li>
+  <li><strong>Boxplot Five-Number Summary:</strong> Shows Minimum whisker, <code>Q1</code>, <code>Median</code>, <code>Q3</code>, Maximum whisker, and dots beyond <code>1.5×IQR</code> as outliers.</li>
+  <li><strong>Scatter Plot Usage:</strong> Reveals positive, negative, or nonlinear correlation between two numeric variables (x, y).</li>
+</ul>
 <h4>Runnable Pie Chart, Boxplot &amp; Scatter Code</h4>
 <pre class="code">import matplotlib.pyplot as plt
 
@@ -2121,7 +2280,7 @@ plt.title("Subject Score Spread"); plt.ylabel("Marks"); plt.show()
 plt.scatter([2, 3, 4, 5, 6], [50, 60, 65, 75, 85], color="teal")
 plt.title("Study Hours vs Marks"); plt.xlabel("Hours"); plt.ylabel("Marks"); plt.show()</pre>
 <p class="note"><strong>Conclusion:</strong> Boxplot exposes median, IQR, skewness, and outliers in one glance, Pie shows proportional share, and Scatter shows bivariate trends.</p>
-<div class="tier-cuts-wrap"><div class="label-sm" style="margin-bottom:8px;">W26 Mark-Tier Cuts (Stop at your question's mark weight)</div><details class="tier-cut" data-tier="3"><summary>✂️ 3-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Explain the purpose of Pie Chart (part-to-whole %) and Boxplot (median, IQR, outliers) with 2 applications each.</p></div></details><details class="tier-cut" data-tier="4"><summary>✂️ 4-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Draw Fig 7.2 Boxplot anatomy and write the <code>plt.pie()</code> snippet with <code>autopct</code> and <code>legend()</code>.</p></div></details></div><div class="keywords-section"><span class="keywords-label">Keywords for Examiner:</span><span class="kw-chip">plt.pie()</span><span class="kw-chip">autopct &amp; explode</span><span class="kw-chip">plt.boxplot()</span><span class="kw-chip">Five-Number Summary</span><span class="kw-chip">plt.scatter()</span><span class="kw-chip">Outlier Detection</span></div></div></div></article>
+<div class="tier-cuts-wrap"><div class="label-sm" style="margin-bottom:8px;">W26 Mark-Tier Cuts (Stop at your question's mark weight)</div><details class="tier-cut" data-tier="3"><summary>✂️ 3-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Explain the purpose of Pie Chart (part-to-whole %) and Boxplot (median, IQR, outliers) with 2 applications each.</p></div></details><details class="tier-cut" data-tier="4"><summary>✂️ 4-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Draw Fig 7.2 Boxplot anatomy and write the <code>plt.pie()</code> snippet with <code>autopct</code> and <code>legend()</code>.</p></div></details><details class="tier-cut" data-tier="5"><summary>✂️ 5-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Include Fig 7.2 Boxplot anatomy, chart selection rules, plus runnable <code>plt.pie()</code> and <code>plt.boxplot()</code> code.</p></div></details><details class="tier-cut" data-tier="7"><summary>✂️ 7-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Include Fig 7.2 anatomy, parameters for all three plots, and complete runnable Pie, Boxplot, and Scatter programs.</p></div></details></div><div class="keywords-section"><span class="keywords-label">Keywords for Examiner:</span><span class="kw-chip">plt.pie()</span><span class="kw-chip">autopct &amp; explode</span><span class="kw-chip">plt.boxplot()</span><span class="kw-chip">Five-Number Summary</span><span class="kw-chip">plt.scatter()</span><span class="kw-chip">Outlier Detection</span></div></div></div></article>
 <article class="question-card" data-qid="q038-plot-customization-styling" data-index="38" data-unit="U7" data-marks="7"><div class="q-header"><div class="q-kicker-row"><span class="q-kicker">Q38 · U7 · Theory · 7 Marks</span><div class="q-header-actions"><button type="button" class="done-toggle-btn interactive" data-qid="q038-plot-customization-styling" onclick="toggleDone(this.dataset.qid)">✓ Mark Done</button></div></div><h2 class="question-title">Explain Matplotlib Plot Customization: Labels, Annotations, Legends, Markers, Colors, Line Styles &amp; Grid.</h2><div class="q-meta-row"><span class="badge badge-high" role="status">HIGH</span><span class="stars" aria-label="Probability 3 of 3">★★★</span><span class="meta-chip co-chip">CO-5 · A</span><span class="meta-chip pred-chip">PREDICTED</span></div><div class="q-appearances">PYQ / Source: S-26 Q5(c) 7M; W-25 Q4(a)OR 3M; W-24 Q5(a) 3M; S-24 Q4(a)OR 3M; W-23 Q4(a),(b),(b)OR; QB U7 Q2,Q5</div></div><div class="tab-bar" data-qid="q038-plot-customization-styling"><button type="button" class="tab active" data-tab="answer" data-qid="q038-plot-customization-styling" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button></div><div class="tab-content active" id="answer-q038-plot-customization-styling"><div class="answer-body">
 <p class="def"><strong>Matplotlib customization</strong> enhances readability using axis labels, titles, legends, arrow annotations, gridlines, line styles, colors, and point markers.</p>
 <div class="simple-box"><strong>In simple words:</strong> Raw plots without context confuse readers; <code>xlabel</code>, <code>legend</code>, <code>annotate</code>, markers, and colors turn raw lines into self-explanatory charts.</div>
@@ -2134,6 +2293,7 @@ plt.title("Study Hours vs Marks"); plt.xlabel("Hours"); plt.ylabel("Marks"); plt
   <li><strong>Line Styles &amp; Markers:</strong> <code>linestyle</code> (<code>'-'</code> solid, <code>'--'</code> dashed, <code>':'</code> dotted, <code>'-.'</code> dash-dot) and <code>marker</code> (<code>'o'</code>, <code>'s'</code>, <code>'^'</code>, <code>'*'</code>).</li>
   <li><strong><code>grid(True)</code> &amp; <code>axes()</code>:</strong> Adds reference gridlines and customizes axes ticks/spines.</li>
 </ul>
+<h4>Complete Dual-Line Styling Code</h4>
 <pre class="code">import matplotlib.pyplot as plt
 days = [1, 2, 3, 4, 5]
 prod_a = [20, 35, 30, 50, 45]
@@ -2150,7 +2310,7 @@ plt.grid(True, linestyle=":")
 plt.show()</pre>
 <p class="note"><strong>Conclusion:</strong> Consistent labels, legends, annotations, and contrasting line styles make multi-series visualizations publication-ready.</p>
 <div class="tier-cuts-wrap"><div class="label-sm" style="margin-bottom:8px;">W26 Mark-Tier Cuts (Stop at your question's mark weight)</div><details class="tier-cut" data-tier="3"><summary>✂️ 3-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Explain the purpose of <code>xlabel()</code>, <code>ylabel()</code>, <code>annotate()</code>, and <code>legend()</code> with 1 line of syntax each.</p></div></details><details class="tier-cut" data-tier="4"><summary>✂️ 4-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>List 4 Matplotlib line styles (<code>-</code>, <code>--</code>, <code>:</code>, <code>-.</code>) and 4 markers (<code>o</code>, <code>s</code>, <code>^</code>, <code>*</code>), plus <code>grid()</code> usage.</p></div></details><details class="tier-cut" data-tier="5"><summary>✂️ 5-Mark Cut (W26 Exam Length)</summary><div class="tier-cut-body"><p>Describe Labels, Annotations, Legends, Line Styles, Markers, and Grid together with the complete dual-line sales code.</p></div></details></div><div class="keywords-section"><span class="keywords-label">Keywords for Examiner:</span><span class="kw-chip">xlabel &amp; ylabel</span><span class="kw-chip">plt.legend()</span><span class="kw-chip">plt.annotate()</span><span class="kw-chip">Line Styles (-/--/:)</span><span class="kw-chip">Markers (o/s/^)</span><span class="kw-chip">plt.grid()</span></div></div></div></article>
-<article class="question-card" data-qid="q039-matplotlib-figures-subplots" data-index="39" data-unit="U7" data-marks="7"><div class="q-header"><div class="q-kicker-row"><span class="q-kicker">Q39 · U7 · Theory · 7 Marks</span><div class="q-header-actions"><button type="button" class="done-toggle-btn interactive" data-qid="q039-matplotlib-figures-subplots" onclick="toggleDone(this.dataset.qid)">✓ Mark Done</button></div></div><h2 class="question-title">Explain Matplotlib Figures, Subplots, and All Subplot Properties with a Multi-Plot Program.</h2><div class="q-meta-row"><span class="badge badge-medium" role="status">MEDIUM</span><span class="stars" aria-label="Probability 3 of 3">★★★</span><span class="meta-chip co-chip">CO-5 · A</span><button type="button" class="meta-chip pair-chip interactive" data-partner="q036-matplotlib-trend-dist-plots" onclick="selectQuestion(this.dataset.partner)" title="Jump to Q4/Q5 pair partner">PAIR P5 &rarr; partner: q036-matplotlib-</button><span class="meta-chip pred-chip">PREDICTED</span><span class="meta-chip new-chip">NEW</span></div><div class="q-appearances">PYQ / Source: 0 old PYQs (BE05000231 Syllabus U7); QB U7 Q3,Q6; LJ Q33</div></div><div class="tab-bar" data-qid="q039-matplotlib-figures-subplots"><button type="button" class="tab active" data-tab="answer" data-qid="q039-matplotlib-figures-subplots" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button></div><div class="tab-content active" id="answer-q039-matplotlib-figures-subplots"><div class="answer-body">
+<article class="question-card" data-qid="q039-matplotlib-figures-subplots" data-index="39" data-unit="U7" data-marks="7"><div class="q-header"><div class="q-kicker-row"><span class="q-kicker">Q39 · U7 · Theory · 7 Marks</span><div class="q-header-actions"><button type="button" class="done-toggle-btn interactive" data-qid="q039-matplotlib-figures-subplots" onclick="toggleDone(this.dataset.qid)">✓ Mark Done</button></div></div><h2 class="question-title">Explain Matplotlib Figures, Subplots, and All Subplot Properties with a Multi-Plot Program.</h2><div class="q-meta-row"><span class="badge badge-medium" role="status">MEDIUM</span><span class="stars" aria-label="Probability 3 of 3">★★★</span><span class="meta-chip co-chip">CO-5 · A</span><button type="button" class="meta-chip pair-chip interactive" data-partner="q036-matplotlib-trend-dist-plots" onclick="selectQuestion(this.dataset.partner)" title="Jump to Q4/Q5 pair partner">PAIR P5 &rarr; Q36 (Line/Bar/Hist)</button><span class="meta-chip pred-chip">PREDICTED</span><span class="meta-chip new-chip">NEW</span></div><div class="q-appearances">PYQ / Source: 0 old PYQs (BE05000231 Syllabus U7); QB U7 Q3,Q6; LJ Q33</div></div><div class="tab-bar" data-qid="q039-matplotlib-figures-subplots"><button type="button" class="tab active" data-tab="answer" data-qid="q039-matplotlib-figures-subplots" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button></div><div class="tab-content active" id="answer-q039-matplotlib-figures-subplots"><div class="answer-body">
 <p class="def"><strong>Matplotlib <code>figure()</code> and <code>subplot(nrows, ncols, index)</code></strong> arrange multiple independent charts inside one shared canvas for side-by-side visual comparison.</p>
 <div class="simple-box"><strong>In simple words:</strong> Instead of opening separate pop-up windows for each graph, <code>plt.subplot(1, 2, 1)</code> and <code>plt.subplot(1, 2, 2)</code> place two charts neatly side-by-side inside one figure.</div>
 <div class="intuition-box"><strong>Quick Example (LJ Q33):</strong> Display a Scatter plot on the left and a Line chart on the right inside a <code>(10, 4)</code> inch canvas, finishing with <code>plt.tight_layout()</code> so labels never collide.</div>
@@ -2163,6 +2323,7 @@ plt.show()</pre>
   <li><strong><code>grid()</code> &amp; <code>legend()</code>:</strong> Adds gridlines and series labels per subplot.</li>
   <li><strong><code>tight_layout()</code> &amp; <code>show()</code>:</strong> Auto-adjusts padding to prevent overlapping text, then renders the figure.</li>
 </ul>
+<h4>Multi-Panel Dashboard Program</h4>
 <pre class="code">import matplotlib.pyplot as plt
 
 students = ["A", "B", "C", "D", "E"]
@@ -2204,11 +2365,20 @@ plt.show()</pre>
   </tbody>
 </table>
 </div>
-<pre class="code">import seaborn as sns, matplotlib.pyplot as plt
+<h4>Runnable Seaborn EDA Script (Heatmap &amp; KDE Histogram)</h4>
+<pre class="code">import pandas as pd, seaborn as sns, matplotlib.pyplot as plt
+
 sns.set_theme(style="whitegrid")
-# Correlation heatmap &amp; KDE histogram directly from DataFrame df:
-# sns.heatmap(df.corr(numeric_only=True), annot=True, cmap="coolwarm")
-# sns.histplot(data=df, x="Marks", hue="Branch", kde=True); plt.show()</pre>
+df = pd.DataFrame({
+    "Branch": ["CSE", "CSE", "IT", "IT", "CSE", "IT"],
+    "Hours":  [4, 6, 3, 7, 5, 8],
+    "Marks":  [72, 88, 65, 92, 80, 95]
+})
+sns.heatmap(df.corr(numeric_only=True), annot=True, cmap="coolwarm")
+plt.title("Feature Correlation Heatmap"); plt.show()
+
+sns.histplot(data=df, x="Marks", hue="Branch", kde=True)
+plt.title("Marks Distribution by Branch"); plt.show()</pre>
 <p class="note"><strong>Conclusion:</strong> Use Seaborn for fast statistical EDA plots from DataFrames and Matplotlib syntax underneath to customize titles, axes, and layouts.</p>
 <div class="keywords-section"><span class="keywords-label">Keywords for Examiner:</span><span class="kw-chip">Seaborn</span><span class="kw-chip">sns.heatmap()</span><span class="kw-chip">sns.pairplot()</span><span class="kw-chip">sns.histplot()</span><span class="kw-chip">DataFrame Native</span><span class="kw-chip">Matplotlib vs Seaborn</span></div></div></div></article>
             <div class="question-nav">
@@ -2348,7 +2518,7 @@ sns.set_theme(style="whitegrid")
     <tr><td><strong>Definition</strong></td><td>Number of successes in <code>n</code> independent Bernoulli trials.</td><td>Number of events in a fixed time, area, or space interval.</td></tr>
     <tr><td><strong>Parameters</strong></td><td><code>n</code> (trials), <code>p</code> (success probability).</td><td><code>λ</code> (average event rate per interval).</td></tr>
     <tr><td><strong>Trial Constraint</strong></td><td>Fixed finite <code>n</code>; two outcomes (Success/Fail).</td><td>Unbounded counts (<code>0, 1, 2, ...</code>); rare independent events.</td></tr>
-    <tr><td><strong>PMF Formula</strong></td><td><code>P(X=k) = C(n,k)·pᵏ·(1−p)ⁿ⁻ᵏ</code></td><td><code>P(X=k) = (e⁻ˡ·λᵏ) / k!</code></td></tr>
+    <tr><td><strong>PMF Formula</strong></td><td><code>P(X=k) = C(n,k)·pᵏ·(1−p)ⁿ⁻ᵏ</code></td><td><code>P(X=k) = (e⁻λ·λᵏ) / k!</code></td></tr>
     <tr><td><strong>Mean &amp; Variance</strong></td><td><code>Mean = np</code>, <code>Var = np(1−p)</code> (Mean &gt; Var).</td><td><code>Mean = λ</code>, <code>Var = λ</code> (Mean = Variance).</td></tr>
     <tr><td><strong>Use Cases</strong></td><td>Coin tosses, defective items in batch of 20.</td><td>Calls per hour, server errors per day.</td></tr>
   </tbody>
@@ -2542,7 +2712,7 @@ function buildTocRail(card) {
   const rail = document.getElementById('toc-rail');
   if (!rail || !card) return;
   const headings = card.querySelectorAll('.answer-body h4');
-  if (headings.length < 3) { rail.innerHTML = ''; return; }
+  if (headings.length < 2) { rail.innerHTML = ''; return; }
   let html = '<div class="label-sm" style="margin-bottom:8px;">On this answer</div>';
   headings.forEach((h, i) => {
     const hid = 'sec-' + card.dataset.qid + '-' + i;
