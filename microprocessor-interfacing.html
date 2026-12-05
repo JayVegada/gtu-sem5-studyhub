@@ -256,7 +256,7 @@ h4 { font-family: var(--font-body); font-weight: 700; font-size: 1.12rem; margin
 .sb-text { font-size: 0.82rem; color: var(--text-sec); line-height: 1.35; flex: 1; min-width: 0; }
 .sidebar-item.active .sb-text { color: var(--text-pri); font-weight: 600; }
 
-.main-content { flex: 1; overflow-y: auto; padding: 12px; -webkit-overflow-scrolling: touch; }
+.main-content { flex: 1; overflow-y: auto; padding: 12px; -webkit-overflow-scrolling: touch; outline: none; }
 .view-panel { display: none; max-width: 920px; margin: 0 auto; }
 .view-panel.active { display: block; }
 
@@ -503,11 +503,11 @@ body.focus-mode .view-panel { max-width: 760px; }
       </div>
       <div class="hub-nav-group">
         <button type="button" class="hub-nav-btn interactive" id="nav-stage0" onclick="openPanel('stage0-view')">📊 Stage 0: PYQ Analysis &amp; W-26 Pairs</button>
-        <button type="button" class="hub-nav-btn interactive" id="nav-comp" onclick="openPanel('comparison-hub')">⚖️ Comparison Hub (5 Tables)</button>
+        <button type="button" class="hub-nav-btn interactive" id="nav-comp" onclick="openPanel('comparison-hub')">⚖️ Comparison Hub (6 Tables)</button>
         <button type="button" class="hub-nav-btn interactive" id="nav-prac" onclick="openPanel('practice-mode')">🧮 Practice Mode (4 Numericals)</button>
       </div>
       <div class="sidebar-tools">
-        <input type="search" id="sidebar-search" class="sidebar-search" placeholder="Search 28 MPI questions..." aria-label="Search questions">
+        <input type="search" id="sidebar-search" class="sidebar-search" placeholder="Search 31 MPI questions..." aria-label="Search questions">
         <div class="filter-row" role="group" aria-label="Filter questions">
           <button type="button" class="filter-btn active" data-filter="ALL" onclick="setFilter(this)">ALL</button>
           <button type="button" class="filter-btn" data-filter="HIGH" onclick="setFilter(this)">HIGH</button>
@@ -551,7 +551,7 @@ body.focus-mode .view-panel { max-width: 760px; }
       </div>
     </aside>
     <div class="sidebar-overlay" id="sidebar-overlay"></div>
-    <main class="main-content" id="main-content">
+    <main class="main-content" id="main-content" tabindex="-1">
       <div class="focus-bar" id="focus-bar" role="region" aria-label="Focus mode controls">
         <div class="focus-bar-left">
           <button type="button" class="nav-btn interactive" onclick="toggleFocus(false)">← Exit Focus (Esc)</button>
@@ -3701,8 +3701,8 @@ DDONE:  STA  2603H      ; Store Remainder (A)
 </section>
 
 <section class="card">
-  <h3 style="margin:0 0 8px;">Wild Card Prep (~15% Variance Buffer)</h3>
-  <ul style="margin:0;padding-left:20px;color:var(--text-sec);"><li>Bus Contention &amp; Tri-State Buffers (Unit 1/7 — 3M definition + role of high-Z state)</li><li>Microprocessor vs Microcontroller — Hardware &amp; Software Comparison (Unit 1 / DP-4 — 3M/4M)</li><li>Booth&#x27;s Algorithm / 8-bit Multiplication Concept using Shift-and-Add in 8085 (Unit 5/6 DP — 4M)</li></ul>
+  <h3 style="margin:0 0 8px;">Wild Card Prep (~15% Variance Buffer — Covered in Q29–Q31)</h3>
+  <ul style="margin:0;padding-left:20px;color:var(--text-sec);"><li><a href="#" class="s0-jump" data-qid="q030-bus-contention-io-interfacing" onclick="selectQuestion(this.dataset.qid);return false;">Bus Contention, Tri-State Buffers &amp; I/O Interfacing</a> (Unit 1/7 — Q30)</li><li><a href="#" class="s0-jump" data-qid="q029-microprocessor-vs-microcontroller" onclick="selectQuestion(this.dataset.qid);return false;">Microprocessor vs Microcontroller — Hardware &amp; Software Comparison</a> (Unit 1 / DP-4 — Q29)</li><li><a href="#" class="s0-jump" data-qid="q031-extra-alp-patterns" onclick="selectQuestion(this.dataset.qid);return false;">Extra 8085 ALPs: Even/Odd, Block Transfer, 8-Bit Multiplication &amp; Division</a> (Unit 5 / DP-2 — Q31)</li></ul>
 </section>
 
       </div>
@@ -3710,7 +3710,7 @@ DDONE:  STA  2603H      ; Store Remainder (A)
       <div id="comparison-hub" class="view-panel hub-panel">
         <div class="hub-header">
           <button type="button" class="nav-btn interactive hub-back-btn" onclick="closeAllPanels('questions')">← Back to Questions</button>
-          <input type="search" id="hub-search" placeholder="Filter comparison tables (e.g., 8086, GDT, I/O, interrupt)..." aria-label="Search comparison tables">
+          <input type="search" id="hub-search" placeholder="Filter 6 comparison tables (e.g., 8086, 8051, GDT, I/O, interrupt)..." aria-label="Search comparison tables">
         </div>
         <section class="comp-card card" data-search="memory-mapped i/o vs. i/o-mapped (peripheral-mapped) i/o u7 co-4">
   <div class="q-meta-row" style="margin-bottom:8px;"><span class="badge badge-high">HIGH</span><span class="co-chip">CO-4</span><span class="unit-chip">U7</span></div>
@@ -3904,6 +3904,12 @@ function toggleSidebar() {
   document.body.style.overflow = isOpen ? '' : 'hidden';
 }
 
+function focusMainContent() {
+  const main = document.getElementById('main-content');
+  if (!main) return;
+  try { main.focus({ preventScroll: true }); } catch(e) { main.focus(); }
+}
+
 function closeAllPanels(nextPanel = 'questions') {
   activePanel = nextPanel;
   const views = {
@@ -3924,21 +3930,31 @@ function closeAllPanels(nextPanel = 'questions') {
 function openPanel(panelName) {
   if (window.innerWidth < 1024 && document.getElementById('sidebar').classList.contains('open')) toggleSidebar();
   closeAllPanels(panelName);
+  focusMainContent();
 }
 
-function selectQuestion(qid) {
+function selectQuestion(qid, opts = {}) {
   if (!ALL_QIDS.includes(qid)) return;
   closeAllPanels('questions');
   currentQid = qid;
   if (window.innerWidth < 1024 && document.getElementById('sidebar').classList.contains('open')) toggleSidebar();
   document.querySelectorAll('.question-card').forEach(c => c.classList.toggle('active', c.dataset.qid === qid));
-  document.querySelectorAll('.sidebar-item').forEach(s => s.classList.toggle('active', s.dataset.qid === qid));
+  let activeSb = null;
+  document.querySelectorAll('.sidebar-item').forEach(s => {
+    const isAct = s.dataset.qid === qid;
+    s.classList.toggle('active', isAct);
+    if (isAct) activeSb = s;
+  });
+  if (activeSb && activeSb.scrollIntoView) {
+    try { activeSb.scrollIntoView({ block: 'nearest' }); } catch(e) {}
+  }
   const idx = ALL_QIDS.indexOf(qid);
   document.getElementById('nav-indicator').textContent = `${idx + 1} / ${ALL_QIDS.length}`;
   document.getElementById('prev-btn').disabled = idx === 0;
   document.getElementById('next-btn').disabled = idx === ALL_QIDS.length - 1;
   try { localStorage.setItem(HUB_KEY + '_last', qid); } catch(e) {}
   document.getElementById('main-content').scrollTop = 0;
+  if (!opts.keepFocus) focusMainContent();
 }
 
 function goToPrevQuestion() {
@@ -4031,14 +4047,58 @@ function movePractice(delta) {
 
 document.addEventListener('keydown', function(e) {
   const tag = (e.target && e.target.tagName) || '';
-  if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+  if (tag === 'INPUT' || tag === 'TEXTAREA') {
+    if (e.key === 'Escape') {
+      e.target.blur();
+      focusMainContent();
+    } else if (e.key === 'Enter' && e.target.id === 'sidebar-search') {
+      const firstVis = document.querySelector('.sidebar-item:not(.hidden)');
+      if (firstVis) {
+        e.preventDefault();
+        selectQuestion(firstVis.dataset.qid);
+      }
+    }
+    return;
+  }
   if (e.key === 'Escape' && document.body.classList.contains('focus-mode')) { toggleFocus(false); return; }
+  if (e.key === '/' && !e.ctrlKey && !e.metaKey) {
+    const sbSearch = document.getElementById('sidebar-search');
+    if (sbSearch && !document.body.classList.contains('focus-mode')) {
+      e.preventDefault();
+      sbSearch.focus();
+      return;
+    }
+  }
+  if (activePanel === 'practice-mode') {
+    if (e.code === 'ArrowRight') { e.preventDefault(); movePractice(1); return; }
+    if (e.code === 'ArrowLeft') { e.preventDefault(); movePractice(-1); return; }
+  }
+  if (e.target && e.target.classList && e.target.classList.contains('sidebar-item')) {
+    if (e.code === 'ArrowDown' || e.code === 'ArrowUp') {
+      e.preventDefault();
+      const vis = Array.from(document.querySelectorAll('.sidebar-item:not(.hidden)'));
+      const cur = vis.indexOf(e.target);
+      const next = e.code === 'ArrowDown' ? vis[cur + 1] : vis[cur - 1];
+      if (next) next.focus();
+      return;
+    }
+    if (e.code === 'Enter' || e.code === 'Space') {
+      e.preventDefault();
+      selectQuestion(e.target.dataset.qid, { keepFocus: true });
+      return;
+    }
+  }
   if (activePanel !== 'questions') return;
   if (e.key === 'f' || e.key === 'F') { if (!e.ctrlKey && !e.metaKey) toggleFocus(); return; }
-  if (e.code === 'ArrowRight') goToNextQuestion();
-  if (e.code === 'ArrowLeft') goToPrevQuestion();
-  if ((e.code === 'Enter' || e.code === 'Space') && e.target && e.target.classList && e.target.classList.contains('sidebar-item')) {
-    e.preventDefault(); e.target.click();
+  if (e.code === 'ArrowRight') { e.preventDefault(); goToNextQuestion(); return; }
+  if (e.code === 'ArrowLeft') { e.preventDefault(); goToPrevQuestion(); return; }
+  if (e.code === 'ArrowDown' || e.code === 'ArrowUp') {
+    const main = document.getElementById('main-content');
+    if (main && document.activeElement !== main) {
+      e.preventDefault();
+      focusMainContent();
+      main.scrollBy({ top: e.code === 'ArrowDown' ? 90 : -90, behavior: 'auto' });
+    }
   }
 });
 
