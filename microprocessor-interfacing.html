@@ -8,6 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>MPI (BE05000551) Study Hub — GTU W-26</title>
+<script>(function(){try{var t=localStorage.getItem('hub_theme')||'light',f=localStorage.getItem('hub_fsize');document.documentElement.setAttribute('data-theme',t);if(f)document.documentElement.style.setProperty('--text-body',f+'rem');}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -31,10 +32,10 @@
   --hl-text:    #5C4305;
   --text-pri:   #292722;
   --text-sec:   #4A453E;
-  --text-mut:   #77716A;
-  --text-faint: #ABA49A;
+  --text-mut:   #6B655E;
+  --text-faint: #706A63;
   --success:    #1A7F37;
-  --warn:       #9A6700;
+  --warn:       #8A5B00;
   --danger:     #B91C1C;
   --orange:     #BC4C00;
   --code-bg:    #0F172A;
@@ -63,26 +64,28 @@
   --border:     #E2D5BF;
   --border-lo:  #EAE0CE;
   --border-hi:  #CEBEA3;
-  --primary:    #657B68;
-  --primary-hover: #506453;
+  --primary:    #4E6351;
+  --primary-hover: #3E5041;
   --on-primary: #FFFFFF;
-  --pri-dim:    rgba(101, 123, 104, 0.12);
-  --pri-glow:   rgba(101, 123, 104, 0.22);
-  --accent-sec: #657B68;
+  --pri-dim:    rgba(78, 99, 81, 0.12);
+  --pri-glow:   rgba(78, 99, 81, 0.22);
+  --accent-sec: #4E6351;
   --editorial:  #9B3424;
   --hl-bg:      rgba(234, 179, 8, 0.24);
   --hl-border:  #CA8A04;
   --hl-text:    #4A3504;
   --text-pri:   #443A2E;
   --text-sec:   #5B4F40;
-  --text-mut:   #88775D;
-  --text-faint: #B3A289;
+  --text-mut:   #6B5D47;
+  --text-faint: #6E5F4A;
+  --success:    #166A2E;
+  --warn:       #7E5300;
   --code-bg:    #2D2720;
   --code-fg:    #F2E9D8;
   --svg-fill:   #EFE4D1;
-  --svg-stroke: #88775D;
+  --svg-stroke: #6B5D47;
   --svg-hi:     #E1E8DF;
-  --svg-line:   #657B68;
+  --svg-line:   #4E6351;
 }
 [data-theme="dark"] {
   --bg:         #191B1E;
@@ -104,8 +107,8 @@
   --hl-text:    #FDE047;
   --text-pri:   #E9E7E2;
   --text-sec:   #C2C5CC;
-  --text-mut:   #8D939E;
-  --text-faint: #555A63;
+  --text-mut:   #9AA0AB;
+  --text-faint: #9399A4;
   --success:    #4ADE80;
   --warn:       #FBBF24;
   --danger:     #F87171;
@@ -162,7 +165,7 @@ h4 { font-family: var(--font-body); font-weight: 700; font-size: 1.12rem; margin
   box-shadow: var(--shadow-hover);
   transition: background 0.12s ease, border-color 0.12s ease, transform 0.2s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.15s ease;
 }
-.interactive:focus-visible { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--pri-dim); }
+.interactive:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-color: var(--primary); }
 .interactive:active { transform: scale(0.97); transition: transform 0.08s ease; }
 .interactive:disabled { opacity: 0.38; cursor: not-allowed; transform: none; pointer-events: none; }
 
@@ -192,13 +195,13 @@ h4 { font-family: var(--font-body); font-weight: 700; font-size: 1.12rem; margin
 .sidebar {
   position: fixed; top: 0; left: 0;
   width: 85vw; max-width: 320px; height: 100vh; z-index: 1000;
-  transform: translateX(-100%);
-  transition: transform 0.28s ease;
+  transform: translateX(-100%); visibility: hidden;
+  transition: transform 0.28s ease, visibility 0.28s ease;
   overflow-y: auto; -webkit-overflow-scrolling: touch;
   background: var(--surface); border-right: 1px solid var(--border);
   display: flex; flex-direction: column;
 }
-.sidebar.open { transform: translateX(0); }
+.sidebar.open { transform: translateX(0); visibility: visible; }
 .sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 999; }
 .sidebar-overlay.visible { display: block; }
 
@@ -249,7 +252,8 @@ h4 { font-family: var(--font-body); font-weight: 700; font-size: 1.12rem; margin
 }
 .sidebar-item:hover { background: var(--card); }
 .sidebar-item.active { background: var(--card); border-left-color: var(--primary); color: var(--text-pri); }
-.sidebar-item.done { opacity: 0.55; }
+.sidebar-item.done { color: var(--text-mut); }
+.sidebar-item.done .sb-text { color: var(--text-mut); text-decoration: line-through; }
 .sidebar-item.done .sb-num::after { content: "✓"; margin-left: 2px; color: var(--success); }
 .sidebar-item.hidden { display: none; }
 .sb-num { font-size: 11px; color: var(--text-mut); flex-shrink: 0; }
@@ -467,12 +471,21 @@ body.focus-mode .view-panel { max-width: 760px; }
   .progress-bar-wrap { border-bottom: none; }
   .progress-bar-track { height: 8px; border-radius: 4px; margin: 8px 16px; }
   .progress-bar-fill { height: 8px; border-radius: 4px; }
-  .sidebar { position: relative; transform: none; z-index: auto; transition: none; width: 280px; min-width: 280px; height: 100%; overflow-y: auto; flex-shrink: 0; }
+  .sidebar { position: relative; transform: none; visibility: visible; z-index: auto; transition: none; width: 280px; min-width: 280px; height: 100%; overflow-y: auto; flex-shrink: 0; }
   .sidebar-overlay { display: none !important; }
   .main-content { padding: 24px; }
   .card { border-radius: var(--r-lg); padding: 22px; }
   .practice-nav { position: static; border-top: none; padding: 16px 0 0; background: transparent; }
   .practice-panel-content { padding-bottom: 0; }
+}
+@media print {
+  .app-shell, .app-container, .main-content { height: auto !important; overflow: visible !important; display: block !important; }
+  .mobile-topbar, .progress-bar-wrap, .sidebar, .sidebar-overlay, .toc-rail,
+  .tab-bar, .question-nav, .focus-bar, .practice-nav, .reveal-btn, .try-again-btn,
+  .q-header-actions, .scroll-hint { display: none !important; }
+  body { background: #fff !important; color: #000 !important; padding: 0 !important; }
+  .question-card { display: block !important; border: none !important; box-shadow: none !important; page-break-after: always; }
+  .step.hidden, .final-answer.hidden { display: block !important; }
 }
 </style>
 </head>
@@ -581,7 +594,7 @@ body.focus-mode .view-panel { max-width: 760px; }
     </div>
   </header>
   <div class="tab-bar" data-qid="q001-8085-architecture-flags">
-    <button type="button" class="tab active" data-tab="answer" data-qid="q001-8085-architecture-flags" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button>
+    <button type="button" class="tab active" data-tab="answer" data-qid="q001-8085-architecture-flags" aria-label="Exam Answer" onclick="switchTab(this)"><span class="tab-emoji" aria-hidden="true">📝</span><span class="tab-label">Exam Answer</span></button>
   </div>
   <div class="tab-content active" id="answer-q001-8085-architecture-flags">
     <div class="answer-body">
@@ -763,7 +776,7 @@ body.focus-mode .view-panel { max-width: 760px; }
     </div>
   </header>
   <div class="tab-bar" data-qid="q002-8085-timing-diagrams">
-    <button type="button" class="tab active" data-tab="answer" data-qid="q002-8085-timing-diagrams" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button>
+    <button type="button" class="tab active" data-tab="answer" data-qid="q002-8085-timing-diagrams" aria-label="Exam Answer" onclick="switchTab(this)"><span class="tab-emoji" aria-hidden="true">📝</span><span class="tab-label">Exam Answer</span></button>
   </div>
   <div class="tab-content active" id="answer-q002-8085-timing-diagrams">
     <div class="answer-body">
@@ -906,7 +919,7 @@ body.focus-mode .view-panel { max-width: 760px; }
     </div>
   </header>
   <div class="tab-bar" data-qid="q003-80286-architecture-model">
-    <button type="button" class="tab active" data-tab="answer" data-qid="q003-80286-architecture-model" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button>
+    <button type="button" class="tab active" data-tab="answer" data-qid="q003-80286-architecture-model" aria-label="Exam Answer" onclick="switchTab(this)"><span class="tab-emoji" aria-hidden="true">📝</span><span class="tab-label">Exam Answer</span></button>
   </div>
   <div class="tab-content active" id="answer-q003-80286-architecture-model">
     <div class="answer-body">
@@ -1030,7 +1043,7 @@ body.focus-mode .view-panel { max-width: 760px; }
     </div>
   </header>
   <div class="tab-bar" data-qid="q004-8255a-ppi-modes">
-    <button type="button" class="tab active" data-tab="answer" data-qid="q004-8255a-ppi-modes" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button>
+    <button type="button" class="tab active" data-tab="answer" data-qid="q004-8255a-ppi-modes" aria-label="Exam Answer" onclick="switchTab(this)"><span class="tab-emoji" aria-hidden="true">📝</span><span class="tab-label">Exam Answer</span></button>
   </div>
   <div class="tab-content active" id="answer-q004-8255a-ppi-modes">
     <div class="answer-body">
@@ -1187,7 +1200,7 @@ body.focus-mode .view-panel { max-width: 760px; }
     </div>
   </header>
   <div class="tab-bar" data-qid="q005-8085-instruction-set">
-    <button type="button" class="tab active" data-tab="answer" data-qid="q005-8085-instruction-set" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button>
+    <button type="button" class="tab active" data-tab="answer" data-qid="q005-8085-instruction-set" aria-label="Exam Answer" onclick="switchTab(this)"><span class="tab-emoji" aria-hidden="true">📝</span><span class="tab-label">Exam Answer</span></button>
   </div>
   <div class="tab-content active" id="answer-q005-8085-instruction-set">
     <div class="answer-body">
@@ -1208,6 +1221,34 @@ body.focus-mode .view-panel { max-width: 760px; }
   </ul>
 </div>
 
+<div class="fig">
+<svg class="sv" viewBox="0 0 680 165" xmlns="http://www.w3.org/2000/svg">
+  <rect x="16" y="14" width="648" height="48" rx="8" fill="var(--svg-hi)" stroke="var(--svg-line)" stroke-width="1.5"/>
+  <text x="340" y="34" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--primary)">8085 Instruction Word Lengths</text>
+  <text x="340" y="52" text-anchor="middle" font-size="10.5" fill="var(--text-sec)">1-Byte [Opcode] · 2-Byte [Opcode | 8-bit Data] · 3-Byte [Opcode | Low Addr | High Addr]</text>
+  <rect x="16" y="78" width="120" height="72" rx="6" fill="var(--svg-fill)" stroke="var(--svg-stroke)"/>
+  <text x="76" y="102" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-pri)">Data Transfer</text>
+  <text x="76" y="120" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">MOV, MVI, LXI</text>
+  <text x="76" y="136" text-anchor="middle" font-size="9.5" fill="var(--text-mut)">No flags affected</text>
+  <rect x="148" y="78" width="120" height="72" rx="6" fill="var(--svg-fill)" stroke="var(--svg-stroke)"/>
+  <text x="208" y="102" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-pri)">Arithmetic</text>
+  <text x="208" y="120" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">ADD, SUB, INR</text>
+  <text x="208" y="136" text-anchor="middle" font-size="9.5" fill="var(--text-mut)">Updates S,Z,AC,P,CY</text>
+  <rect x="280" y="78" width="120" height="72" rx="6" fill="var(--svg-fill)" stroke="var(--svg-stroke)"/>
+  <text x="340" y="102" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-pri)">Logical</text>
+  <text x="340" y="120" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">ANA, XRA, CMP, RLC</text>
+  <text x="340" y="136" text-anchor="middle" font-size="9.5" fill="var(--text-mut)">Bitwise &amp; Rotate</text>
+  <rect x="412" y="78" width="120" height="72" rx="6" fill="var(--svg-fill)" stroke="var(--svg-stroke)"/>
+  <text x="472" y="102" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-pri)">Branching</text>
+  <text x="472" y="120" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">JMP, JNZ, CALL, RET</text>
+  <text x="472" y="136" text-anchor="middle" font-size="9.5" fill="var(--text-mut)">Modifies PC</text>
+  <rect x="544" y="78" width="120" height="72" rx="6" fill="var(--svg-fill)" stroke="var(--editorial)"/>
+  <text x="604" y="102" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--editorial)">Machine Ctrl</text>
+  <text x="604" y="120" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">HLT, NOP, EI, SIM</text>
+  <text x="604" y="136" text-anchor="middle" font-size="9.5" fill="var(--text-mut)">Stack &amp; Interrupts</text>
+</svg>
+<p class="figcap">Fig 5.1: 8085 Instruction Byte Formats and Five Functional Categories</p>
+</div>
 <h4>1. Classification by Function &amp; Byte Size</h4>
 <ul>
   <li><strong>Data Transfer:</strong> Moves bytes without affecting flags (<code>MOV A, B</code>, <code>MVI A, 32H</code>, <code>LXI H, 2050H</code>, <code>LDA</code>, <code>STA</code>).</li>
@@ -1270,7 +1311,7 @@ body.focus-mode .view-panel { max-width: 760px; }
     </div>
   </header>
   <div class="tab-bar" data-qid="q006-alp-looping-arithmetic">
-    <button type="button" class="tab active" data-tab="answer" data-qid="q006-alp-looping-arithmetic" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button>
+    <button type="button" class="tab active" data-tab="answer" data-qid="q006-alp-looping-arithmetic" aria-label="Exam Answer" onclick="switchTab(this)"><span class="tab-emoji" aria-hidden="true">📝</span><span class="tab-label">Exam Answer</span></button>
   </div>
   <div class="tab-content active" id="answer-q006-alp-looping-arithmetic">
     <div class="answer-body">
@@ -1414,7 +1455,7 @@ SKIP:   INX  H          ; Advance source pointer
     </div>
   </header>
   <div class="tab-bar" data-qid="q007-8086-biu-eu-pins">
-    <button type="button" class="tab active" data-tab="answer" data-qid="q007-8086-biu-eu-pins" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button>
+    <button type="button" class="tab active" data-tab="answer" data-qid="q007-8086-biu-eu-pins" aria-label="Exam Answer" onclick="switchTab(this)"><span class="tab-emoji" aria-hidden="true">📝</span><span class="tab-label">Exam Answer</span></button>
   </div>
   <div class="tab-content active" id="answer-q007-8086-biu-eu-pins">
     <div class="answer-body">
@@ -1573,7 +1614,7 @@ SKIP:   INX  H          ; Advance source pointer
     </div>
   </header>
   <div class="tab-bar" data-qid="q008-8085-addressing-modes">
-    <button type="button" class="tab active" data-tab="answer" data-qid="q008-8085-addressing-modes" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button>
+    <button type="button" class="tab active" data-tab="answer" data-qid="q008-8085-addressing-modes" aria-label="Exam Answer" onclick="switchTab(this)"><span class="tab-emoji" aria-hidden="true">📝</span><span class="tab-label">Exam Answer</span></button>
   </div>
   <div class="tab-content active" id="answer-q008-8085-addressing-modes">
     <div class="answer-body">
@@ -1598,6 +1639,27 @@ SKIP:   INX  H          ; Advance source pointer
   </ul>
 </div>
 
+<div class="fig">
+<svg class="sv" viewBox="0 0 680 165" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="ah-q008-1" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="var(--svg-line)"/></marker></defs>
+  <rect x="20" y="16" width="195" height="60" rx="6" fill="var(--svg-hi)" stroke="var(--svg-line)"/>
+  <text x="117" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="var(--primary)">1. Immediate (MVI A, 35H)</text>
+  <text x="117" y="58" text-anchor="middle" font-size="10" fill="var(--text-sec)">Operand inside instruction byte</text>
+  <rect x="242" y="16" width="195" height="60" rx="6" fill="var(--svg-fill)" stroke="var(--svg-stroke)"/>
+  <text x="339" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text-pri)">2. Register (MOV A, B)</text>
+  <text x="339" y="58" text-anchor="middle" font-size="10" fill="var(--text-sec)">Data inside CPU registers (1T)</text>
+  <rect x="464" y="16" width="196" height="60" rx="6" fill="var(--svg-fill)" stroke="var(--svg-stroke)"/>
+  <text x="562" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text-pri)">3. Direct (LDA 2500H)</text>
+  <text x="562" y="58" text-anchor="middle" font-size="10" fill="var(--text-sec)">16-bit addr in instruction → Mem</text>
+  <rect x="75" y="92" width="245" height="60" rx="6" fill="var(--svg-hi)" stroke="var(--editorial)"/>
+  <text x="197" y="114" text-anchor="middle" font-size="11" font-weight="700" fill="var(--editorial)">4. Register Indirect (MOV A, M)</text>
+  <text x="197" y="134" text-anchor="middle" font-size="10" fill="var(--text-sec)">HL pair holds 16-bit pointer → Mem[HL]</text>
+  <rect x="360" y="92" width="245" height="60" rx="6" fill="var(--svg-fill)" stroke="var(--svg-stroke)"/>
+  <text x="482" y="114" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text-pri)">5. Implied / Implicit (CMA, STC)</text>
+  <text x="482" y="134" text-anchor="middle" font-size="10" fill="var(--text-sec)">Opcode implicitly acts on A or CY flag</text>
+</svg>
+<p class="figcap">Fig 8.1: Five 8085 Addressing Modes — How Operand Location Is Specified</p>
+</div>
 <h4>1. Five Addressing Modes of 8085</h4>
 <div class="tbl-wrap">
   <table>
@@ -1656,7 +1718,7 @@ SKIP:   INX  H          ; Advance source pointer
     </div>
   </header>
   <div class="tab-bar" data-qid="q009-8259a-pic-architecture">
-    <button type="button" class="tab active" data-tab="answer" data-qid="q009-8259a-pic-architecture" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button>
+    <button type="button" class="tab active" data-tab="answer" data-qid="q009-8259a-pic-architecture" aria-label="Exam Answer" onclick="switchTab(this)"><span class="tab-emoji" aria-hidden="true">📝</span><span class="tab-label">Exam Answer</span></button>
   </div>
   <div class="tab-content active" id="answer-q009-8259a-pic-architecture">
     <div class="answer-body">
@@ -1844,7 +1906,7 @@ SKIP:   INX  H          ; Advance source pointer
     </div>
   </header>
   <div class="tab-bar" data-qid="q010-8085-pin-diagram">
-    <button type="button" class="tab active" data-tab="answer" data-qid="q010-8085-pin-diagram" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button>
+    <button type="button" class="tab active" data-tab="answer" data-qid="q010-8085-pin-diagram" aria-label="Exam Answer" onclick="switchTab(this)"><span class="tab-emoji" aria-hidden="true">📝</span><span class="tab-label">Exam Answer</span></button>
   </div>
   <div class="tab-content active" id="answer-q010-8085-pin-diagram">
     <div class="answer-body">
@@ -1943,7 +2005,7 @@ SKIP:   INX  H          ; Advance source pointer
     </div>
   </header>
   <div class="tab-bar" data-qid="q011-system-bus-memory-hierarchy">
-    <button type="button" class="tab active" data-tab="answer" data-qid="q011-system-bus-memory-hierarchy" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button>
+    <button type="button" class="tab active" data-tab="answer" data-qid="q011-system-bus-memory-hierarchy" aria-label="Exam Answer" onclick="switchTab(this)"><span class="tab-emoji" aria-hidden="true">📝</span><span class="tab-label">Exam Answer</span></button>
   </div>
   <div class="tab-content active" id="answer-q011-system-bus-memory-hierarchy">
     <div class="answer-body">
@@ -2055,7 +2117,7 @@ SKIP:   INX  H          ; Advance source pointer
     </div>
   </header>
   <div class="tab-bar" data-qid="q012-8085-interrupts">
-    <button type="button" class="tab active" data-tab="answer" data-qid="q012-8085-interrupts" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button>
+    <button type="button" class="tab active" data-tab="answer" data-qid="q012-8085-interrupts" aria-label="Exam Answer" onclick="switchTab(this)"><span class="tab-emoji" aria-hidden="true">📝</span><span class="tab-label">Exam Answer</span></button>
   </div>
   <div class="tab-content active" id="answer-q012-8085-interrupts">
     <div class="answer-body">
@@ -2077,6 +2139,38 @@ SKIP:   INX  H          ; Advance source pointer
   </ul>
 </div>
 
+<div class="fig">
+<svg class="sv" viewBox="0 0 680 165" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="ah-q012-1" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="var(--svg-line)"/></marker></defs>
+  <rect x="20" y="16" width="118" height="132" rx="6" fill="var(--svg-fill)" stroke="var(--editorial)" stroke-width="1.5"/>
+  <text x="79" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="var(--editorial)">1. TRAP (0024H)</text>
+  <text x="79" y="56" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">Highest Priority</text>
+  <text x="79" y="74" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">Non-Maskable</text>
+  <text x="79" y="92" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">Edge + Level</text>
+  <text x="79" y="128" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--primary)">Bypasses INTE</text>
+  <rect x="150" y="16" width="118" height="132" rx="6" fill="var(--svg-hi)" stroke="var(--svg-line)"/>
+  <text x="209" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="var(--primary)">2. RST 7.5 (003CH)</text>
+  <text x="209" y="58" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">Maskable (SIM M7.5)</text>
+  <text x="209" y="76" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">Rising-Edge Latch</text>
+  <text x="209" y="128" text-anchor="middle" font-size="9.5" fill="var(--text-mut)">R7.5 clears D-FF</text>
+  <rect x="280" y="16" width="118" height="132" rx="6" fill="var(--svg-fill)" stroke="var(--svg-stroke)"/>
+  <text x="339" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text-pri)">3. RST 6.5 (0034H)</text>
+  <text x="339" y="58" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">Maskable (SIM M6.5)</text>
+  <text x="339" y="76" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">Level-Triggered</text>
+  <text x="339" y="128" text-anchor="middle" font-size="9.5" fill="var(--text-mut)">Vectored Call</text>
+  <rect x="410" y="16" width="118" height="132" rx="6" fill="var(--svg-fill)" stroke="var(--svg-stroke)"/>
+  <text x="469" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text-pri)">4. RST 5.5 (002CH)</text>
+  <text x="469" y="58" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">Maskable (SIM M5.5)</text>
+  <text x="469" y="76" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">Level-Triggered</text>
+  <text x="469" y="128" text-anchor="middle" font-size="9.5" fill="var(--text-mut)">Vectored Call</text>
+  <rect x="540" y="16" width="120" height="132" rx="6" fill="var(--svg-fill)" stroke="var(--svg-stroke)"/>
+  <text x="600" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text-pri)">5. INTR (Non-Vec)</text>
+  <text x="600" y="58" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">Lowest Priority</text>
+  <text x="600" y="76" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">Needs INTA' +</text>
+  <text x="600" y="94" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">RST 0–7 / 8259A</text>
+</svg>
+<p class="figcap">Fig 12.1: 8085 Hardware Interrupt Priority, Vector Addresses, and Triggering Modes</p>
+</div>
 <h4>1. Five Hardware Interrupts (Priority Highest → Lowest)</h4>
 <div class="tbl-wrap">
   <table>
@@ -2136,7 +2230,7 @@ SKIP:   INX  H          ; Advance source pointer
     </div>
   </header>
   <div class="tab-bar" data-qid="q013-demultiplexing-control-signals">
-    <button type="button" class="tab active" data-tab="answer" data-qid="q013-demultiplexing-control-signals" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button>
+    <button type="button" class="tab active" data-tab="answer" data-qid="q013-demultiplexing-control-signals" aria-label="Exam Answer" onclick="switchTab(this)"><span class="tab-emoji" aria-hidden="true">📝</span><span class="tab-label">Exam Answer</span></button>
   </div>
   <div class="tab-content active" id="answer-q013-demultiplexing-control-signals">
     <div class="answer-body">
@@ -2246,7 +2340,7 @@ SKIP:   INX  H          ; Advance source pointer
     </div>
   </header>
   <div class="tab-bar" data-qid="q014-stack-subroutines">
-    <button type="button" class="tab active" data-tab="answer" data-qid="q014-stack-subroutines" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button>
+    <button type="button" class="tab active" data-tab="answer" data-qid="q014-stack-subroutines" aria-label="Exam Answer" onclick="switchTab(this)"><span class="tab-emoji" aria-hidden="true">📝</span><span class="tab-label">Exam Answer</span></button>
   </div>
   <div class="tab-content active" id="answer-q014-stack-subroutines">
     <div class="answer-body">
@@ -2307,7 +2401,7 @@ SKIP:   INX  H          ; Advance source pointer
     </div>
   </header>
   <div class="tab-bar" data-qid="q015-80386-architecture">
-    <button type="button" class="tab active" data-tab="answer" data-qid="q015-80386-architecture" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button>
+    <button type="button" class="tab active" data-tab="answer" data-qid="q015-80386-architecture" aria-label="Exam Answer" onclick="switchTab(this)"><span class="tab-emoji" aria-hidden="true">📝</span><span class="tab-label">Exam Answer</span></button>
   </div>
   <div class="tab-content active" id="answer-q015-80386-architecture">
     <div class="answer-body">
@@ -2428,8 +2522,8 @@ SKIP:   INX  H          ; Advance source pointer
     </div>
   </header>
   <div class="tab-bar" data-qid="q016-time-delay-numerical">
-    <button type="button" class="tab active" data-tab="answer" data-qid="q016-time-delay-numerical" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button>
-<button type="button" class="tab" data-tab="practice" data-qid="q016-time-delay-numerical" onclick="switchTab(this)"><span class="tab-emoji">🧮</span><span class="tab-label">Practice Drill</span></button>
+    <button type="button" class="tab active" data-tab="answer" data-qid="q016-time-delay-numerical" aria-label="Exam Answer" onclick="switchTab(this)"><span class="tab-emoji" aria-hidden="true">📝</span><span class="tab-label">Exam Answer</span></button>
+<button type="button" class="tab" data-tab="practice" data-qid="q016-time-delay-numerical" aria-label="Practice Drill" onclick="switchTab(this)"><span class="tab-emoji" aria-hidden="true">🧮</span><span class="tab-label">Practice Drill</span></button>
   </div>
   <div class="tab-content active" id="answer-q016-time-delay-numerical">
     <div class="answer-body">
@@ -2444,6 +2538,29 @@ SKIP:   INX  H          ; Advance source pointer
   </ul>
 </div>
 
+<div class="fig">
+<svg class="sv" viewBox="0 0 680 145" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="ah-q016-1" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="var(--svg-line)"/></marker></defs>
+  <rect x="16" y="38" width="128" height="62" rx="6" fill="var(--svg-fill)" stroke="var(--svg-stroke)"/>
+  <text x="80" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text-pri)">MVI B, Count</text>
+  <text x="80" y="82" text-anchor="middle" font-size="10" fill="var(--text-mut)">Outer Init (7T)</text>
+  <line x1="144" y1="69" x2="178" y2="69" stroke="var(--svg-line)" stroke-width="1.5" marker-end="url(#ah-q016-1)"/>
+  <rect x="182" y="38" width="128" height="62" rx="6" fill="var(--svg-hi)" stroke="var(--svg-line)"/>
+  <text x="246" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="var(--primary)">MVI C, N</text>
+  <text x="246" y="82" text-anchor="middle" font-size="10" fill="var(--text-sec)">Inner Init (7T)</text>
+  <line x1="310" y1="69" x2="344" y2="69" stroke="var(--svg-line)" stroke-width="1.5" marker-end="url(#ah-q016-1)"/>
+  <rect x="348" y="38" width="144" height="62" rx="6" fill="var(--svg-hi)" stroke="var(--editorial)"/>
+  <text x="420" y="62" text-anchor="middle" font-size="11" font-weight="700" fill="var(--editorial)">DCR C + JNZ</text>
+  <text x="420" y="80" text-anchor="middle" font-size="10" fill="var(--text-sec)">14T × N − 3T</text>
+  <path d="M 420 38 L 420 18 L 365 18 L 365 36" fill="none" stroke="var(--editorial)" stroke-width="1.4" marker-end="url(#ah-q016-1)"/>
+  <line x1="492" y1="69" x2="526" y2="69" stroke="var(--svg-line)" stroke-width="1.5" marker-end="url(#ah-q016-1)"/>
+  <rect x="530" y="38" width="134" height="62" rx="6" fill="var(--svg-fill)" stroke="var(--success)"/>
+  <text x="597" y="62" text-anchor="middle" font-size="11" font-weight="700" fill="var(--success)">DCR B + JNZ</text>
+  <text x="597" y="80" text-anchor="middle" font-size="10" fill="var(--text-sec)">Repeat B times</text>
+  <path d="M 597 100 L 597 126 L 246 126 L 246 102" fill="none" stroke="var(--svg-line)" stroke-width="1.4" marker-end="url(#ah-q016-1)"/>
+</svg>
+<p class="figcap">Fig 16.1: 8085 Nested Time-Delay Loop Flow and T-State Timing Breakdown</p>
+</div>
 <h4>1. Worked T-State Calculation (1 MHz &amp; 2 MHz Crystal)</h4>
 <div class="step-block">
   <div class="step-head">Clock &amp; Loop Count Derivation</div>
@@ -2519,8 +2636,8 @@ LOOP:   DCX  D          ; Decrement DE (6T — does NOT set Zero flag!)
     </div>
   </header>
   <div class="tab-bar" data-qid="q017-memory-interfacing-4k-2k">
-    <button type="button" class="tab active" data-tab="answer" data-qid="q017-memory-interfacing-4k-2k" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button>
-<button type="button" class="tab" data-tab="practice" data-qid="q017-memory-interfacing-4k-2k" onclick="switchTab(this)"><span class="tab-emoji">🧮</span><span class="tab-label">Practice Drill</span></button>
+    <button type="button" class="tab active" data-tab="answer" data-qid="q017-memory-interfacing-4k-2k" aria-label="Exam Answer" onclick="switchTab(this)"><span class="tab-emoji" aria-hidden="true">📝</span><span class="tab-label">Exam Answer</span></button>
+<button type="button" class="tab" data-tab="practice" data-qid="q017-memory-interfacing-4k-2k" aria-label="Practice Drill" onclick="switchTab(this)"><span class="tab-emoji" aria-hidden="true">🧮</span><span class="tab-label">Practice Drill</span></button>
   </div>
   <div class="tab-content active" id="answer-q017-memory-interfacing-4k-2k">
     <div class="answer-body">
@@ -2671,8 +2788,8 @@ LOOP:   DCX  D          ; Decrement DE (6T — does NOT set Zero flag!)
     </div>
   </header>
   <div class="tab-bar" data-qid="q018-8086-segmentation-pa">
-    <button type="button" class="tab active" data-tab="answer" data-qid="q018-8086-segmentation-pa" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button>
-<button type="button" class="tab" data-tab="practice" data-qid="q018-8086-segmentation-pa" onclick="switchTab(this)"><span class="tab-emoji">🧮</span><span class="tab-label">Practice Drill</span></button>
+    <button type="button" class="tab active" data-tab="answer" data-qid="q018-8086-segmentation-pa" aria-label="Exam Answer" onclick="switchTab(this)"><span class="tab-emoji" aria-hidden="true">📝</span><span class="tab-label">Exam Answer</span></button>
+<button type="button" class="tab" data-tab="practice" data-qid="q018-8086-segmentation-pa" aria-label="Practice Drill" onclick="switchTab(this)"><span class="tab-emoji" aria-hidden="true">🧮</span><span class="tab-label">Practice Drill</span></button>
   </div>
   <div class="tab-content active" id="answer-q018-8086-segmentation-pa">
     <div class="answer-body">
@@ -2686,6 +2803,29 @@ LOOP:   DCX  D          ; Decrement DE (6T — does NOT set Zero flag!)
   </ul>
 </div>
 
+<div class="fig">
+<svg class="sv" viewBox="0 0 680 155" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="ah-q018-1" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="var(--svg-line)"/></marker></defs>
+  <rect x="20" y="20" width="175" height="48" rx="6" fill="var(--svg-hi)" stroke="var(--svg-line)"/>
+  <text x="107" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="var(--primary)">16-bit Segment Reg</text>
+  <text x="107" y="56" text-anchor="middle" font-size="10" fill="var(--text-sec)">CS / DS / SS / ES</text>
+  <line x1="195" y1="44" x2="236" y2="44" stroke="var(--svg-line)" stroke-width="1.5" marker-end="url(#ah-q018-1)"/>
+  <rect x="240" y="20" width="136" height="48" rx="6" fill="var(--svg-fill)" stroke="var(--svg-stroke)"/>
+  <text x="308" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text-pri)">Shift Left 4 bits</text>
+  <text x="308" y="56" text-anchor="middle" font-size="10" fill="var(--text-sec)">(Segment × 10H)</text>
+  <rect x="20" y="92" width="356" height="44" rx="6" fill="var(--svg-fill)" stroke="var(--svg-stroke)"/>
+  <text x="198" y="118" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text-pri)">16-bit Effective Offset (IP / BX / SI / DI / SP / BP)</text>
+  <line x1="376" y1="44" x2="418" y2="66" stroke="var(--svg-line)" stroke-width="1.5" marker-end="url(#ah-q018-1)"/>
+  <line x1="376" y1="114" x2="418" y2="88" stroke="var(--svg-line)" stroke-width="1.5" marker-end="url(#ah-q018-1)"/>
+  <circle cx="445" cy="77" r="24" fill="var(--svg-hi)" stroke="var(--editorial)" stroke-width="2"/>
+  <text x="445" y="82" text-anchor="middle" font-size="16" font-weight="700" fill="var(--editorial)">+</text>
+  <line x1="469" y1="77" x2="508" y2="77" stroke="var(--svg-line)" stroke-width="1.5" marker-end="url(#ah-q018-1)"/>
+  <rect x="512" y="46" width="150" height="62" rx="8" fill="var(--svg-hi)" stroke="var(--success)" stroke-width="1.5"/>
+  <text x="587" y="72" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--success)">20-Bit Physical</text>
+  <text x="587" y="90" text-anchor="middle" font-size="10.5" fill="var(--text-pri)">Address (1 MB)</text>
+</svg>
+<p class="figcap">Fig 18.1: 8086 20-Bit Physical Address Generation (Segment × 10H + 16-Bit Offset)</p>
+</div>
 <h4>1. Four Segment Registers &amp; Default Offsets</h4>
 <div class="tbl-wrap">
   <table>
@@ -2757,7 +2897,7 @@ LOOP:   DCX  D          ; Decrement DE (6T — does NOT set Zero flag!)
     </div>
   </header>
   <div class="tab-bar" data-qid="q019-8086-80286-80386-compare">
-    <button type="button" class="tab active" data-tab="answer" data-qid="q019-8086-80286-80386-compare" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button>
+    <button type="button" class="tab active" data-tab="answer" data-qid="q019-8086-80286-80386-compare" aria-label="Exam Answer" onclick="switchTab(this)"><span class="tab-emoji" aria-hidden="true">📝</span><span class="tab-label">Exam Answer</span></button>
   </div>
   <div class="tab-content active" id="answer-q019-8086-80286-80386-compare">
     <div class="answer-body">
@@ -2803,7 +2943,7 @@ LOOP:   DCX  D          ; Decrement DE (6T — does NOT set Zero flag!)
     </div>
   </header>
   <div class="tab-bar" data-qid="q020-alp-sorting-minmax">
-    <button type="button" class="tab active" data-tab="answer" data-qid="q020-alp-sorting-minmax" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button>
+    <button type="button" class="tab active" data-tab="answer" data-qid="q020-alp-sorting-minmax" aria-label="Exam Answer" onclick="switchTab(this)"><span class="tab-emoji" aria-hidden="true">📝</span><span class="tab-label">Exam Answer</span></button>
   </div>
   <div class="tab-content active" id="answer-q020-alp-sorting-minmax">
     <div class="answer-body">
@@ -2826,6 +2966,27 @@ LOOP:   DCX  D          ; Decrement DE (6T — does NOT set Zero flag!)
 </div>
 
 <hr class="part-divider">
+<div class="fig">
+<svg class="sv" viewBox="0 0 680 140" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="ah-q020-1" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="var(--svg-line)"/></marker></defs>
+  <rect x="16" y="34" width="136" height="72" rx="6" fill="var(--svg-fill)" stroke="var(--svg-stroke)"/>
+  <text x="84" y="62" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-pri)">LXI H, 1000H</text>
+  <text x="84" y="80" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">B=N−1, C=N−1</text>
+  <line x1="152" y1="70" x2="182" y2="70" stroke="var(--svg-line)" stroke-width="1.5" marker-end="url(#ah-q020-1)"/>
+  <rect x="186" y="34" width="144" height="72" rx="6" fill="var(--svg-hi)" stroke="var(--svg-line)"/>
+  <text x="258" y="60" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--primary)">MOV A, M; INX H</text>
+  <text x="258" y="78" text-anchor="middle" font-size="10" fill="var(--text-sec)">CMP M (Check A−M)</text>
+  <line x1="330" y1="70" x2="360" y2="70" stroke="var(--svg-line)" stroke-width="1.5" marker-end="url(#ah-q020-1)"/>
+  <rect x="364" y="34" width="136" height="72" rx="6" fill="var(--svg-fill)" stroke="var(--editorial)"/>
+  <text x="432" y="60" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--editorial)">JC NOSWAP</text>
+  <text x="432" y="78" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">Else Swap M &amp; M−1</text>
+  <line x1="500" y1="70" x2="530" y2="70" stroke="var(--svg-line)" stroke-width="1.5" marker-end="url(#ah-q020-1)"/>
+  <rect x="534" y="34" width="130" height="72" rx="6" fill="var(--svg-hi)" stroke="var(--success)"/>
+  <text x="599" y="60" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--success)">DCR C / DCR B</text>
+  <text x="599" y="78" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">Next Pair / Pass</text>
+</svg>
+<p class="figcap">Fig 20.1: 8085 Nested-Loop Bubble Sort Algorithm Flow (CMP M + JC NOSWAP)</p>
+</div>
 <span class="part-kicker">Part 1 — 8085 ALP: Sort 5 Numbers in Ascending Order (1000H–1004H)</span>
 <pre class="code">; Sort 5 eight-bit numbers in ascending order starting at 1000H (or 3000H)
         MVI B, 04H      ; Outer loop counter (N - 1 = 4 passes)
@@ -2897,7 +3058,7 @@ SKIP:   DCR C           ; Decrement counter
     </div>
   </header>
   <div class="tab-bar" data-qid="q021-8086-min-vs-max">
-    <button type="button" class="tab active" data-tab="answer" data-qid="q021-8086-min-vs-max" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button>
+    <button type="button" class="tab active" data-tab="answer" data-qid="q021-8086-min-vs-max" aria-label="Exam Answer" onclick="switchTab(this)"><span class="tab-emoji" aria-hidden="true">📝</span><span class="tab-label">Exam Answer</span></button>
   </div>
   <div class="tab-content active" id="answer-q021-8086-min-vs-max">
     <div class="answer-body">
@@ -2916,7 +3077,7 @@ SKIP:   DCR C           ; Decrement counter
 <div class="comparison-table-wrapper">
   <table data-comp-id="min_vs_max_8086">
     <thead><tr><th>Feature</th><th>Minimum Mode (MN/MX&#x27; = +5V)</th><th>Maximum Mode (MN/MX&#x27; = GND)</th></tr></thead>
-    <tbody><tr><td><strong>Definition</strong></td><td>Single-CPU mode where 8086 directly generates all bus control signals.</td><td>Multiprocessor mode using an external 8288 Bus Controller for control signals.</td></tr><tr><td><strong>MN/MX&#x27; Pin (Pin 33)</strong></td><td>Connected to +5V (Logic 1).</td><td>Connected to Ground / 0V (Logic 0).</td></tr><tr><td><strong>Control Signal Generation</strong></td><td>Generated internally on-chip (RD&#x27;, WR&#x27;, M/IO&#x27;, DT/R&#x27;, DEN&#x27;, ALE, INTA&#x27;).</td><td>Encoded on S0&#x27;, S1&#x27;, S2&#x27; and decoded by external 8288 Bus Controller.</td></tr><tr><td><strong>Pins 24–31 Functions</strong></td><td>INTA&#x27;, ALE, DEN&#x27;, DT/R&#x27;, M/IO&#x27;, WR&#x27;, HLDA, HOLD.</td><td>QS1, QS0, S0&#x27;, S1&#x27;, S2&#x27;, LOCK&#x27;, RQ&#x27;/GT1&#x27;, RQ&#x27;/GT0&#x27;.</td></tr><tr><td><strong>DMA &amp; Bus Sharing</strong></td><td>Uses HOLD and HLDA pins for single-master DMA requests.</td><td>Uses bidirectional RQ&#x27;/GT0&#x27; and RQ&#x27;/GT1&#x27; for coprocessor arbitration.</td></tr><tr><td><strong>Coprocessor Support</strong></td><td>No support for 8087 math coprocessor or 8089 I/O processor.</td><td>Directly supports 8087/8089 via LOCK&#x27; and QS0–QS1 queue status.</td></tr><tr><td><strong>Hardware Cost</strong></td><td>Low cost and simpler circuit — no external bus controller needed.</td><td>Higher cost — requires 8288 Bus Controller and 8289 Bus Arbiter.</td></tr><tr><td><strong>When to Use</strong></td><td>Small, standalone single-CPU 8086 microcomputer systems.</td><td>Large multiprocessor or math-coprocessor-based systems.</td></tr></tbody>
+    <tbody><tr><td><strong>Definition</strong></td><td>Single-CPU mode with on-chip bus control.</td><td>Multiprocessor mode using 8288 Bus Controller.</td></tr><tr><td><strong>MN/MX&#x27; Pin (Pin 33)</strong></td><td>Tied to +5V (Logic 1).</td><td>Tied to Ground / 0V (Logic 0).</td></tr><tr><td><strong>Control Signals</strong></td><td>Generated internally (RD&#x27;, WR&#x27;, ALE, DEN&#x27;).</td><td>Encoded on S0&#x27;–S2&#x27; for 8288 decoding.</td></tr><tr><td><strong>Pins 24–31</strong></td><td>INTA&#x27;, ALE, DEN&#x27;, DT/R&#x27;, M/IO&#x27;, WR&#x27;, HLDA, HOLD.</td><td>QS0–QS1, S0&#x27;–S2&#x27;, LOCK&#x27;, RQ&#x27;/GT0&#x27;–GT1&#x27;.</td></tr><tr><td><strong>DMA &amp; Bus Sharing</strong></td><td>HOLD and HLDA for single DMA.</td><td>Bidirectional RQ&#x27;/GT0&#x27; and RQ&#x27;/GT1&#x27; arbitration.</td></tr><tr><td><strong>Coprocessor Support</strong></td><td>No 8087/8089 coprocessor support.</td><td>Supports 8087/8089 via LOCK&#x27; and QS0–QS1.</td></tr><tr><td><strong>Hardware Cost</strong></td><td>Low cost; no external controller IC.</td><td>Higher cost; needs 8288 and 8289 ICs.</td></tr><tr><td><strong>When to Use</strong></td><td>Small standalone single-CPU 8086 systems.</td><td>Large multiprocessor or coprocessor systems.</td></tr></tbody>
   </table>
 </div>
 <p class="comp-tradeoff"><strong>Trade-off:</strong> Minimum mode keeps chip count low for single-CPU boards, while Maximum mode adds the 8288 controller to enable multiprocessor and 8087 coprocessor scaling.</p>
@@ -2947,7 +3108,7 @@ SKIP:   DCR C           ; Decrement counter
     </div>
   </header>
   <div class="tab-bar" data-qid="q022-alp-debugging-errors">
-    <button type="button" class="tab active" data-tab="answer" data-qid="q022-alp-debugging-errors" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button>
+    <button type="button" class="tab active" data-tab="answer" data-qid="q022-alp-debugging-errors" aria-label="Exam Answer" onclick="switchTab(this)"><span class="tab-emoji" aria-hidden="true">📝</span><span class="tab-label">Exam Answer</span></button>
   </div>
   <div class="tab-content active" id="answer-q022-alp-debugging-errors">
     <div class="answer-body">
@@ -2970,6 +3131,27 @@ SKIP:   DCR C           ; Decrement counter
   </ul>
 </div>
 
+<div class="fig">
+<svg class="sv" viewBox="0 0 680 140" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="ah-q022-1" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="var(--svg-line)"/></marker></defs>
+  <rect x="20" y="34" width="144" height="72" rx="6" fill="var(--svg-fill)" stroke="var(--danger)"/>
+  <text x="92" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="var(--danger)">1. Syntax / Operand</text>
+  <text x="92" y="78" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">Invalid Mnemonic / Size</text>
+  <line x1="164" y1="70" x2="196" y2="70" stroke="var(--svg-line)" stroke-width="1.5" marker-end="url(#ah-q022-1)"/>
+  <rect x="200" y="34" width="144" height="72" rx="6" fill="var(--svg-hi)" stroke="var(--svg-line)"/>
+  <text x="272" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="var(--primary)">2. Address / Pointer</text>
+  <text x="272" y="78" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">Missing INX H / MVI C</text>
+  <line x1="344" y1="70" x2="376" y2="70" stroke="var(--svg-line)" stroke-width="1.5" marker-end="url(#ah-q022-1)"/>
+  <rect x="380" y="34" width="144" height="72" rx="6" fill="var(--svg-hi)" stroke="var(--editorial)"/>
+  <text x="452" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="var(--editorial)">3. Flag / Branch Fix</text>
+  <text x="452" y="78" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">JNZ vs JNC, Clear CY</text>
+  <line x1="524" y1="70" x2="556" y2="70" stroke="var(--svg-line)" stroke-width="1.5" marker-end="url(#ah-q022-1)"/>
+  <rect x="560" y="34" width="104" height="72" rx="6" fill="var(--svg-fill)" stroke="var(--success)"/>
+  <text x="612" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="var(--success)">4. Verify</text>
+  <text x="612" y="78" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">Trace &amp; HLT</text>
+</svg>
+<p class="figcap">Fig 22.1: Systematic 8085/8086 ALP Error Detection &amp; Debugging Pipeline</p>
+</div>
 <h4>1. W-25 Q3(c) Error Correction — Faulty vs. Corrected Code</h4>
 <div class="code-pair">
   <div>
@@ -3037,7 +3219,7 @@ HLT             ; Fix 5: Terminate program</pre>
     </div>
   </header>
   <div class="tab-bar" data-qid="q023-mmio-vs-iomio">
-    <button type="button" class="tab active" data-tab="answer" data-qid="q023-mmio-vs-iomio" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button>
+    <button type="button" class="tab active" data-tab="answer" data-qid="q023-mmio-vs-iomio" aria-label="Exam Answer" onclick="switchTab(this)"><span class="tab-emoji" aria-hidden="true">📝</span><span class="tab-label">Exam Answer</span></button>
   </div>
   <div class="tab-content active" id="answer-q023-mmio-vs-iomio">
     <div class="answer-body">
@@ -3083,7 +3265,7 @@ HLT             ; Fix 5: Terminate program</pre>
     </div>
   </header>
   <div class="tab-bar" data-qid="q024-segment-descriptor-gdt-ldt">
-    <button type="button" class="tab active" data-tab="answer" data-qid="q024-segment-descriptor-gdt-ldt" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button>
+    <button type="button" class="tab active" data-tab="answer" data-qid="q024-segment-descriptor-gdt-ldt" aria-label="Exam Answer" onclick="switchTab(this)"><span class="tab-emoji" aria-hidden="true">📝</span><span class="tab-label">Exam Answer</span></button>
   </div>
   <div class="tab-content active" id="answer-q024-segment-descriptor-gdt-ldt">
     <div class="answer-body">
@@ -3165,7 +3347,7 @@ HLT             ; Fix 5: Terminate program</pre>
     </div>
   </header>
   <div class="tab-bar" data-qid="q025-interrupts-comparison">
-    <button type="button" class="tab active" data-tab="answer" data-qid="q025-interrupts-comparison" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button>
+    <button type="button" class="tab active" data-tab="answer" data-qid="q025-interrupts-comparison" aria-label="Exam Answer" onclick="switchTab(this)"><span class="tab-emoji" aria-hidden="true">📝</span><span class="tab-label">Exam Answer</span></button>
   </div>
   <div class="tab-content active" id="answer-q025-interrupts-comparison">
     <div class="answer-body">
@@ -3211,7 +3393,7 @@ HLT             ; Fix 5: Terminate program</pre>
     </div>
   </header>
   <div class="tab-bar" data-qid="q026-assembler-linker-debugger">
-    <button type="button" class="tab active" data-tab="answer" data-qid="q026-assembler-linker-debugger" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button>
+    <button type="button" class="tab active" data-tab="answer" data-qid="q026-assembler-linker-debugger" aria-label="Exam Answer" onclick="switchTab(this)"><span class="tab-emoji" aria-hidden="true">📝</span><span class="tab-label">Exam Answer</span></button>
   </div>
   <div class="tab-content active" id="answer-q026-assembler-linker-debugger">
     <div class="answer-body">
@@ -3265,7 +3447,7 @@ HLT             ; Fix 5: Terminate program</pre>
     </div>
   </header>
   <div class="tab-bar" data-qid="q027-bcd-daa-code-conversion">
-    <button type="button" class="tab active" data-tab="answer" data-qid="q027-bcd-daa-code-conversion" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button>
+    <button type="button" class="tab active" data-tab="answer" data-qid="q027-bcd-daa-code-conversion" aria-label="Exam Answer" onclick="switchTab(this)"><span class="tab-emoji" aria-hidden="true">📝</span><span class="tab-label">Exam Answer</span></button>
   </div>
   <div class="tab-content active" id="answer-q027-bcd-daa-code-conversion">
     <div class="answer-body">
@@ -3289,6 +3471,27 @@ HLT             ; Fix 5: Terminate program</pre>
 </div>
 
 <hr class="part-divider">
+<div class="fig">
+<svg class="sv" viewBox="0 0 680 145" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="ah-q027-1" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="var(--svg-line)"/></marker></defs>
+  <rect x="16" y="36" width="136" height="72" rx="6" fill="var(--svg-fill)" stroke="var(--svg-stroke)"/>
+  <text x="84" y="62" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text-pri)">Binary Sum in A</text>
+  <text x="84" y="80" text-anchor="middle" font-size="10" fill="var(--text-sec)">38H + 45H = 7DH</text>
+  <line x1="152" y1="72" x2="184" y2="72" stroke="var(--svg-line)" stroke-width="1.5" marker-end="url(#ah-q027-1)"/>
+  <rect x="188" y="36" width="150" height="72" rx="6" fill="var(--svg-hi)" stroke="var(--svg-line)"/>
+  <text x="263" y="60" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--primary)">DAA Rule 1 (Low)</text>
+  <text x="263" y="78" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">Low &gt; 9 or AC=1 → +06H</text>
+  <line x1="338" y1="72" x2="370" y2="72" stroke="var(--svg-line)" stroke-width="1.5" marker-end="url(#ah-q027-1)"/>
+  <rect x="374" y="36" width="150" height="72" rx="6" fill="var(--svg-hi)" stroke="var(--editorial)"/>
+  <text x="449" y="60" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--editorial)">DAA Rule 2 (High)</text>
+  <text x="449" y="78" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">High &gt; 9 or CY=1 → +60H</text>
+  <line x1="524" y1="72" x2="554" y2="72" stroke="var(--svg-line)" stroke-width="1.5" marker-end="url(#ah-q027-1)"/>
+  <rect x="558" y="36" width="106" height="72" rx="6" fill="var(--svg-fill)" stroke="var(--success)"/>
+  <text x="611" y="62" text-anchor="middle" font-size="11" font-weight="700" fill="var(--success)">Valid BCD</text>
+  <text x="611" y="80" text-anchor="middle" font-size="10" fill="var(--text-pri)">83H (CY=0)</text>
+</svg>
+<p class="figcap">Fig 27.1: 8085 DAA Two-Stage Decimal Adjust Flow (Low Nibble +06H, High Nibble +60H)</p>
+</div>
 <span class="part-kicker">Part 1 — 8085 ALP: Packed BCD Addition Using DAA (2500H + 2501H → 2502H)</span>
 <pre class="code">; Add two 2-digit packed BCD numbers at 2500H &amp; 2501H; store BCD sum &amp; carry
         MVI  C, 00H     ; Clear hundreds/carry register C
@@ -3362,8 +3565,8 @@ DONE:   STA  2501H      ; Store Units digit
     </div>
   </header>
   <div class="tab-bar" data-qid="q028-flag-memory-numericals">
-    <button type="button" class="tab active" data-tab="answer" data-qid="q028-flag-memory-numericals" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button>
-<button type="button" class="tab" data-tab="practice" data-qid="q028-flag-memory-numericals" onclick="switchTab(this)"><span class="tab-emoji">🧮</span><span class="tab-label">Practice Drill</span></button>
+    <button type="button" class="tab active" data-tab="answer" data-qid="q028-flag-memory-numericals" aria-label="Exam Answer" onclick="switchTab(this)"><span class="tab-emoji" aria-hidden="true">📝</span><span class="tab-label">Exam Answer</span></button>
+<button type="button" class="tab" data-tab="practice" data-qid="q028-flag-memory-numericals" aria-label="Practice Drill" onclick="switchTab(this)"><span class="tab-emoji" aria-hidden="true">🧮</span><span class="tab-label">Practice Drill</span></button>
   </div>
   <div class="tab-content active" id="answer-q028-flag-memory-numericals">
     <div class="answer-body">
@@ -3437,7 +3640,7 @@ DONE:   STA  2501H      ; Store Units digit
     </div>
   </header>
   <div class="tab-bar" data-qid="q029-microprocessor-vs-microcontroller">
-    <button type="button" class="tab active" data-tab="answer" data-qid="q029-microprocessor-vs-microcontroller" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button>
+    <button type="button" class="tab active" data-tab="answer" data-qid="q029-microprocessor-vs-microcontroller" aria-label="Exam Answer" onclick="switchTab(this)"><span class="tab-emoji" aria-hidden="true">📝</span><span class="tab-label">Exam Answer</span></button>
   </div>
   <div class="tab-content active" id="answer-q029-microprocessor-vs-microcontroller">
     <div class="answer-body">
@@ -3492,7 +3695,7 @@ DONE:   STA  2501H      ; Store Units digit
     </div>
   </header>
   <div class="tab-bar" data-qid="q030-bus-contention-io-interfacing">
-    <button type="button" class="tab active" data-tab="answer" data-qid="q030-bus-contention-io-interfacing" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button>
+    <button type="button" class="tab active" data-tab="answer" data-qid="q030-bus-contention-io-interfacing" aria-label="Exam Answer" onclick="switchTab(this)"><span class="tab-emoji" aria-hidden="true">📝</span><span class="tab-label">Exam Answer</span></button>
   </div>
   <div class="tab-content active" id="answer-q030-bus-contention-io-interfacing">
     <div class="answer-body">
@@ -3545,7 +3748,7 @@ DONE:   STA  2501H      ; Store Units digit
     </div>
   </header>
   <div class="tab-bar" data-qid="q031-extra-alp-patterns">
-    <button type="button" class="tab active" data-tab="answer" data-qid="q031-extra-alp-patterns" onclick="switchTab(this)"><span class="tab-emoji">📝</span><span class="tab-label">Exam Answer</span></button>
+    <button type="button" class="tab active" data-tab="answer" data-qid="q031-extra-alp-patterns" aria-label="Exam Answer" onclick="switchTab(this)"><span class="tab-emoji" aria-hidden="true">📝</span><span class="tab-label">Exam Answer</span></button>
   </div>
   <div class="tab-content active" id="answer-q031-extra-alp-patterns">
     <div class="answer-body">
@@ -3566,6 +3769,31 @@ DONE:   STA  2501H      ; Store Units digit
   </ul>
 </div>
 <div class="part-kicker">Part 1 — Even/Odd Check (ANI 01H) &amp; 10-Byte Block Transfer</div>
+<div class="fig">
+<svg class="sv" viewBox="0 0 680 140" xmlns="http://www.w3.org/2000/svg">
+  <rect x="16" y="20" width="152" height="100" rx="6" fill="var(--svg-hi)" stroke="var(--svg-line)"/>
+  <text x="92" y="44" text-anchor="middle" font-size="11" font-weight="700" fill="var(--primary)">Even / Odd</text>
+  <text x="92" y="64" text-anchor="middle" font-size="10" fill="var(--text-sec)">ANI 01H</text>
+  <text x="92" y="82" text-anchor="middle" font-size="9.5" fill="var(--text-mut)">Z=1 → Even (00H)</text>
+  <text x="92" y="98" text-anchor="middle" font-size="9.5" fill="var(--text-mut)">Z=0 → Odd (01H)</text>
+  <rect x="180" y="20" width="152" height="100" rx="6" fill="var(--svg-fill)" stroke="var(--svg-stroke)"/>
+  <text x="256" y="44" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text-pri)">Block Move</text>
+  <text x="256" y="64" text-anchor="middle" font-size="10" fill="var(--text-sec)">HL → DE (Count C)</text>
+  <text x="256" y="82" text-anchor="middle" font-size="9.5" fill="var(--text-mut)">MOV A, M; STAX D</text>
+  <text x="256" y="98" text-anchor="middle" font-size="9.5" fill="var(--text-mut)">INX H; INX D; DCR C</text>
+  <rect x="344" y="20" width="152" height="100" rx="6" fill="var(--svg-hi)" stroke="var(--editorial)"/>
+  <text x="420" y="44" text-anchor="middle" font-size="11" font-weight="700" fill="var(--editorial)">Multiply (A×B)</text>
+  <text x="420" y="64" text-anchor="middle" font-size="10" fill="var(--text-sec)">Repeated ADD</text>
+  <text x="420" y="82" text-anchor="middle" font-size="9.5" fill="var(--text-mut)">HL += DE, C times</text>
+  <text x="420" y="98" text-anchor="middle" font-size="9.5" fill="var(--text-mut)">16-bit DAD D</text>
+  <rect x="508" y="20" width="156" height="100" rx="6" fill="var(--svg-fill)" stroke="var(--success)"/>
+  <text x="586" y="44" text-anchor="middle" font-size="11" font-weight="700" fill="var(--success)">Divide (A÷B)</text>
+  <text x="586" y="64" text-anchor="middle" font-size="10" fill="var(--text-sec)">Repeated SUB B</text>
+  <text x="586" y="82" text-anchor="middle" font-size="9.5" fill="var(--text-mut)">While A ≥ B: INR C</text>
+  <text x="586" y="98" text-anchor="middle" font-size="9.5" fill="var(--text-mut)">C=Quotient, A=Rem</text>
+</svg>
+<p class="figcap">Fig 31.1: Four Core 8085 ALP Patterns (Bit Masking, Block Copy, Multiply &amp; Divide)</p>
+</div>
 <pre class="code">; (A) Check Even or Odd at 3000H -> Store 00H (Even) or 01H (Odd) at 3001H
         LDA  3000H      ; Load 8-bit number into Accumulator
         ANI  01H        ; Isolate LSB (D0): Z=1 if Even, Z=0 if Odd
@@ -3732,7 +3960,7 @@ DDONE:  STA  2603H      ; Store Remainder (A)
 <div class="comparison-table-wrapper">
   <table data-comp-id="min_vs_max_8086">
     <thead><tr><th>Feature</th><th>Minimum Mode (MN/MX&#x27; = +5V)</th><th>Maximum Mode (MN/MX&#x27; = GND)</th></tr></thead>
-    <tbody><tr><td><strong>Definition</strong></td><td>Single-CPU mode where 8086 directly generates all bus control signals.</td><td>Multiprocessor mode using an external 8288 Bus Controller for control signals.</td></tr><tr><td><strong>MN/MX&#x27; Pin (Pin 33)</strong></td><td>Connected to +5V (Logic 1).</td><td>Connected to Ground / 0V (Logic 0).</td></tr><tr><td><strong>Control Signal Generation</strong></td><td>Generated internally on-chip (RD&#x27;, WR&#x27;, M/IO&#x27;, DT/R&#x27;, DEN&#x27;, ALE, INTA&#x27;).</td><td>Encoded on S0&#x27;, S1&#x27;, S2&#x27; and decoded by external 8288 Bus Controller.</td></tr><tr><td><strong>Pins 24–31 Functions</strong></td><td>INTA&#x27;, ALE, DEN&#x27;, DT/R&#x27;, M/IO&#x27;, WR&#x27;, HLDA, HOLD.</td><td>QS1, QS0, S0&#x27;, S1&#x27;, S2&#x27;, LOCK&#x27;, RQ&#x27;/GT1&#x27;, RQ&#x27;/GT0&#x27;.</td></tr><tr><td><strong>DMA &amp; Bus Sharing</strong></td><td>Uses HOLD and HLDA pins for single-master DMA requests.</td><td>Uses bidirectional RQ&#x27;/GT0&#x27; and RQ&#x27;/GT1&#x27; for coprocessor arbitration.</td></tr><tr><td><strong>Coprocessor Support</strong></td><td>No support for 8087 math coprocessor or 8089 I/O processor.</td><td>Directly supports 8087/8089 via LOCK&#x27; and QS0–QS1 queue status.</td></tr><tr><td><strong>Hardware Cost</strong></td><td>Low cost and simpler circuit — no external bus controller needed.</td><td>Higher cost — requires 8288 Bus Controller and 8289 Bus Arbiter.</td></tr><tr><td><strong>When to Use</strong></td><td>Small, standalone single-CPU 8086 microcomputer systems.</td><td>Large multiprocessor or math-coprocessor-based systems.</td></tr></tbody>
+    <tbody><tr><td><strong>Definition</strong></td><td>Single-CPU mode with on-chip bus control.</td><td>Multiprocessor mode using 8288 Bus Controller.</td></tr><tr><td><strong>MN/MX&#x27; Pin (Pin 33)</strong></td><td>Tied to +5V (Logic 1).</td><td>Tied to Ground / 0V (Logic 0).</td></tr><tr><td><strong>Control Signals</strong></td><td>Generated internally (RD&#x27;, WR&#x27;, ALE, DEN&#x27;).</td><td>Encoded on S0&#x27;–S2&#x27; for 8288 decoding.</td></tr><tr><td><strong>Pins 24–31</strong></td><td>INTA&#x27;, ALE, DEN&#x27;, DT/R&#x27;, M/IO&#x27;, WR&#x27;, HLDA, HOLD.</td><td>QS0–QS1, S0&#x27;–S2&#x27;, LOCK&#x27;, RQ&#x27;/GT0&#x27;–GT1&#x27;.</td></tr><tr><td><strong>DMA &amp; Bus Sharing</strong></td><td>HOLD and HLDA for single DMA.</td><td>Bidirectional RQ&#x27;/GT0&#x27; and RQ&#x27;/GT1&#x27; arbitration.</td></tr><tr><td><strong>Coprocessor Support</strong></td><td>No 8087/8089 coprocessor support.</td><td>Supports 8087/8089 via LOCK&#x27; and QS0–QS1.</td></tr><tr><td><strong>Hardware Cost</strong></td><td>Low cost; no external controller IC.</td><td>Higher cost; needs 8288 and 8289 ICs.</td></tr><tr><td><strong>When to Use</strong></td><td>Small standalone single-CPU 8086 systems.</td><td>Large multiprocessor or coprocessor systems.</td></tr></tbody>
   </table>
 </div>
 <p class="comp-tradeoff"><strong>Trade-off:</strong> Minimum mode keeps chip count low for single-CPU boards, while Maximum mode adds the 8288 controller to enable multiprocessor and 8087 coprocessor scaling.</p></div>
@@ -3894,6 +4122,7 @@ function toggleFocus(force) {
   if (active && activePanel !== 'questions') closeAllPanels('questions');
   document.body.classList.toggle('focus-mode', active);
   document.querySelectorAll('.focus-toggle-btn').forEach(b => b.setAttribute('aria-pressed', active ? 'true' : 'false'));
+  focusMainContent();
 }
 
 function toggleSidebar() {
@@ -4047,6 +4276,7 @@ function movePractice(delta) {
 }
 
 document.addEventListener('keydown', function(e) {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
   const tag = (e.target && e.target.tagName) || '';
   if (tag === 'INPUT' || tag === 'TEXTAREA') {
     if (e.key === 'Escape') {
