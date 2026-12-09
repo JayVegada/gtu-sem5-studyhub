@@ -14,7 +14,7 @@ Interactive, self-contained exam preparation hubs for **Gujarat Technological Un
 | `BE05000261` | System Software | [system-software.html](https://jayvegada.github.io/gtu-sem5-studyhub/system-software.html) | 45 | 9 units, 12 comparisons, 10 practice sets |
 | `BE05000231` | Python for Data Science | [python-data-science.html](https://jayvegada.github.io/gtu-sem5-studyhub/python-data-science.html) | 40 | 23 SVG diagrams, 7 units, 15 comparisons, 6 practice sets |
 | `BE05000481` | Project Management | [project-management.html](https://jayvegada.github.io/gtu-sem5-studyhub/project-management.html) | 38 | 33 SVG diagrams, 5 units, 8 comparisons, 10 practice sets |
-| `BE05000551` | Microprocessor and Interfacing | [microprocessor-interfacing.html](https://jayvegada.github.io/gtu-sem5-studyhub/microprocessor-interfacing.html) | 31 | 23 SVG diagrams, 8 units, 6 comparisons, 4 practice sets |
+| `BE05000551` | Microprocessor and Interfacing | [microprocessor-interfacing.html](https://jayvegada.github.io/gtu-sem5-studyhub/microprocessor-interfacing.html) | 31 | 23 SVG diagrams, 8 units, 6 comparisons, 5 practice sets |
 | `BE05000281` | Web Application Development | [web-application-development.html](https://jayvegada.github.io/gtu-sem5-studyhub/web-application-development.html) | 35 | 17 SVG diagrams, 7 units, 6 comparisons, 21 tables |
 
 Total: **232 exam answers**, **181 inline SVG diagrams**, and **307 structured tables**.
