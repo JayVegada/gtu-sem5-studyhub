@@ -23,16 +23,16 @@ Total: **232 exam answers**, **181 inline SVG diagrams**, and **307 structured t
 
 ## Post-Exam Accuracy Log (W-26)
 
-Every subject is audited strictly against the actual GTU Winter 2026 question paper (including `OR` sub-questions) as exams conclude—splitting **Direct Hits** (matched hub form) from **Indirect / Partial / Fused Hits** so nothing is inflated.
+Every subject is audited strictly against the actual GTU Winter 2026 question paper (including `OR` sub-questions) as exams conclude—splitting **Direct Hits** (matched hub form) from **Indirect / Partial / Fused Hits** so nothing is inflated. **Best Possible Marks (`70M`)** picks only the stronger side of each `OR` choice (max `14M` per `Q.1`–`Q.5`) and awards **full marks for Direct**, **half marks rounded down (`⌊M/2⌋`, e.g., `7M → 3M`, `4M → 2M`, `3M → 1M`) for Indirect**, and **`0` for Missed**.
 
-| Subject | Exam Date | Concept Coverage | Direct Hits | Indirect / Fused | Missed | `HIGH`-Tier Yield |
-| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **Computer Networks** (`BE05000171`) | 02 Dec 2026 | **21 / 21 (100.0%)** · 119/119M | **17 / 21 (81.0%)** · 98/119M | **4 / 21 (19.0%)** · 21/119M | **0 / 21** | **20 / 21 parts** · **116 / 119M (97.5%)** (`9/9` new-syllabus) |
-| **System Software** (`BE05000261`) | 04 Dec 2026 | **20 / 21 (95.2%)** · 112/119M | **14 / 21 (66.7%)** · 73/119M | **6 / 21 (28.6%)** · 39/119M | **1 / 21** (7M) | **19 / 21 parts** · **105 / 119 M (88.2%)** (`3/3` new-syl Unit 9) |
-| **Python for Data Science** (`BE05000231`) | 09 Dec 2026 | **20 / 21 (95.2%)** · 115/119M | **9 / 21 (42.9%)** · 51/119M | **11 / 21 (52.4%)** · 64/119M | **1 / 21** (4M) | **13 / 21 parts** · **73 / 119M (61.3%)** (`5/13` new-syl; `MED` carried `Q14/Q18/Q32/Q37`) |
-| **Project Management** (`BE05000481`) | 15 Dec 2026 | _Upcoming_ | — | — | — | — |
-| **Microprocessor & Interfacing** (`BE05000551`) | 17 Dec 2026 | _Upcoming_ | — | — | — | — |
-| **Web Application Development** (`BE05000281`) | 22 Dec 2026 | _Upcoming_ | — | — | — | — |
+| Subject | Exam Date | Best Possible Marks (`70M`) | Best-Path Breakdown (`70M`) | Concept Coverage (`119M`) | Direct Hits | Indirect / Fused | Missed | `HIGH`-Tier Yield |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **Computer Networks** (`BE05000171`) | 02 Dec 2026 | **64 / 70 M (91.4%)** | `59D + 11I (→5M) + 0M` | **21 / 21 (100.0%)** · 119/119M | **17 / 21 (81.0%)** · 98/119M | **4 / 21 (19.0%)** · 21/119M | **0 / 21** | **20 / 21 parts** · **116 / 119M (97.5%)** (`9/9` new-syllabus) |
+| **System Software** (`BE05000261`) | 04 Dec 2026 | **62 / 70 M (88.6%)** | `56D + 14I (→6M) + 0M` | **20 / 21 (95.2%)** · 112/119M | **14 / 21 (66.7%)** · 73/119M | **6 / 21 (28.6%)** · 39/119M | **1 / 21** (7M) | **19 / 21 parts** · **105 / 119M (88.2%)** (`3/3` new-syl Unit 9) |
+| **Python for Data Science** (`BE05000231`) | 09 Dec 2026 | **48 / 70 M (68.6%)** *(52M w/o `randint` downgrade)* | `34D + 32I (→14M) + 4M miss` | **20 / 21 (95.2%)** · 115/119M | **9 / 21 (42.9%)** · 51/119M | **11 / 21 (52.4%)** · 64/119M | **1 / 21** (4M) | **13 / 21 parts** · **73 / 119M (61.3%)** (`5/13` new-syl; `MED` carried `Q14/Q18/Q32/Q37`) |
+| **Project Management** (`BE05000481`) | 15 Dec 2026 | _Upcoming_ | — | _Upcoming_ | — | — | — | — |
+| **Microprocessor & Interfacing** (`BE05000551`) | 17 Dec 2026 | _Upcoming_ | — | _Upcoming_ | — | — | — | — |
+| **Web Application Development** (`BE05000281`) | 22 Dec 2026 | _Upcoming_ | — | _Upcoming_ | — | — | — | — |
 
 **Honest CN Breakdown — What Was Indirect (`4 / 21`) & Caveats:**
 - `Q.1(b) [4M]` *(Circuit, Packet & Message Switching)* — Circuit vs. Packet table was exact and Message switching was defined in a 7M section, but the 4M table lacked a 3rd column for Message switching.
