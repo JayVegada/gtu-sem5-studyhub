@@ -568,6 +568,43 @@ body.focus-mode .tab-content { padding: 20px 20px 24px; }
   body { background: #fff !important; color: #000 !important; padding: 0 !important; }
   .question-card { display: block !important; border: none !important; box-shadow: none !important; page-break-after: always; }
 }
+
+/* ── PRACTICE & TRACE LAB (Mode WAD) ── */
+.practice-panel { margin-top: 8px; }
+.formula-strip, .given-box {
+  background: var(--card-hi);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--primary);
+  border-radius: var(--r-sm);
+  padding: 12px 16px;
+  margin: 0 0 12px;
+  font-family: var(--font-ui);
+  font-size: 0.92rem;
+}
+.formula-strip ul, .given-box ul, .step-block ul { margin: 6px 0 0; padding-left: 20px; }
+.formula-strip li, .given-box li, .step-block li { margin: 4px 0; line-height: 1.5; }
+.step-block { margin: 12px 0; }
+.step-head { font-weight: 700; font-size: 0.92rem; color: var(--primary); margin-bottom: 6px; }
+.pm-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
+.pm-nav-grp { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pm-slide { display: none; }
+.pm-slide.active { display: block; }
+.pm-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.reveal-btn {
+  background: var(--primary); color: var(--on-primary);
+  border: 1px solid var(--primary); border-radius: var(--r-sm);
+  padding: 8px 16px; font-weight: 600; font-size: 0.88rem;
+  cursor: pointer; min-height: 44px; touch-action: manipulation;
+}
+.reveal-btn:hover { background: var(--primary-hover); border-color: var(--primary-hover); color: var(--on-primary); }
+.try-again-btn {
+  background: var(--card-hi); color: var(--text-pri);
+  border: 1px solid var(--border); border-radius: var(--r-sm);
+  padding: 8px 14px; font-weight: 600; font-size: 0.88rem;
+  cursor: pointer; min-height: 44px; touch-action: manipulation;
+}
+.hidden { display: none !important; }
+
 </style>
 </head>
 <body>
@@ -613,7 +650,11 @@ body.focus-mode .tab-content { padding: 20px 20px 24px; }
         </div>
         <button type="button" class="hub-launch-btn interactive" onclick="openComparisonHub()">
           <span>⚖️ Comparison Hub</span>
-          <span class="mono">6 Tables</span>
+          <span class="mono">15 Tables</span>
+        </button>
+        <button type="button" class="hub-launch-btn interactive" onclick="openPracticeMode()">
+          <span>🧪 Practice &amp; Trace Lab</span>
+          <span class="mono">8 Drills</span>
         </button>
       </div>
 
@@ -762,15 +803,25 @@ body.focus-mode .tab-content { padding: 20px 20px 24px; }
   <li><strong>Pseudo-Classes:</strong> Target dynamic states — <code>a:hover</code> (mouse over), <code>a:visited</code> (opened link), <code>input:focus</code> (active input), <code>li:first-child</code>.</li>
   <li><strong>Attribute Wildcards:</strong> <code>[href^="https"]</code> (starts with <code>^</code>), <code>[href$=".pdf"]</code> (ends with <code>$</code>), <code>[title*="exam"]</code> (contains <code>*</code>).</li>
 </ul>
-<div class="code-box-lbl">Complete HTML &amp; CSS Selector Example</div><pre class="code"><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt; &lt;!-- External CSS --&gt;
-&lt;style&gt;                                  &lt;!-- Internal CSS --&gt;
-  #title   { color: navy; }              /* ID (unique) */
-  .box     { background: yellow; }       /* Class (reusable) */
-  a:visited { color: green; }            /* Pseudo-class */
-  a[href$=&quot;.pdf&quot;] { font-weight: bold; } /* Ends-with ($) wildcard */
-&lt;/style&gt;
-&lt;h1 id=&quot;title&quot; style=&quot;font-size: 24px;&quot;&gt;GTU WAD&lt;/h1&gt; &lt;!-- Inline CSS --&gt;
-&lt;p class=&quot;box&quot;&gt;Styled with reusable class selector.&lt;/p&gt;</code></pre>
+<div class="code-box-lbl">Complete HTML &amp; CSS Selector Example (All 3 Methods + Wildcards)</div><pre class="code"><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;       &lt;!-- 1. External CSS (lowest specificity) --&gt;
+  &lt;style&gt;                                       &lt;!-- 2. Internal CSS --&gt;
+    #main-title { color: navy; }                /* ID selector (unique) */
+    .card-box   { padding: 12px; background: #fef9c3; border: 1px solid #eab308; }
+    a:hover     { color: #b33928; }             /* Dynamic pseudo-class */
+    a:visited   { color: green; }
+    input:focus { outline: 2px solid #526b8a; }
+    a[href^=&quot;https&quot;] { text-decoration: none; } /* Starts-with (^) wildcard */
+    a[href$=&quot;.pdf&quot;]  { font-weight: 700; }      /* Ends-with ($) wildcard */
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1 id=&quot;main-title&quot; style=&quot;font-size: 24px;&quot;&gt;GTU WAD&lt;/h1&gt; &lt;!-- 3. Inline CSS (highest) --&gt;
+  &lt;p class=&quot;card-box&quot;&gt;&lt;a href=&quot;https://gtu.ac.in/notes.pdf&quot;&gt;Download Notes&lt;/a&gt;&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
 <p><strong>Conclusion:</strong> Combining External CSS with semantic class selectors and pseudo-classes produces clean, fast, and maintainable stylesheets.</p>
 
 <div class="tier-cuts-wrap"><div class="box-title">W26 Mark-Tier Cuts (Trim Downward from 7M)</div><details class="tier-cut" data-tier="3"><summary>If asked for 3 Marks (W26 Cut)</summary><div class="tier-cut-body">Define <strong>CSS</strong> and write 1-line syntax for <code>.class</code> (reusable), <code>#id</code> (unique), and 3 pseudo-classes (<code>:hover</code>, <code>:visited</code>, <code>:focus</code>) or wildcards (<code>^</code>, <code>$</code>, <code>*</code>).</div></details><details class="tier-cut" data-tier="4"><summary>If asked for 4 Marks (W26 Cut)</summary><div class="tier-cut-body">Explain <strong>Inline, Internal, and External CSS</strong> with a 2-line code snippet for each and state specificity order (Inline &gt; Internal &gt; External).</div></details><details class="tier-cut" data-tier="5"><summary>If asked for 5 Marks (W26 Cut)</summary><div class="tier-cut-body">Include the <strong>Inline vs Internal vs External</strong> table above plus a compact HTML/CSS example showing <code>.class</code>, <code>#id</code>, and <code>a:visited</code>.</div></details></div>
@@ -807,6 +858,49 @@ body.focus-mode .tab-content { padding: 20px 20px 24px; }
     <li>Therefore, Rows 2 and 3 MUST omit that first <code>&lt;td&gt;</code> — writing it again shifts columns right and breaks alignment.</li>
   </ul>
 </div>
+<figure class="fig"><svg class="sv" viewBox="0 0 700 185" role="img" aria-label="Figure: HTML Table rowspan and colspan Grid Alignment"><defs><marker id="ah-q003-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-line)"/></marker></defs>
+  <rect x="20" y="16" width="110" height="52" fill="var(--svg-hi)" stroke="var(--svg-line)" stroke-width="1.6"/>
+  <text x="75" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="var(--primary)">ID</text>
+  <text x="75" y="54" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">rowspan="2"</text>
+  <rect x="130" y="16" width="120" height="52" fill="var(--svg-hi)" stroke="var(--svg-line)" stroke-width="1.6"/>
+  <text x="190" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="var(--primary)">Name</text>
+  <text x="190" y="54" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">rowspan="2"</text>
+  <rect x="250" y="16" width="220" height="26" fill="var(--svg-hi)" stroke="var(--editorial)" stroke-width="1.6"/>
+  <text x="360" y="33" text-anchor="middle" font-size="11" font-weight="700" fill="var(--editorial)">Performance (colspan="2")</text>
+  <rect x="250" y="42" width="110" height="26" fill="var(--svg-fill)" stroke="var(--svg-stroke)"/>
+  <text x="305" y="59" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--text-pri)">Subject</text>
+  <rect x="360" y="42" width="110" height="26" fill="var(--svg-fill)" stroke="var(--svg-stroke)"/>
+  <text x="415" y="59" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--text-pri)">Grade</text>
+
+  <rect x="20" y="68" width="110" height="84" fill="var(--svg-fill)" stroke="var(--svg-line)" stroke-width="1.5"/>
+  <text x="75" y="106" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text-pri)">101</text>
+  <text x="75" y="124" text-anchor="middle" font-size="9.5" fill="var(--primary)">rowspan="3"</text>
+  <rect x="130" y="68" width="120" height="84" fill="var(--svg-fill)" stroke="var(--svg-line)" stroke-width="1.5"/>
+  <text x="190" y="106" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text-pri)">ABC</text>
+  <text x="190" y="124" text-anchor="middle" font-size="9.5" fill="var(--primary)">rowspan="3"</text>
+
+  <rect x="250" y="68" width="110" height="28" fill="var(--card)" stroke="var(--svg-stroke)"/>
+  <text x="305" y="86" text-anchor="middle" font-size="10" fill="var(--text-pri)">Maths</text>
+  <rect x="360" y="68" width="110" height="28" fill="var(--card)" stroke="var(--svg-stroke)"/>
+  <text x="415" y="86" text-anchor="middle" font-size="10" fill="var(--text-pri)">A</text>
+
+  <rect x="250" y="96" width="110" height="28" fill="var(--card)" stroke="var(--svg-stroke)"/>
+  <text x="305" y="114" text-anchor="middle" font-size="10" fill="var(--text-pri)">Science</text>
+  <rect x="360" y="96" width="110" height="28" fill="var(--card)" stroke="var(--svg-stroke)"/>
+  <text x="415" y="114" text-anchor="middle" font-size="10" fill="var(--text-pri)">B</text>
+
+  <rect x="250" y="124" width="110" height="28" fill="var(--card)" stroke="var(--svg-stroke)"/>
+  <text x="305" y="142" text-anchor="middle" font-size="10" fill="var(--text-pri)">English</text>
+  <rect x="360" y="124" width="110" height="28" fill="var(--card)" stroke="var(--svg-stroke)"/>
+  <text x="415" y="142" text-anchor="middle" font-size="10" fill="var(--text-pri)">A</text>
+
+  <rect x="492" y="68" width="190" height="84" rx="6" fill="var(--svg-hi)" stroke="var(--editorial)"/>
+  <text x="587" y="92" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--editorial)">Omitted Cells Rule</text>
+  <text x="587" y="112" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">Rows 2 &amp; 3 write only 2 &lt;td&gt;s</text>
+  <text x="587" y="130" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">(Science/B, English/A)</text>
+  <line x1="472" y1="110" x2="490" y2="110" stroke="var(--editorial)" stroke-width="1.5" marker-end="url(#ah-q003-1)"/>
+  <text x="350" y="172" text-anchor="middle" font-size="10" fill="var(--text-mut)">Grid Check: Every row must sum to 4 logical columns after counting spans</text>
+</svg><figcaption class="figcap">Figure: HTML Table Grid Alignment with rowspan="3" and colspan="2"</figcaption></figure>
 <h4>Essential HTML Table Elements &amp; Attributes</h4>
 <ul>
   <li><strong><code>&lt;table&gt;</code> / <code>&lt;tr&gt;</code>:</strong> Defines the table container and each horizontal table row.</li>
@@ -886,6 +980,31 @@ body.focus-mode .tab-content { padding: 20px 20px 24px; }
     <li><strong>HTML5 Types:</strong> <code>type="email"</code>, <code>type="date"</code>, and <code>type="tel"</code> trigger built-in validation and mobile keyboards.</li>
   </ul>
 </div>
+<figure class="fig"><svg class="sv" viewBox="0 0 700 155" role="img" aria-label="Figure: HTML5 Form Validation and HTTP Submission Pipeline"><defs><marker id="ah-q004-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-line)"/></marker></defs>
+  <rect x="14" y="28" width="154" height="86" rx="6" fill="var(--svg-hi)" stroke="var(--svg-line)" stroke-width="1.6"/>
+  <text x="91" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="var(--primary)">1. &lt;form&gt; Inputs</text>
+  <text x="91" y="70" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">text, email, tel, date</text>
+  <text x="91" y="88" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">radio, checkbox, select</text>
+  <line x1="168" y1="71" x2="196" y2="71" stroke="var(--svg-line)" stroke-width="1.6" marker-end="url(#ah-q004-1)"/>
+
+  <rect x="198" y="28" width="154" height="86" rx="6" fill="var(--svg-fill)" stroke="var(--editorial)" stroke-width="1.6"/>
+  <text x="275" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="var(--editorial)">2. Browser Check</text>
+  <text x="275" y="70" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">required + pattern regex</text>
+  <text x="275" y="88" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">checkValidity() / focus()</text>
+  <line x1="352" y1="71" x2="380" y2="71" stroke="var(--svg-line)" stroke-width="1.6" marker-end="url(#ah-q004-1)"/>
+
+  <rect x="382" y="28" width="154" height="86" rx="6" fill="var(--svg-hi)" stroke="var(--svg-line)" stroke-width="1.6"/>
+  <text x="459" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="var(--primary)">3. HTTP Method</text>
+  <text x="459" y="70" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">GET → URL ?k=v</text>
+  <text x="459" y="88" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">POST → Request Body</text>
+  <line x1="536" y1="71" x2="564" y2="71" stroke="var(--svg-line)" stroke-width="1.6" marker-end="url(#ah-q004-1)"/>
+
+  <rect x="566" y="28" width="120" height="86" rx="6" fill="var(--svg-fill)" stroke="var(--success)" stroke-width="1.6"/>
+  <text x="626" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="var(--success)">4. Server URL</text>
+  <text x="626" y="70" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">action="/register"</text>
+  <text x="626" y="88" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">Reads name=value</text>
+  <text x="350" y="138" text-anchor="middle" font-size="10" fill="var(--text-mut)">Use enctype="multipart/form-data" whenever the form includes &lt;input type="file"&gt;</text>
+</svg><figcaption class="figcap">Figure: HTML5 Form Validation, Method Encoding, and Server Submission Flow</figcaption></figure>
 <h4>Key Form Attributes, Input Attributes &amp; Input DOM Methods</h4>
 <ul>
   <li><strong>Form Attributes:</strong> <code>action</code> (target URL), <code>method</code> (<code>GET</code>/<code>POST</code>), <code>enctype="multipart/form-data"</code> (for file uploads), <code>novalidate</code>.</li>
@@ -1553,26 +1672,59 @@ p.then(res =&gt; console.log(res))
     <li><strong>Third-Party:</strong> Installed from npm registry — <code>const express = require("express");</code>.</li>
   </ul>
 </div>
+<figure class="fig"><svg class="sv" viewBox="0 0 700 155" role="img" aria-label="Figure: Node.js Module Types and Non-Blocking HTTP/FS Execution"><defs><marker id="ah-q011-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-line)"/></marker></defs>
+  <rect x="14" y="18" width="184" height="106" rx="6" fill="var(--svg-fill)" stroke="var(--svg-stroke)"/>
+  <text x="106" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text-pri)">require() Modules</text>
+  <text x="106" y="58" text-anchor="middle" font-size="9.5" fill="var(--primary)">Core: http, fs, path</text>
+  <text x="106" y="78" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">Local: ./math.js</text>
+  <text x="106" y="98" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">3rd-Party: express</text>
+  <line x1="198" y1="71" x2="228" y2="71" stroke="var(--svg-line)" stroke-width="1.6" marker-end="url(#ah-q011-1)"/>
+
+  <rect x="230" y="18" width="214" height="106" rx="6" fill="var(--svg-hi)" stroke="var(--svg-line)" stroke-width="1.6"/>
+  <text x="337" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="var(--primary)">http.createServer((req,res))</text>
+  <text x="337" y="62" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">Checks req.url &amp; req.method</text>
+  <text x="337" y="82" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">Sets res.writeHead(200, headers)</text>
+  <text x="337" y="102" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">Sends res.end(payload)</text>
+  <line x1="444" y1="71" x2="474" y2="71" stroke="var(--svg-line)" stroke-width="1.6" marker-end="url(#ah-q011-1)"/>
+
+  <rect x="476" y="18" width="210" height="106" rx="6" fill="var(--svg-fill)" stroke="var(--editorial)" stroke-width="1.6"/>
+  <text x="581" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="var(--editorial)">Async fs Module (Libuv)</text>
+  <text x="581" y="62" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">fs.writeFile() / appendFile()</text>
+  <text x="581" y="82" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">fs.readFile(..., "utf8", cb)</text>
+  <text x="581" y="102" text-anchor="middle" font-size="9.5" fill="var(--text-mut)">Error-first callback: (err, data)</text>
+  <text x="350" y="142" text-anchor="middle" font-size="10" fill="var(--text-mut)">Non-blocking callbacks keep the Node.js event loop responsive during disk I/O</text>
+</svg><figcaption class="figcap">Figure: Node.js Module System, HTTP Server Routing &amp; Asynchronous fs File Operations</figcaption></figure>
 <h4>Part 1 — Creating a Basic HTTP Server (<code>http</code> Core Module)</h4>
-<div class="code-box-lbl">server.js — Core http Module</div><pre class="code"><code>const http = require(&quot;http&quot;);
+<div class="code-box-lbl">server.js — Core http Module with Route &amp; JSON Handling</div><pre class="code"><code>const http = require(&quot;http&quot;);
 
-http.createServer((req, res) =&gt; {
-  res.writeHead(200, { &quot;Content-Type&quot;: &quot;text/plain&quot; });
-  res.end(&quot;Hello from Node.js Server!&quot;);
-}).listen(3000);
-
-console.log(&quot;Running at http://localhost:3000&quot;);</code></pre>
+const server = http.createServer((req, res) =&gt; {
+  if (req.url === &quot;/&quot; &amp;&amp; req.method === &quot;GET&quot;) {
+    res.writeHead(200, { &quot;Content-Type&quot;: &quot;text/html&quot; });
+    res.end(&quot;&lt;h2&gt;Welcome to Node.js Server&lt;/h2&gt;&quot;);
+  } else if (req.url === &quot;/api/student&quot;) {
+    res.writeHead(200, { &quot;Content-Type&quot;: &quot;application/json&quot; });
+    res.end(JSON.stringify({ id: 101, name: &quot;Jay&quot;, branch: &quot;CE&quot; }));
+  } else {
+    res.writeHead(404, { &quot;Content-Type&quot;: &quot;text/plain&quot; });
+    res.end(&quot;404 Route Not Found&quot;);
+  }
+});
+server.listen(3000, () =&gt; console.log(&quot;Running at http://localhost:3000&quot;));</code></pre>
 <hr class="part-divider">
 <span class="part-kicker">Part 2 · File Write &amp; Read Program (<code>fs</code> Module — QB35 Q29)</span>
-<div class="code-box-lbl">student_fs.js — Asynchronous fs.writeFile &amp; fs.readFile</div><pre class="code"><code>const fs = require(&quot;fs&quot;);
+<div class="code-box-lbl">student_fs.js — Asynchronous writeFile, appendFile &amp; readFile</div><pre class="code"><code>const fs = require(&quot;fs&quot;);
 
-fs.writeFile(&quot;student.txt&quot;, &quot;Name: Jay\nRoll: 101&quot;, (err) =&gt; {
-  if (err) throw err;
-  console.log(&quot;File written!&quot;);
+fs.writeFile(&quot;student.txt&quot;, &quot;Name: Jay\nRoll: 101\n&quot;, (err) =&gt; {
+  if (err) return console.error(&quot;Write failed:&quot;, err);
+  console.log(&quot;File created!&quot;);
 
-  fs.readFile(&quot;student.txt&quot;, &quot;utf8&quot;, (err, data) =&gt; {
-    if (err) throw err;
-    console.log(&quot;Contents:\n&quot; + data);
+  fs.appendFile(&quot;student.txt&quot;, &quot;Branch: CE Sem 5\n&quot;, (err) =&gt; {
+    if (err) return console.error(&quot;Append failed:&quot;, err);
+
+    fs.readFile(&quot;student.txt&quot;, &quot;utf8&quot;, (err, data) =&gt; {
+      if (err) return console.error(&quot;Read failed:&quot;, err);
+      console.log(&quot;Contents:\n&quot; + data);
+    });
   });
 });</code></pre>
 <p><strong>Conclusion:</strong> Node.js's modular system and built-in asynchronous <code>http</code>/<code>fs</code> modules let developers build clean, non-blocking servers with zero external boilerplate.</p>
@@ -2128,6 +2280,31 @@ try {
     <li><strong>Object (Key-Value):</strong> <code>const student = { id: 101, name: "Jay" };</code> (accessed by dot <code>student.name</code>).</li>
   </ul>
 </div>
+<figure class="fig"><svg class="sv" viewBox="0 0 700 150" role="img" aria-label="Figure: JavaScript Scope vs Array Higher-Order Data Pipeline"><defs><marker id="ah-q018-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-line)"/></marker></defs>
+  <rect x="14" y="20" width="150" height="92" rx="6" fill="var(--svg-fill)" stroke="var(--svg-stroke)"/>
+  <text x="89" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text-pri)">Input Array</text>
+  <text x="89" y="64" text-anchor="middle" font-size="10" font-family="var(--font-mono)" fill="var(--text-sec)">[45, 82, 31, 90]</text>
+  <text x="89" y="88" text-anchor="middle" font-size="9.5" fill="var(--text-mut)">Indexed collection</text>
+  <line x1="164" y1="66" x2="192" y2="66" stroke="var(--svg-line)" stroke-width="1.6" marker-end="url(#ah-q018-1)"/>
+
+  <rect x="194" y="20" width="154" height="92" rx="6" fill="var(--svg-hi)" stroke="var(--svg-line)" stroke-width="1.5"/>
+  <text x="271" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="var(--primary)">.filter(m =&gt; m &gt;= 40)</text>
+  <text x="271" y="64" text-anchor="middle" font-size="10" font-family="var(--font-mono)" fill="var(--text-sec)">[45, 82, 90]</text>
+  <text x="271" y="88" text-anchor="middle" font-size="9.5" fill="var(--text-mut)">Selects passing marks</text>
+  <line x1="348" y1="66" x2="376" y2="66" stroke="var(--svg-line)" stroke-width="1.6" marker-end="url(#ah-q018-1)"/>
+
+  <rect x="378" y="20" width="152" height="92" rx="6" fill="var(--svg-hi)" stroke="var(--editorial)" stroke-width="1.5"/>
+  <text x="454" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="var(--editorial)">.map(m =&gt; m + 5)</text>
+  <text x="454" y="64" text-anchor="middle" font-size="10" font-family="var(--font-mono)" fill="var(--text-sec)">[50, 87, 95]</text>
+  <text x="454" y="88" text-anchor="middle" font-size="9.5" fill="var(--text-mut)">Transforms each item</text>
+  <line x1="530" y1="66" x2="558" y2="66" stroke="var(--svg-line)" stroke-width="1.6" marker-end="url(#ah-q018-1)"/>
+
+  <rect x="560" y="20" width="126" height="92" rx="6" fill="var(--svg-fill)" stroke="var(--success)" stroke-width="1.5"/>
+  <text x="623" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="var(--success)">.reduce(sum)</text>
+  <text x="623" y="64" text-anchor="middle" font-size="10" font-family="var(--font-mono)" fill="var(--text-sec)">232 (Total)</text>
+  <text x="623" y="88" text-anchor="middle" font-size="9.5" fill="var(--text-mut)">Folds to single value</text>
+  <text x="350" y="135" text-anchor="middle" font-size="10" fill="var(--text-mut)">Non-mutating pipeline: filter(), map(), and reduce() preserve the original array</text>
+</svg><figcaption class="figcap">Figure: JavaScript Functional Array Processing Pipeline (filter → map → reduce)</figcaption></figure>
 <h4>Core Methods &amp; Logic Building Blocks</h4>
 <ul>
   <li><strong>Conditionals &amp; Loops:</strong> <code>if/else</code>, <code>switch</code>, <code>for</code>, <code>while</code>, and <code>for...of</code> iterate cleanly over arrays.</li>
@@ -2135,19 +2312,31 @@ try {
   <li><strong>Array Higher-Order Methods:</strong> <code>push()</code>, <code>pop()</code>, <code>map()</code> (transform), <code>filter()</code> (select), <code>find()</code>.</li>
 </ul>
 <div class="code-pair">
-  <div><div class="code-box-lbl">Program 1: Prime Number Check (S24 Q3c OR)</div><pre class="code"><code>let n = parseInt(prompt(&quot;Enter number:&quot;));
-let prime = n &gt; 1;
-for (let i = 2; i &lt;= Math.sqrt(n); i++) {
-  if (n % i === 0) { prime = false; break; }
+  <div><div class="code-box-lbl">Program 1: Prime Number Check &amp; Array Filter</div><pre class="code"><code>function isPrime(n) {
+  if (n &lt;= 1) return false;
+  for (let i = 2; i &lt;= Math.sqrt(n); i++) {
+    if (n % i === 0) return false;
+  }
+  return true;
 }
-alert(prime ? &quot;Prime&quot; : &quot;Not Prime&quot;);</code></pre></div>
-  <div><div class="code-box-lbl">Program 2: Birthday Countdown (QB35 Q15)</div><pre class="code"><code>function daysLeft(month, day) {
-  let now = new Date();
+const nums = [4, 7, 11, 15, 29];
+const primes = nums.filter(isPrime);
+console.log(&quot;Primes:&quot;, primes); // [7, 11, 29]
+// Sample prompt check:
+const val = parseInt(prompt(&quot;Enter number:&quot;), 10);
+alert(isPrime(val) ? &quot;Prime&quot; : &quot;Not Prime&quot;);</code></pre></div>
+  <div><div class="code-box-lbl">Program 2: Birthday Countdown &amp; Student Object</div><pre class="code"><code>const student = { id: 101, name: &quot;Jay&quot;, scores: [78, 88, 92] };
+const avg = student.scores.reduce((s, x) =&gt; s + x, 0) / student.scores.length;
+
+function daysLeft(month, day) {
+  const now = new Date();
   let bday = new Date(now.getFullYear(), month - 1, day);
   if (bday &lt; now) bday.setFullYear(now.getFullYear() + 1);
-  return Math.ceil((bday - now) / (1000 * 60 * 60 * 24));
+  const msPerDay = 1000 * 60 * 60 * 24;
+  return Math.ceil((bday - now) / msPerDay);
 }
-console.log(&quot;Days left:&quot;, daysLeft(1, 20));</code></pre></div>
+console.log(`${student.name} Avg: ${avg.toFixed(1)}`);
+console.log(&quot;Days until birthday:&quot;, daysLeft(1, 20));</code></pre></div>
 </div>
 <h4>Quick Traces: Predict the Output (Scope &amp; Mutation)</h4>
 <ul>
@@ -2157,6 +2346,7 @@ console.log(&quot;Days left:&quot;, daysLeft(1, 20));</code></pre></div>
 <p><strong>Conclusion:</strong> Combining clean helper functions with built-in <code>Math</code>, <code>Date</code>, and Array methods handles virtually all GTU JavaScript logic problems.</p>
 
 
+<div class="tier-cuts-wrap"><div class="box-title">W26 Mark-Tier Cuts (Trim Downward from 7M)</div><details class="tier-cut" data-tier="3"><summary>If asked for 3 Marks (W26 Cut)</summary><div class="tier-cut-body">Define JS <strong>Arrays</strong> vs <strong>Objects</strong> and list 4 array methods (<code>push</code>, <code>map</code>, <code>filter</code>, <code>reduce</code>).</div></details><details class="tier-cut" data-tier="4"><summary>If asked for 4 Marks (W26 Cut)</summary><div class="tier-cut-body">Write the <code>isPrime(n)</code> function using a <code>for</code> loop up to <code>Math.sqrt(n)</code> plus an arrow-function array filter.</div></details><details class="tier-cut" data-tier="5"><summary>If asked for 5 Marks (W26 Cut)</summary><div class="tier-cut-body">Explain conditionals/loops, Functions, Arrays, and Objects and write either the Prime Check or Birthday Countdown JS program.</div></details></div>
 <div class="keywords-section"><span class="keywords-label">Keywords for Examiner:</span><span class="kw-chip">Control Statements</span><span class="kw-chip">for / while Loops</span><span class="kw-chip">Arrow Functions</span><span class="kw-chip">Arrays (map/filter/push)</span><span class="kw-chip">Objects (Key-Value)</span><span class="kw-chip">Date Object</span><span class="kw-chip">Math.sqrt()</span></div>
       </div>
       <aside class="toc-rail" aria-label="On this question"></aside>
@@ -2261,16 +2451,27 @@ console.log(&quot;Days left:&quot;, daysLeft(1, 20));</code></pre></div>
   <li><strong>Main-Axis Alignment:</strong> <code>justify-content</code> (<code>space-between</code>, <code>center</code>, <code>flex-start</code>).</li>
   <li><strong>Cross-Axis Alignment:</strong> <code>align-items</code> (<code>center</code>, <code>stretch</code>) and uniform spacing via <code>gap</code>.</li>
 </ul>
-<div class="code-box-lbl">Box Model, Sticky/Fixed Positioning &amp; Flexbox CSS</div><pre class="code"><code>.card {
+<h4>Comparison: CSS Flexbox vs CSS Grid</h4>
+<p class="scroll-hint">← Scroll table →</p><div class="tbl-wrap"><table><thead><tr><th>Feature</th><th>CSS Flexbox</th><th>CSS Grid</th></tr></thead><tbody><tr><td>Dimension</td><td>One-dimensional (row or column)</td><td>Two-dimensional (rows and columns)</td></tr><tr><td>Layout Focus</td><td>Content-driven item spacing</td><td>Grid-first page structure</td></tr><tr><td>Main Property</td><td>display: flex</td><td>display: grid</td></tr><tr><td>Alignment</td><td>justify-content and align-items</td><td>grid-template-columns and gap</td></tr><tr><td>Overlap Support</td><td>Requires negative margin or absolute</td><td>Direct grid-row and grid-column placement</td></tr><tr><td>When to Use</td><td>Navbars, button rows, card alignment</td><td>Full page layouts and dashboards</td></tr></tbody></table></div>
+<div class="code-box-lbl">Box Model, Positioning &amp; Flexbox Complete CSS</div><pre class="code"><code>.card {
   box-sizing: border-box;
-  width: 250px; padding: 12px;
+  width: 260px; padding: 12px;
   border: 2px solid #333; margin: 10px;
 }
-.nav { position: sticky; top: 0; }
-.row { display: flex; justify-content: space-between; align-items: center; }</code></pre>
+.navbar { position: sticky; top: 0; z-index: 10; }
+.chat-fab { position: fixed; bottom: 20px; right: 20px; }
+.badge-rel { position: relative; top: -4px; left: 4px; }
+.flex-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}</code></pre>
 <p><strong>Conclusion:</strong> Using <code>box-sizing: border-box</code> with Flexbox and sticky/fixed positioning creates predictable, collision-free modern layouts.</p>
 
 
+<div class="tier-cuts-wrap"><div class="box-title">W26 Mark-Tier Cuts (Trim Downward from 7M)</div><details class="tier-cut" data-tier="3"><summary>If asked for 3 Marks (W26 Cut)</summary><div class="tier-cut-body">Draw the 4-layer <strong>CSS Box Model</strong> (Content, Padding, Border, Margin) and distinguish <code>content-box</code> vs <code>border-box</code>.</div></details><details class="tier-cut" data-tier="4"><summary>If asked for 4 Marks (W26 Cut)</summary><div class="tier-cut-body">Explain all 4 CSS positioning modes (<code>static</code>, <code>relative</code>, <code>fixed</code>, <code>sticky</code>) with real UI examples.</div></details><details class="tier-cut" data-tier="5"><summary>If asked for 5 Marks (W26 Cut)</summary><div class="tier-cut-body">Cover Box Model, positioning modes, and Flexbox (<code>justify-content</code>, <code>align-items</code>) or Flexbox vs Grid table.</div></details></div>
 <div class="keywords-section"><span class="keywords-label">Keywords for Examiner:</span><span class="kw-chip">CSS Box Model</span><span class="kw-chip">box-sizing: border-box</span><span class="kw-chip">static / relative</span><span class="kw-chip">absolute / fixed</span><span class="kw-chip">position: sticky</span><span class="kw-chip">Flexbox</span><span class="kw-chip">justify-content / align-items</span></div>
       </div>
       <aside class="toc-rail" aria-label="On this question"></aside>
@@ -2353,6 +2554,7 @@ localStorage.removeItem(&quot;user&quot;);</code></pre>
 <p><strong>Conclusion:</strong> Together, <code>fetch()</code> and <code>localStorage</code> enable smooth client-side data loading and offline-friendly state persistence.</p>
 
 
+<div class="tier-cuts-wrap"><div class="box-title">W26 Mark-Tier Cuts (Trim Downward from 7M)</div><details class="tier-cut" data-tier="3"><summary>If asked for 3 Marks (W26 Cut)</summary><div class="tier-cut-body">Define <code>fetch()</code> and <code>localStorage</code>; state why <code>res.ok</code> and <code>JSON.stringify()</code> are required.</div></details><details class="tier-cut" data-tier="4"><summary>If asked for 4 Marks (W26 Cut)</summary><div class="tier-cut-body">Explain <code>localStorage.setItem/getItem/removeItem</code> vs <code>sessionStorage</code> with a 6-line JSON storage snippet.</div></details><details class="tier-cut" data-tier="5"><summary>If asked for 5 Marks (W26 Cut)</summary><div class="tier-cut-body">Draw the Fetch Promise Pipeline SVG and write the <code>async/await</code> <code>fetch()</code> + <code>localStorage</code> example.</div></details></div>
 <div class="keywords-section"><span class="keywords-label">Keywords for Examiner:</span><span class="kw-chip">Fetch API</span><span class="kw-chip">Promise-Based HTTP</span><span class="kw-chip">response.ok</span><span class="kw-chip">response.json()</span><span class="kw-chip">async / await</span><span class="kw-chip">localStorage</span><span class="kw-chip">JSON.stringify / parse</span></div>
       </div>
       <aside class="toc-rail" aria-label="On this question"></aside>
@@ -2391,18 +2593,27 @@ localStorage.removeItem(&quot;user&quot;);</code></pre>
 </div>
 <h4>Comparison: Query Parameters vs Request Body (AIT M1-U4-Q3 &amp; QB35 Q21)</h4>
 <p class="scroll-hint">← Scroll table →</p><div class="tbl-wrap"><table><thead><tr><th>Feature</th><th>Query Parameters</th><th>Request Body</th></tr></thead><tbody><tr><td>Location</td><td>Appended to URL after &#x27;?&#x27;</td><td>Carried inside HTTP message payload</td></tr><tr><td>Common Methods</td><td>Primarily HTTP GET requests</td><td>HTTP POST, PUT, PATCH requests</td></tr><tr><td>Primary Purpose</td><td>Filtering, sorting, search, pagination</td><td>Creating or updating structured records</td></tr><tr><td>Visibility</td><td>Visible in URL and server logs</td><td>Hidden from URL; encrypted in HTTPS</td></tr><tr><td>Data Format</td><td>Flat key=value pairs (&amp; separated)</td><td>Nested JSON, XML, or multipart files</td></tr><tr><td>API Example</td><td>GET /students?branch=CE&amp;sem=5</td><td>POST /students {&quot;name&quot;:&quot;Jay&quot;}</td></tr></tbody></table></div>
-<div class="code-box-lbl">Query Parameters vs Request Body in Fetch API</div><pre class="code"><code>// Query Params (GET filter)
+<div class="code-box-lbl">Query Params vs Request Body (Frontend Fetch + Express Handler)</div><pre class="code"><code>// 1. Frontend: Query Params (GET filter) &amp; Request Body (POST JSON)
 fetch(&quot;/api/students?branch=CE&amp;sem=5&quot;);
-
-// Request Body (POST JSON)
 fetch(&quot;/api/students&quot;, {
   method: &quot;POST&quot;,
   headers: { &quot;Content-Type&quot;: &quot;application/json&quot; },
-  body: JSON.stringify({ name: &quot;Jay&quot;, sem: 5 })
+  body: JSON.stringify({ name: &quot;Jay&quot;, branch: &quot;CE&quot;, sem: 5 })
+});
+
+// 2. Backend Express: Reading req.query vs req.body with Status Codes
+app.get(&quot;/api/students&quot;, (req, res) =&gt; {
+  const { branch, sem } = req.query;
+  res.status(200).json({ filter: { branch, sem } });
+});
+app.post(&quot;/api/students&quot;, (req, res) =&gt; {
+  if (!req.body.name) return res.status(400).json({ error: &quot;Name required&quot; });
+  res.status(201).json({ created: req.body });
 });</code></pre>
 <p><strong>Conclusion:</strong> Returning accurate HTTP status codes and placing data in query strings vs JSON bodies correctly makes REST APIs predictable and easy to debug.</p>
 
 
+<div class="tier-cuts-wrap"><div class="box-title">W26 Mark-Tier Cuts (Trim Downward from 7M)</div><details class="tier-cut" data-tier="3"><summary>If asked for 3 Marks (W26 Cut)</summary><div class="tier-cut-body">List all 5 HTTP Status classes (<code>1xx–5xx</code>) with 1–2 common codes each (<code>200</code>, <code>201</code>, <code>301</code>, <code>400/404</code>, <code>500</code>).</div></details><details class="tier-cut" data-tier="4"><summary>If asked for 4 Marks (W26 Cut)</summary><div class="tier-cut-body">Give the 6-row <strong>Query Parameters vs Request Body</strong> comparison table with one URL/JSON example each.</div></details><details class="tier-cut" data-tier="5"><summary>If asked for 5 Marks (W26 Cut)</summary><div class="tier-cut-body">Cover all 5 status code classes plus the Query Params vs Request Body table and Fetch/Express snippet.</div></details></div>
 <div class="keywords-section"><span class="keywords-label">Keywords for Examiner:</span><span class="kw-chip">HTTP Status Codes</span><span class="kw-chip">1xx Informational</span><span class="kw-chip">2xx Success (200/201)</span><span class="kw-chip">3xx Redirection</span><span class="kw-chip">4xx Client Error (400/401/404)</span><span class="kw-chip">5xx Server Error (500/503)</span><span class="kw-chip">Query Parameters</span><span class="kw-chip">Request Body</span></div>
       </div>
       <aside class="toc-rail" aria-label="On this question"></aside>
@@ -2469,16 +2680,24 @@ fetch(&quot;/api/students&quot;, {
   <li><strong>Key Advantages:</strong> Modularity (frontend/backend decoupled), reusability across web/mobile, security (hides raw DB), and third-party integration (maps, payments, weather).</li>
   <li><strong>Weather API Flow:</strong> Read city → build URL with query params → call <code>fetch()</code> → verify <code>res.ok</code> → parse JSON and display weather.</li>
 </ul>
-<div class="code-box-lbl">Public Weather API Integration (JavaScript Fetch)</div><pre class="code"><code>async function getWeather() {
-  let city = document.getElementById(&quot;city&quot;).value;
-  let res = await fetch(`https://api.example.com/weather?city=${city}`);
-  if (!res.ok) return alert(&quot;City not found&quot;);
-  let data = await res.json();
-  document.getElementById(&quot;result&quot;).textContent = `${data.temp}°C, ${data.description}`;
+<div class="code-box-lbl">Public Weather API Integration (Validation + Error Handling)</div><pre class="code"><code>async function getWeather() {
+  const city = document.getElementById(&quot;city&quot;).value.trim();
+  const out = document.getElementById(&quot;result&quot;);
+  if (!city) { out.textContent = &quot;Please enter a city.&quot;; return; }
+  try {
+    out.textContent = &quot;Loading...&quot;;
+    const res = await fetch(`https://api.example.com/weather?city=${encodeURIComponent(city)}`);
+    if (!res.ok) throw new Error(&quot;HTTP &quot; + res.status);
+    const data = await res.json();
+    out.textContent = `${data.city}: ${data.temp}°C, ${data.description}`;
+  } catch (err) {
+    out.textContent = &quot;Weather unavailable: &quot; + err.message;
+  }
 }</code></pre>
 <p><strong>Conclusion:</strong> Mapping CRUD directly onto standard HTTP verbs enables clean client-server communication and effortless third-party public API integration.</p>
 
 
+<div class="tier-cuts-wrap"><div class="box-title">W26 Mark-Tier Cuts (Trim Downward from 7M)</div><details class="tier-cut" data-tier="3"><summary>If asked for 3 Marks (W26 Cut)</summary><div class="tier-cut-body">Define a <strong>Web API</strong> and map all 4 <strong>CRUD</strong> operations to HTTP verbs (<code>POST</code>, <code>GET</code>, <code>PUT</code>, <code>DELETE</code>).</div></details><details class="tier-cut" data-tier="4"><summary>If asked for 4 Marks (W26 Cut)</summary><div class="tier-cut-body">Explain <code>PUT</code> vs <code>DELETE</code> with REST endpoint examples and draw the Client–API–Database CRUD flow.</div></details><details class="tier-cut" data-tier="5"><summary>If asked for 5 Marks (W26 Cut)</summary><div class="tier-cut-body">Cover CRUD HTTP mapping, 3 API advantages, and write the async <code>getWeather()</code> Fetch integration function.</div></details></div>
 <div class="keywords-section"><span class="keywords-label">Keywords for Examiner:</span><span class="kw-chip">Web API</span><span class="kw-chip">CRUD Mapping</span><span class="kw-chip">GET / POST</span><span class="kw-chip">PUT vs DELETE</span><span class="kw-chip">REST Endpoint</span><span class="kw-chip">Public API Integration</span><span class="kw-chip">JSON Response</span><span class="kw-chip">Error Handling</span></div>
       </div>
       <aside class="toc-rail" aria-label="On this question"></aside>
@@ -2512,6 +2731,35 @@ fetch(&quot;/api/students&quot;, {
     <li>Any teammate runs <code>npm install</code> to rebuild the exact dependency tree reproducibly.</li>
   </ul>
 </div>
+<figure class="fig"><svg class="sv" viewBox="0 0 700 155" role="img" aria-label="Figure: npm Dependency Workflow with package.json, package-lock.json, and node_modules"><defs><marker id="ah-q024-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-line)"/></marker></defs>
+  <rect x="14" y="20" width="166" height="96" rx="6" fill="var(--svg-hi)" stroke="var(--svg-line)" stroke-width="1.6"/>
+  <text x="97" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="var(--primary)">package.json</text>
+  <text x="97" y="62" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">dependencies (^express)</text>
+  <text x="97" y="80" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">devDependencies (nodemon)</text>
+  <text x="97" y="98" text-anchor="middle" font-size="9.5" fill="var(--text-mut)">scripts: start / dev</text>
+  <line x1="180" y1="68" x2="214" y2="68" stroke="var(--svg-line)" stroke-width="1.6" marker-end="url(#ah-q024-1)"/>
+
+  <rect x="216" y="20" width="144" height="96" rx="6" fill="var(--svg-fill)" stroke="var(--editorial)" stroke-width="1.6"/>
+  <text x="288" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="var(--editorial)">npm install</text>
+  <text x="288" y="64" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">Reads lockfile first</text>
+  <text x="288" y="84" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">Fetches from Registry</text>
+  <text x="288" y="102" text-anchor="middle" font-size="9.5" fill="var(--text-mut)">^ minor · ~ patch</text>
+  <line x1="360" y1="68" x2="394" y2="68" stroke="var(--svg-line)" stroke-width="1.6" marker-end="url(#ah-q024-1)"/>
+
+  <rect x="396" y="20" width="144" height="96" rx="6" fill="var(--svg-hi)" stroke="var(--svg-line)" stroke-width="1.6"/>
+  <text x="468" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="var(--primary)">package-lock.json</text>
+  <text x="468" y="64" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">Exact sub-versions</text>
+  <text x="468" y="84" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">SHA integrity hashes</text>
+  <text x="468" y="102" text-anchor="middle" font-size="9.5" fill="var(--success)">Commit to Git ✓</text>
+  <line x1="540" y1="68" x2="574" y2="68" stroke="var(--svg-line)" stroke-width="1.6" marker-end="url(#ah-q024-1)"/>
+
+  <rect x="576" y="20" width="110" height="96" rx="6" fill="var(--svg-fill)" stroke="var(--svg-stroke)"/>
+  <text x="631" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text-pri)">node_modules/</text>
+  <text x="631" y="64" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">Installed packages</text>
+  <text x="631" y="84" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">Rebuilt locally</text>
+  <text x="631" y="102" text-anchor="middle" font-size="9.5" fill="var(--editorial)">.gitignore ✗</text>
+  <text x="350" y="138" text-anchor="middle" font-size="10" fill="var(--text-mut)">Semantic Versioning (MAJOR.MINOR.PATCH): ^4.21.0 allows 4.x updates; ~4.21.0 locks minor 4.21.x</text>
+</svg><figcaption class="figcap">Figure: npm Workflow Separating package.json, package-lock.json, and node_modules</figcaption></figure>
 <h4>Essential npm Commands &amp; Project Files</h4>
 <ul>
   <li><strong><code>npm init -y</code>:</strong> Generates a starter <code>package.json</code> configuration file instantly.</li>
@@ -2520,17 +2768,27 @@ fetch(&quot;/api/students&quot;, {
   <li><strong><code>npm uninstall &lt;pkg&gt;</code> / <code>npm update</code> / <code>npm start</code>:</strong> Removes packages, updates versions, or runs custom scripts.</li>
   <li><strong><code>package-lock.json</code>:</strong> Locks exact sub-dependency versions so production and local builds behave identically.</li>
 </ul>
-<div class="code-box-lbl">Sample package.json Configuration</div><pre class="code"><code>{
-  &quot;name&quot;: &quot;wad-api&quot;,
-  &quot;version&quot;: &quot;1.0.0&quot;,
+<div class="code-box-lbl">Complete package.json + Common CLI Commands</div><pre class="code"><code>{
+  &quot;name&quot;: &quot;wad-student-api&quot;,
+  &quot;version&quot;: &quot;1.2.0&quot;,
+  &quot;description&quot;: &quot;GTU Sem 5 Express REST API&quot;,
   &quot;main&quot;: &quot;server.js&quot;,
-  &quot;scripts&quot;: { &quot;start&quot;: &quot;node server.js&quot; },
-  &quot;dependencies&quot;: { &quot;express&quot;: &quot;^4.21.0&quot; },
-  &quot;devDependencies&quot;: { &quot;nodemon&quot;: &quot;^3.1.0&quot; }
+  &quot;scripts&quot;: {
+    &quot;start&quot;: &quot;node server.js&quot;,
+    &quot;dev&quot;: &quot;nodemon server.js&quot;
+  },
+  &quot;dependencies&quot;: {
+    &quot;express&quot;: &quot;^4.21.0&quot;,
+    &quot;mongoose&quot;: &quot;^8.6.0&quot;
+  },
+  &quot;devDependencies&quot;: {
+    &quot;nodemon&quot;: &quot;^3.1.0&quot;
+  }
 }</code></pre>
 <p><strong>Conclusion:</strong> Proper npm dependency management keeps Node.js and React projects portable, reproducible, and easy to maintain across teams.</p>
 
 
+<div class="tier-cuts-wrap"><div class="box-title">W26 Mark-Tier Cuts (Trim Downward from 7M)</div><details class="tier-cut" data-tier="3"><summary>If asked for 3 Marks (W26 Cut)</summary><div class="tier-cut-body">Define <strong>npm</strong>, <code>package.json</code>, and distinguish <code>dependencies</code> vs <code>devDependencies</code>.</div></details><details class="tier-cut" data-tier="4"><summary>If asked for 4 Marks (W26 Cut)</summary><div class="tier-cut-body">List 5 essential npm CLI commands (<code>init -y</code>, <code>install</code>, <code>--save-dev</code>, <code>uninstall</code>, <code>run dev</code>) and explain <code>package-lock.json</code>.</div></details><details class="tier-cut" data-tier="5"><summary>If asked for 5 Marks (W26 Cut)</summary><div class="tier-cut-body">Draw the npm workflow SVG, explain Semantic Versioning (<code>^</code> vs <code>~</code>), and write a complete sample <code>package.json</code>.</div></details></div>
 <div class="keywords-section"><span class="keywords-label">Keywords for Examiner:</span><span class="kw-chip">npm</span><span class="kw-chip">package.json</span><span class="kw-chip">package-lock.json</span><span class="kw-chip">node_modules</span><span class="kw-chip">dependencies</span><span class="kw-chip">devDependencies</span><span class="kw-chip">Semantic Versioning (^)</span><span class="kw-chip">npm Scripts</span></div>
       </div>
       <aside class="toc-rail" aria-label="On this question"></aside>
@@ -2618,12 +2876,13 @@ app.delete(&quot;/students/:id&quot;, async (req, res) =&gt; {
 <p><strong>Conclusion:</strong> Asynchronous database drivers with parameterized queries or schemas make Express backends persistent, scalable, and resistant to injection attacks.</p>
 
 
+<div class="tier-cuts-wrap"><div class="box-title">W26 Mark-Tier Cuts (Trim Downward from 7M)</div><details class="tier-cut" data-tier="3"><summary>If asked for 3 Marks (W26 Cut)</summary><div class="tier-cut-body">Compare <strong>MongoDB (Mongoose)</strong> vs <strong>MySQL (<code>mysql2</code>)</strong> and list the 4 steps to connect a database in Express.</div></details><details class="tier-cut" data-tier="4"><summary>If asked for 4 Marks (W26 Cut)</summary><div class="tier-cut-body">Draw the Express–Driver–Database flow SVG and explain Schema/Model creation + <code>process.env.DB_URI</code> security.</div></details><details class="tier-cut" data-tier="5"><summary>If asked for 5 Marks (W26 Cut)</summary><div class="tier-cut-body">Write the complete Express + Mongoose Schema and async <code>POST/GET/PUT/DELETE</code> CRUD routes.</div></details></div>
 <div class="keywords-section"><span class="keywords-label">Keywords for Examiner:</span><span class="kw-chip">Database Connectivity</span><span class="kw-chip">MongoDB &amp; Mongoose</span><span class="kw-chip">MySQL (mysql2)</span><span class="kw-chip">Connection Pooling</span><span class="kw-chip">Schema &amp; Model</span><span class="kw-chip">Async CRUD</span><span class="kw-chip">Environment Variables (.env)</span><span class="kw-chip">Error Handling</span></div>
       </div>
       <aside class="toc-rail" aria-label="On this question"></aside>
     </div>
   </div>
-</article><article class="question-card card-short" data-qid="q026-api-testing-using-postman" data-marks="4" data-priority="MEDIUM" data-unit="U5" data-pair="" data-new="1">
+</article><article class="question-card" data-qid="q026-api-testing-using-postman" data-marks="7" data-priority="MEDIUM" data-unit="U5" data-pair="" data-new="1">
   <div class="q-header">
     <div class="q-header-top">
       <span class="q-kicker">Q26 · T26a · U5 · CO-4 (Bloom-A)</span>
@@ -2632,7 +2891,7 @@ app.delete(&quot;/students/:id&quot;, async (req, res) =&gt; {
       </div>
     </div>
     <h1 class="question-title">Explain API Testing using Postman: Core Components, Testing Workflow, and Verification Checks</h1>
-    <div class="q-meta-row"><span class="badge badge-medium" role="status">MEDIUM</span><span class="stars" aria-label="Probability 2 of 3">★★</span><span class="co-chip">U5 · CO-4</span><span class="marks-chip">4M</span><span class="new-chip">NEW</span></div>
+    <div class="q-meta-row"><span class="badge badge-medium" role="status">MEDIUM</span><span class="stars" aria-label="Probability 2 of 3">★★</span><span class="co-chip">U5 · CO-4</span><span class="marks-chip">7M</span><span class="new-chip">NEW</span></div>
     <div class="q-appearances">Signals: New Syllabus Gap (CO-4: 20%) · Module 5 · Major Equipment #5</div>
   </div>
   <div class="tab-bar" data-qid="q026-api-testing-using-postman">
@@ -2644,6 +2903,38 @@ app.delete(&quot;/students/:id&quot;, async (req, res) =&gt; {
 
 <p><strong>Postman</strong> is a graphical client for sending HTTP requests, inspecting JSON responses, and testing REST APIs before building frontends.</p>
 <div class="simple-box"><strong>In simple words:</strong> Postman is an Express test cockpit: pick a verb, send JSON, and verify status codes and responses instantly.</div>
+<div class="intuition-box">
+  <div class="box-title">Quick Example: Testing POST /api/students Before Frontend</div>
+  <ul>
+    <li>Set <strong>POST</strong> <code>{{baseUrl}}/api/students</code>, header <code>Content-Type: application/json</code>, and raw body <code>{"name":"Jay","sem":5}</code>.</li>
+    <li>Verify <strong>201 Created</strong>, returned <code>_id</code>, and latency &lt; 100 ms before wiring React Axios.</li>
+  </ul>
+</div>
+<figure class="fig"><svg class="sv" viewBox="0 0 700 150" role="img" aria-label="Figure: Postman REST API Testing Workflow and Assertions"><defs><marker id="ah-q026-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-line)"/></marker></defs>
+  <rect x="14" y="24" width="146" height="84" rx="6" fill="var(--svg-hi)" stroke="var(--svg-line)" stroke-width="1.6"/>
+  <text x="87" y="46" text-anchor="middle" font-size="11" font-weight="700" fill="var(--primary)">1. Request Builder</text>
+  <text x="87" y="66" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">Verb + {{baseUrl}}/api</text>
+  <text x="87" y="84" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">Params, Headers, JSON</text>
+  <line x1="160" y1="66" x2="188" y2="66" stroke="var(--svg-line)" stroke-width="1.6" marker-end="url(#ah-q026-1)"/>
+
+  <rect x="190" y="24" width="150" height="84" rx="6" fill="var(--svg-fill)" stroke="var(--editorial)" stroke-width="1.6"/>
+  <text x="265" y="46" text-anchor="middle" font-size="11" font-weight="700" fill="var(--editorial)">2. Auth &amp; Env Vars</text>
+  <text x="265" y="66" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">Bearer JWT Token</text>
+  <text x="265" y="84" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">Dev vs Prod Env</text>
+  <line x1="340" y1="66" x2="368" y2="66" stroke="var(--svg-line)" stroke-width="1.6" marker-end="url(#ah-q026-1)"/>
+
+  <rect x="370" y="24" width="154" height="84" rx="6" fill="var(--svg-hi)" stroke="var(--svg-line)" stroke-width="1.6"/>
+  <text x="447" y="46" text-anchor="middle" font-size="11" font-weight="700" fill="var(--primary)">3. Response Pane</text>
+  <text x="447" y="66" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">Status (200 / 201 / 404)</text>
+  <text x="447" y="84" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">JSON Body + Time (ms)</text>
+  <line x1="524" y1="66" x2="552" y2="66" stroke="var(--svg-line)" stroke-width="1.6" marker-end="url(#ah-q026-1)"/>
+
+  <rect x="554" y="24" width="132" height="84" rx="6" fill="var(--svg-fill)" stroke="var(--success)" stroke-width="1.6"/>
+  <text x="620" y="46" text-anchor="middle" font-size="11" font-weight="700" fill="var(--success)">4. Tests &amp; Cols</text>
+  <text x="620" y="66" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">pm.test() Assertions</text>
+  <text x="620" y="84" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">Collection Runner</text>
+  <text x="350" y="132" text-anchor="middle" font-size="10" fill="var(--text-mut)">Testing APIs in Postman isolates backend bugs before connecting React or mobile clients</text>
+</svg><figcaption class="figcap">Figure: Postman API Testing Components, Environment Variables &amp; Automated Test Flow</figcaption></figure>
 <h4>5-Step Postman API Testing Workflow</h4>
 <ol>
   <li><strong>Select Method &amp; URL:</strong> Choose HTTP verb (<code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>DELETE</code>) and enter endpoint (e.g., <code>http://localhost:3000/api/students</code>).</li>
@@ -2654,6 +2945,28 @@ app.delete(&quot;/students/:id&quot;, async (req, res) =&gt; {
 </ol>
 
 
+<h4>Postman Automated Test Script &amp; Verification Checks</h4>
+<ul>
+  <li><strong>Status &amp; Latency Checks:</strong> Verify <code>200/201</code> on valid input and <code>400/401/404</code> on bad payloads or missing tokens.</li>
+  <li><strong>Schema &amp; Persistence Check:</strong> Confirm returned JSON keys match schema and follow up with a <code>GET</code> request to verify DB persistence.</li>
+</ul>
+<div class="code-box-lbl">Postman Post-Response Test Script &amp; Sample JSON Payload</div><pre class="code"><code>// Request Body (POST {{baseUrl}}/api/students)
+{
+  &quot;name&quot;: &quot;Jay Vegada&quot;,
+  &quot;branch&quot;: &quot;CE&quot;,
+  &quot;sem&quot;: 5
+}
+
+// Postman Tests Tab (JavaScript Assertions)
+pm.test(&quot;Status code is 201 Created&quot;, () =&gt; {
+  pm.response.to.have.status(201);
+});
+pm.test(&quot;Response contains student name&quot;, () =&gt; {
+  const json = pm.response.json();
+  pm.expect(json.created.name).to.eql(&quot;Jay Vegada&quot;);
+});</code></pre>
+<p><strong>Conclusion:</strong> Using Postman Collections, Environments, and <code>pm.test()</code> assertions standardizes API verification and accelerates backend debugging.</p>
+<div class="tier-cuts-wrap"><div class="box-title">W26 Mark-Tier Cuts (Trim Downward from 7M)</div><details class="tier-cut" data-tier="3"><summary>If asked for 3 Marks (W26 Cut)</summary><div class="tier-cut-body">Define <strong>Postman</strong> and list 4 core components (Request Builder, Params/Headers, Raw JSON Body, Collections).</div></details><details class="tier-cut" data-tier="4"><summary>If asked for 4 Marks (W26 Cut)</summary><div class="tier-cut-body">Explain the 5-step Postman API testing workflow from selecting the HTTP method to inspecting status codes.</div></details><details class="tier-cut" data-tier="5"><summary>If asked for 5 Marks (W26 Cut)</summary><div class="tier-cut-body">Draw the Postman workflow SVG, list the 5 testing steps, and write the sample JSON payload + <code>pm.test()</code> assertions.</div></details></div>
 <div class="keywords-section"><span class="keywords-label">Keywords for Examiner:</span><span class="kw-chip">Postman</span><span class="kw-chip">API Testing</span><span class="kw-chip">HTTP Method &amp; URL</span><span class="kw-chip">JSON Body &amp; Headers</span><span class="kw-chip">Status Code Check</span><span class="kw-chip">Collections &amp; Environments</span></div>
       </div>
       <aside class="toc-rail" aria-label="On this question"></aside>
@@ -2689,19 +3002,33 @@ app.delete(&quot;/students/:id&quot;, async (req, res) =&gt; {
 </div>
 <h4>Comparison: Authentication vs Authorization</h4>
 <p class="scroll-hint">← Scroll table →</p><div class="tbl-wrap"><table><thead><tr><th>Feature</th><th>Authentication (AuthN)</th><th>Authorization (AuthZ)</th></tr></thead><tbody><tr><td>Core Question</td><td>Verifies WHO the user is</td><td>Verifies WHAT user can access</td></tr><tr><td>Execution Order</td><td>Always happens first at login</td><td>Happens after successful authentication</td></tr><tr><td>Common Methods</td><td>Passwords, OTP, JWT, OAuth login</td><td>Role-Based Access Control (RBAC)</td></tr><tr><td>Failure HTTP Code</td><td>401 Unauthorized (invalid login)</td><td>403 Forbidden (insufficient role)</td></tr><tr><td>User Visibility</td><td>Visible login form or prompt</td><td>Enforced silently by server middleware</td></tr><tr><td>College Example</td><td>Student logs in with enrollment ID</td><td>Only faculty can edit exam marks</td></tr></tbody></table></div>
-<div class="code-box-lbl">Express.js Authentication (401) &amp; Role Authorization (403) Middleware</div><pre class="code"><code>// Authentication (401)
-function isLogin(req, res, next) {
-  if (!req.headers.authorization) return res.status(401).send(&quot;Unauthorized&quot;);
-  next();
+<div class="code-box-lbl">Express.js JWT Authentication (401) &amp; RBAC Authorization (403)</div><pre class="code"><code>const jwt = require(&quot;jsonwebtoken&quot;);
+
+// 1. Authentication Middleware (WHO is calling? -> 401 if invalid)
+function authenticate(req, res, next) {
+  const header = req.headers.authorization || &quot;&quot;;
+  const token = header.startsWith(&quot;Bearer &quot;) ? header.slice(7) : null;
+  if (!token) return res.status(401).json({ error: &quot;Token missing (Unauthorized)&quot; });
+  try {
+    req.user = jwt.verify(token, process.env.JWT_SECRET);
+    next();
+  } catch (err) {
+    res.status(401).json({ error: &quot;Invalid or expired token&quot; });
+  }
 }
-// Authorization (403)
-function isAdmin(req, res, next) {
-  if (req.user.role !== &quot;admin&quot;) return res.status(403).send(&quot;Forbidden&quot;);
-  next();
-}</code></pre>
+
+// 2. Authorization Middleware (WHAT role allowed? -> 403 if denied)
+function authorizeRole(role) {
+  return (req, res, next) =&gt; {
+    if (req.user.role !== role) return res.status(403).json({ error: &quot;Forbidden&quot; });
+    next();
+  };
+}
+app.delete(&quot;/api/marks/:id&quot;, authenticate, authorizeRole(&quot;faculty&quot;), deleteMarks);</code></pre>
 <p><strong>Conclusion:</strong> Combining hashed passwords (<code>bcrypt</code>), signed JWTs, and role-based middleware protects backend APIs against unauthorized access and privilege escalation.</p>
 
 
+<div class="tier-cuts-wrap"><div class="box-title">W26 Mark-Tier Cuts (Trim Downward from 7M)</div><details class="tier-cut" data-tier="3"><summary>If asked for 3 Marks (W26 Cut)</summary><div class="tier-cut-body">Define <strong>Authentication (401)</strong> vs <strong>Authorization (403)</strong> and give one real college portal example.</div></details><details class="tier-cut" data-tier="4"><summary>If asked for 4 Marks (W26 Cut)</summary><div class="tier-cut-body">Provide the 6-row <strong>Authentication vs Authorization</strong> table plus Session vs JWT summary.</div></details><details class="tier-cut" data-tier="5"><summary>If asked for 5 Marks (W26 Cut)</summary><div class="tier-cut-body">Include the comparison table, explain JWT structure (<code>Header.Payload.Signature</code>), and write the Express AuthN/AuthZ middleware.</div></details></div>
 <div class="keywords-section"><span class="keywords-label">Keywords for Examiner:</span><span class="kw-chip">Authentication (AuthN)</span><span class="kw-chip">Authorization (AuthZ)</span><span class="kw-chip">JWT (JSON Web Token)</span><span class="kw-chip">Session &amp; Cookies</span><span class="kw-chip">RBAC</span><span class="kw-chip">401 Unauthorized</span><span class="kw-chip">403 Forbidden</span><span class="kw-chip">Password Hashing (bcrypt)</span></div>
       </div>
       <aside class="toc-rail" aria-label="On this question"></aside>
@@ -2736,37 +3063,70 @@ function isAdmin(req, res, next) {
     <li><strong>State array <code>[query]</code>:</strong> Runs on mount and re-runs whenever <code>query</code> changes.</li>
   </ul>
 </div>
+<figure class="fig"><svg class="sv" viewBox="0 0 700 155" role="img" aria-label="Figure: React useEffect Lifecycle, Conditional Branching, and Keyed List Rendering"><defs><marker id="ah-q028-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-line)"/></marker></defs>
+  <rect x="14" y="24" width="148" height="84" rx="6" fill="var(--svg-hi)" stroke="var(--svg-line)" stroke-width="1.6"/>
+  <text x="88" y="46" text-anchor="middle" font-size="11" font-weight="700" fill="var(--primary)">1. Component Mount</text>
+  <text x="88" y="66" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">Initial JSX Renders</text>
+  <text x="88" y="84" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">loading = true</text>
+  <line x1="162" y1="66" x2="190" y2="66" stroke="var(--svg-line)" stroke-width="1.6" marker-end="url(#ah-q028-1)"/>
+
+  <rect x="192" y="24" width="160" height="84" rx="6" fill="var(--svg-fill)" stroke="var(--editorial)" stroke-width="1.6"/>
+  <text x="272" y="46" text-anchor="middle" font-size="11" font-weight="700" fill="var(--editorial)">2. useEffect([deps])</text>
+  <text x="272" y="66" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">Runs async fetch()</text>
+  <text x="272" y="84" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">Returns cleanup fn</text>
+  <line x1="352" y1="66" x2="380" y2="66" stroke="var(--svg-line)" stroke-width="1.6" marker-end="url(#ah-q028-1)"/>
+
+  <rect x="382" y="24" width="150" height="84" rx="6" fill="var(--svg-hi)" stroke="var(--svg-line)" stroke-width="1.6"/>
+  <text x="457" y="46" text-anchor="middle" font-size="11" font-weight="700" fill="var(--primary)">3. setState Update</text>
+  <text x="457" y="66" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">Conditional ? : / &amp;&amp;</text>
+  <text x="457" y="84" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">Re-renders UI branch</text>
+  <line x1="532" y1="66" x2="560" y2="66" stroke="var(--svg-line)" stroke-width="1.6" marker-end="url(#ah-q028-1)"/>
+
+  <rect x="562" y="24" width="124" height="84" rx="6" fill="var(--svg-fill)" stroke="var(--success)" stroke-width="1.6"/>
+  <text x="624" y="46" text-anchor="middle" font-size="11" font-weight="700" fill="var(--success)">4. .map() + key</text>
+  <text x="624" y="66" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">&lt;li key={item.id}&gt;</text>
+  <text x="624" y="84" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">Fast VDOM diffing</text>
+  <text x="350" y="132" text-anchor="middle" font-size="10" fill="var(--text-mut)">Cleanup runs before the next effect execution and on component unmount to prevent memory leaks</text>
+</svg><figcaption class="figcap">Figure: React useEffect Execution Cycle, Conditional Branching &amp; Keyed List Rendering</figcaption></figure>
 <h4>Key Patterns for Full Marks</h4>
 <ul>
   <li><strong>Cleanup Return Function:</strong> Returning <code>() =&gt; clearInterval(id)</code> inside <code>useEffect</code> prevents memory leaks on unmount.</li>
   <li><strong>Conditional Rendering:</strong> Use ternary (<code>cond ? A : B</code>) for two branches and logical AND (<code>isAdmin &amp;&amp; &lt;Btn /&gt;</code>) for optional UI.</li>
   <li><strong>Why <code>key</code> Is Mandatory in <code>map()</code>:</strong> A stable unique <code>key=&#123;item.id&#125;</code> lets React's Virtual DOM track inserted, updated, or deleted list rows accurately.</li>
 </ul>
-<div class="code-box-lbl">NoticeBoard.jsx — useEffect, Conditional &amp; List Rendering</div><pre class="code"><code>import { useEffect, useState } from &quot;react&quot;;
+<div class="code-box-lbl">NoticeBoard.jsx — useEffect Cleanup, Conditional &amp; Keyed List Rendering</div><pre class="code"><code>import { useEffect, useState } from &quot;react&quot;;
 
-export default function Notices({ loggedIn }) {
-  const [items, setItems] = useState([]);
+export default function NoticeBoard({ loggedIn }) {
+  const [notices, setNotices] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() =&gt; {
-    setItems([&quot;Viva Monday&quot;, &quot;Submit Project&quot;]);
-  }, []); // Runs once on mount
+    let active = true;
+    fetch(&quot;/api/notices&quot;)
+      .then((res) =&gt; res.json())
+      .then((data) =&gt; { if (active) { setNotices(data); setLoading(false); } });
+    return () =&gt; { active = false; }; // Cleanup prevents state update after unmount
+  }, []); // Empty array [] = run once on mount
 
+  if (!loggedIn) return &lt;p&gt;Please login to view notices.&lt;/p&gt;;
   return (
-    &lt;div&gt;
-      {loggedIn ? &lt;h3&gt;Notices&lt;/h3&gt; : &lt;p&gt;Please Login&lt;/p&gt;}
-      &lt;ul&gt;{items.map((x, i) =&gt; &lt;li key={i}&gt;{x}&lt;/li&gt;)}&lt;/ul&gt;
-    &lt;/div&gt;
+    &lt;section&gt;
+      &lt;h3&gt;Department Notices&lt;/h3&gt;
+      {loading &amp;&amp; &lt;p&gt;Loading notices...&lt;/p&gt;}
+      &lt;ul&gt;{notices.map((n) =&gt; &lt;li key={n.id}&gt;{n.title}&lt;/li&gt;)}&lt;/ul&gt;
+    &lt;/section&gt;
   );
 }</code></pre>
 <p><strong>Conclusion:</strong> Mastering <code>useEffect</code> dependencies, conditional branches, and keyed list mapping covers the core dynamic rendering patterns of every React app.</p>
 
 
+<div class="tier-cuts-wrap"><div class="box-title">W26 Mark-Tier Cuts (Trim Downward from 7M)</div><details class="tier-cut" data-tier="3"><summary>If asked for 3 Marks (W26 Cut)</summary><div class="tier-cut-body">Explain the 3 <code>useEffect</code> dependency modes (omitted, <code>[]</code>, <code>[dep]</code>) and why <code>key</code> is required in <code>.map()</code>.</div></details><details class="tier-cut" data-tier="4"><summary>If asked for 4 Marks (W26 Cut)</summary><div class="tier-cut-body">Explain React <strong>Conditional Rendering</strong> (ternary <code>? :</code> vs logical <code>&amp;&amp;</code>) and <code>useEffect</code> cleanup.</div></details><details class="tier-cut" data-tier="5"><summary>If asked for 5 Marks (W26 Cut)</summary><div class="tier-cut-body">Draw the <code>useEffect</code> lifecycle SVG and write the complete <code>NoticeBoard.jsx</code> component with loading state and keyed list.</div></details></div>
 <div class="keywords-section"><span class="keywords-label">Keywords for Examiner:</span><span class="kw-chip">useEffect Hook</span><span class="kw-chip">Side Effects</span><span class="kw-chip">Dependency Array</span><span class="kw-chip">Cleanup Function</span><span class="kw-chip">Conditional Rendering</span><span class="kw-chip">Ternary &amp; Logical &amp;&amp;</span><span class="kw-chip">Array.map()</span><span class="kw-chip">Unique key Prop</span></div>
       </div>
       <aside class="toc-rail" aria-label="On this question"></aside>
     </div>
   </div>
-</article><article class="question-card card-short" data-qid="q029-bootstrap-basics-grid-features" data-marks="4" data-priority="MEDIUM" data-unit="U2" data-pair="" data-new="1">
+</article><article class="question-card" data-qid="q029-bootstrap-basics-grid-features" data-marks="7" data-priority="MEDIUM" data-unit="U2" data-pair="" data-new="1">
   <div class="q-header">
     <div class="q-header-top">
       <span class="q-kicker">Q29 · T11 · U2 · CO-2 (Bloom-R)</span>
@@ -2775,7 +3135,7 @@ export default function Notices({ loggedIn }) {
       </div>
     </div>
     <h1 class="question-title">Explain Bootstrap, Its Core Features, and the 12-Column Responsive Grid System with an Example</h1>
-    <div class="q-meta-row"><span class="badge badge-medium" role="status">MEDIUM</span><span class="stars" aria-label="Probability 2 of 3">★★</span><span class="co-chip">U2 · CO-2</span><span class="marks-chip">4M</span><span class="new-chip">NEW</span></div>
+    <div class="q-meta-row"><span class="badge badge-medium" role="status">MEDIUM</span><span class="stars" aria-label="Probability 2 of 3">★★</span><span class="co-chip">U2 · CO-2</span><span class="marks-chip">7M</span><span class="new-chip">NEW</span></div>
     <div class="q-appearances">Signals: New Syllabus (CO-2 verbatim) · AIT M1-U2-Q6</div>
   </div>
   <div class="tab-bar" data-qid="q029-bootstrap-basics-grid-features">
@@ -2787,6 +3147,31 @@ export default function Notices({ loggedIn }) {
 
 <p><strong>Bootstrap</strong> is an open-source mobile-first frontend CSS framework providing a 12-column responsive grid, utility classes, and pre-styled UI components.</p>
 <div class="simple-box"><strong>In simple words:</strong> Drop prebuilt Bootstrap classes like <code>col-md-6</code> and <code>btn-primary</code> to build responsive pages without hand-coding CSS.</div>
+<div class="intuition-box">
+  <div class="box-title">Quick Example: Reading <code>col-12 col-md-6 col-lg-4</code></div>
+  <ul>
+    <li>On phones (&lt;768px), each card takes all <strong>12 columns</strong> (stacks vertically).</li>
+    <li>On tablets (<code>md</code>) it shows 2 cards per row (6+6); on laptops (<code>lg</code>) it shows 3 cards per row (4+4+4).</li>
+  </ul>
+</div>
+<figure class="fig"><svg class="sv" viewBox="0 0 700 145" role="img" aria-label="Figure: Bootstrap 5 12-Column Responsive Grid System"><defs><marker id="ah-q029-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-line)"/></marker></defs>
+  <rect x="20" y="16" width="660" height="30" rx="4" fill="var(--svg-fill)" stroke="var(--svg-stroke)"/>
+  <text x="350" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text-pri)">.container &gt; .row (12 Equal Columns Total)</text>
+
+  <rect x="20" y="54" width="212" height="44" rx="4" fill="var(--svg-hi)" stroke="var(--svg-line)" stroke-width="1.5"/>
+  <text x="126" y="74" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--primary)">.col-12 .col-md-4</text>
+  <text x="126" y="90" text-anchor="middle" font-size="9" fill="var(--text-sec)">4 cols on md+ · 12 on mobile</text>
+
+  <rect x="244" y="54" width="212" height="44" rx="4" fill="var(--svg-hi)" stroke="var(--svg-line)" stroke-width="1.5"/>
+  <text x="350" y="74" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--primary)">.col-12 .col-md-4</text>
+  <text x="350" y="90" text-anchor="middle" font-size="9" fill="var(--text-sec)">4 cols on md+ · 12 on mobile</text>
+
+  <rect x="468" y="54" width="212" height="44" rx="4" fill="var(--svg-hi)" stroke="var(--svg-line)" stroke-width="1.5"/>
+  <text x="574" y="74" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--primary)">.col-12 .col-md-4</text>
+  <text x="574" y="90" text-anchor="middle" font-size="9" fill="var(--text-sec)">4 cols on md+ · 12 on mobile</text>
+
+  <text x="350" y="122" text-anchor="middle" font-size="10" fill="var(--text-mut)">Breakpoints: sm (≥576px) · md (≥768px) · lg (≥992px) · xl (≥1200px) · xxl (≥1400px)</text>
+</svg><figcaption class="figcap">Figure: Bootstrap 5 Mobile-First 12-Column Grid Scaling from 1 Column (Mobile) to 3 Columns (Desktop)</figcaption></figure>
 <h4>Key Features &amp; 12-Column Grid System</h4>
 <ul>
   <li><strong>12-Column Flexbox Grid:</strong> Every <code>.row</code> divides width into 12 columns using <code>.col-sm-*</code>, <code>.col-md-*</code>, <code>.col-lg-*</code>, and <code>.col-xl-*</code>.</li>
@@ -2794,15 +3179,27 @@ export default function Notices({ loggedIn }) {
   <li><strong>Prebuilt Components:</strong> Ready-to-use responsive navbars, cards, modals, alerts, carousels, and styled forms.</li>
   <li><strong>Utility Classes &amp; Cross-Browser Support:</strong> Rapid spacing (<code>p-3</code>, <code>my-4</code>), colors, and consistent rendering across Chrome, Firefox, and Safari.</li>
 </ul>
-<div class="code-box-lbl">Bootstrap 5 Responsive 12-Column Card Grid</div><pre class="code"><code>&lt;div class=&quot;container&quot;&gt;
-  &lt;div class=&quot;row&quot;&gt;
-    &lt;div class=&quot;col-12 col-md-4&quot;&gt;Box 1&lt;/div&gt;
-    &lt;div class=&quot;col-12 col-md-4&quot;&gt;Box 2&lt;/div&gt;
-    &lt;div class=&quot;col-12 col-md-4&quot;&gt;Box 3&lt;/div&gt;
+<div class="code-box-lbl">Bootstrap 5 Complete Responsive Page (CDN + Navbar + 12-Col Grid Cards)</div><pre class="code"><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;link href=&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;nav class=&quot;navbar navbar-dark bg-dark px-3&quot;&gt;&lt;a class=&quot;navbar-brand&quot; href=&quot;#&quot;&gt;GTU Portal&lt;/a&gt;&lt;/nav&gt;
+  &lt;div class=&quot;container my-4&quot;&gt;
+    &lt;div class=&quot;row g-3&quot;&gt;
+      &lt;div class=&quot;col-12 col-md-6 col-lg-4&quot;&gt;&lt;div class=&quot;card p-3&quot;&gt;Card 1 &lt;button class=&quot;btn btn-primary mt-2&quot;&gt;Open&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;col-12 col-md-6 col-lg-4&quot;&gt;&lt;div class=&quot;card p-3&quot;&gt;Card 2 &lt;button class=&quot;btn btn-success mt-2&quot;&gt;Open&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;col-12 col-md-12 col-lg-4&quot;&gt;&lt;div class=&quot;card p-3&quot;&gt;Card 3 &lt;button class=&quot;btn btn-outline-dark mt-2&quot;&gt;Open&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;/div&gt;
   &lt;/div&gt;
-&lt;/div&gt;</code></pre>
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p><strong>Conclusion:</strong> Bootstrap's 12-column Flexbox grid and utility classes cut CSS boilerplate while guaranteeing consistent mobile-first responsiveness.</p>
 
 
+<div class="tier-cuts-wrap"><div class="box-title">W26 Mark-Tier Cuts (Trim Downward from 7M)</div><details class="tier-cut" data-tier="3"><summary>If asked for 3 Marks (W26 Cut)</summary><div class="tier-cut-body">Define <strong>Bootstrap</strong>, state 3 features (mobile-first, 12-col grid, prebuilt components), and list the 5 breakpoint prefixes.</div></details><details class="tier-cut" data-tier="4"><summary>If asked for 4 Marks (W26 Cut)</summary><div class="tier-cut-body">Explain how <code>col-12 col-md-4</code> adapts from phones to desktops and write the 7-line <code>.container &gt; .row</code> grid snippet.</div></details><details class="tier-cut" data-tier="5"><summary>If asked for 5 Marks (W26 Cut)</summary><div class="tier-cut-body">Draw Fig 12-column grid, explain features + utilities, and write the complete Bootstrap 5 HTML page with CDN, navbar, and 3 responsive cards.</div></details></div>
 <div class="keywords-section"><span class="keywords-label">Keywords for Examiner:</span><span class="kw-chip">Bootstrap Framework</span><span class="kw-chip">Mobile-First</span><span class="kw-chip">12-Column Grid</span><span class="kw-chip">Breakpoints (sm/md/lg/xl)</span><span class="kw-chip">Utility Classes</span><span class="kw-chip">Prebuilt Components</span></div>
       </div>
       <aside class="toc-rail" aria-label="On this question"></aside>
@@ -2878,6 +3275,7 @@ export default function Notices({ loggedIn }) {
 <p><strong>Conclusion:</strong> Cloud service and deployment models let teams deploy scalable web applications globally without purchasing physical data-center hardware.</p>
 
 
+<div class="tier-cuts-wrap"><div class="box-title">W26 Mark-Tier Cuts (Trim Downward from 7M)</div><details class="tier-cut" data-tier="3"><summary>If asked for 3 Marks (W26 Cut)</summary><div class="tier-cut-body">Define <strong>Cloud Computing</strong> and list its 5 essential NIST characteristics (on-demand, pooled, elastic, metered, network).</div></details><details class="tier-cut" data-tier="4"><summary>If asked for 4 Marks (W26 Cut)</summary><div class="tier-cut-body">Differentiate <strong>IaaS vs PaaS vs SaaS</strong> across control level, examples, and ideal users.</div></details><details class="tier-cut" data-tier="5"><summary>If asked for 5 Marks (W26 Cut)</summary><div class="tier-cut-body">Draw the Cloud Architecture layers SVG, explain Public/Private/Hybrid deployment models, and provide the IaaS vs PaaS vs SaaS table.</div></details></div>
 <div class="keywords-section"><span class="keywords-label">Keywords for Examiner:</span><span class="kw-chip">Cloud Computing</span><span class="kw-chip">IaaS / PaaS / SaaS</span><span class="kw-chip">Public / Private / Hybrid / Community</span><span class="kw-chip">On-Demand Self-Service</span><span class="kw-chip">Rapid Elasticity</span><span class="kw-chip">Resource Pooling</span><span class="kw-chip">Measured Service</span></div>
       </div>
       <aside class="toc-rail" aria-label="On this question"></aside>
@@ -2911,6 +3309,20 @@ export default function Notices({ loggedIn }) {
     <li>Invisible <strong>reCAPTCHA v3</strong> on checkout/signup verifies a secret backend token to block fake bot orders.</li>
   </ul>
 </div>
+<figure class="fig"><svg class="sv" viewBox="0 0 700 155" role="img" aria-label="Figure: SEO Discovery Pipeline and CAPTCHA Bot Verification Gate"><defs><marker id="ah-q031-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-line)"/></marker></defs>
+  <rect x="14" y="18" width="320" height="106" rx="6" fill="var(--svg-hi)" stroke="var(--svg-line)" stroke-width="1.6"/>
+  <text x="174" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="var(--primary)">SEO Discovery &amp; Ranking Funnel</text>
+  <text x="174" y="58" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">1. Technical: robots.txt + sitemap.xml + HTTPS + Speed</text>
+  <text x="174" y="78" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">2. On-Page: &lt;title&gt;, &lt;meta&gt;, &lt;h1&gt;, alt text, URL slugs</text>
+  <text x="174" y="98" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">3. Off-Page: Authoritative Backlinks → Higher Search Rank</text>
+
+  <rect x="358" y="18" width="328" height="106" rx="6" fill="var(--svg-fill)" stroke="var(--editorial)" stroke-width="1.6"/>
+  <text x="522" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="var(--editorial)">CAPTCHA Human Verification Gate</text>
+  <text x="522" y="58" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">1. User submits form + widget generates token</text>
+  <text x="522" y="78" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">2. Backend verifies token with secret key</text>
+  <text x="522" y="98" text-anchor="middle" font-size="9.5" fill="var(--success)">Human (score ≥ 0.5) → Allow | Bot → Block (403)</text>
+  <text x="350" y="142" text-anchor="middle" font-size="10" fill="var(--text-mut)">SEO drives organic traffic in; CAPTCHA protects signup, login, and checkout endpoints from bots</text>
+</svg><figcaption class="figcap">Figure: Three-Pillar SEO Ranking Funnel (Left) &amp; Backend CAPTCHA Verification Gate (Right)</figcaption></figure>
 <h4>Part 1 — Three Pillars of Search Engine Optimization (QB35 Q41 &amp; Q47)</h4>
 <ul>
   <li><strong>On-Page SEO:</strong> Optimizing inside pages — target keywords in <code>&lt;title&gt;</code>, <code>&lt;h1&gt;</code>, meta description, clean URL slugs, image <code>alt</code> text, and internal links.</li>
@@ -2924,9 +3336,25 @@ export default function Notices({ loggedIn }) {
   <li><strong>Types:</strong> Distorted Text CAPTCHA, Image-Selection (traffic lights), Checkbox ("I'm not a robot"), Audio CAPTCHA (accessibility), and Invisible Behavior-Based (reCAPTCHA v3 / Cloudflare Turnstile).</li>
   <li><strong>Uses &amp; Limits:</strong> Blocks spam, credential stuffing, and fake registrations, though visual puzzles can add friction for users with accessibility needs.</li>
 </ul>
+<div class="code-box-lbl">On-Page / Technical SEO Meta Tags &amp; Backend CAPTCHA Token Check</div><pre class="code"><code>&lt;!-- 1. SEO Head Tags (index.html) --&gt;
+&lt;head&gt;
+  &lt;title&gt;GTU Sem 5 Study Hub | Free WAD Notes&lt;/title&gt;
+  &lt;meta name=&quot;description&quot; content=&quot;WAD exam answers, React, Node.js, and diagrams.&quot;&gt;
+  &lt;link rel=&quot;canonical&quot; href=&quot;https://example.com/wad&quot;&gt;
+&lt;/head&gt;
+
+// 2. Express Backend CAPTCHA Verification
+app.post(&quot;/signup&quot;, async (req, res) =&gt; {
+  const token = req.body[&quot;g-recaptcha-response&quot;];
+  const verify = await fetch(`https://www.google.com/recaptcha/api/siteverify?secret=${SECRET}&amp;response=${token}`, { method: &quot;POST&quot; });
+  const result = await verify.json();
+  if (!result.success) return res.status(403).send(&quot;Bot detected&quot;);
+  res.status(201).send(&quot;Human verified &amp; registered&quot;);
+});</code></pre>
 <p><strong>Conclusion:</strong> Combining ethical Technical/On-Page SEO with low-friction invisible CAPTCHA maximizes both organic discoverability and form security.</p>
 
 
+<div class="tier-cuts-wrap"><div class="box-title">W26 Mark-Tier Cuts (Trim Downward from 7M)</div><details class="tier-cut" data-tier="3"><summary>If asked for 3 Marks (W26 Cut)</summary><div class="tier-cut-body">Define <strong>SEO</strong> and <strong>CAPTCHA</strong> (with full form) and contrast On-Page vs Off-Page SEO.</div></details><details class="tier-cut" data-tier="4"><summary>If asked for 4 Marks (W26 Cut)</summary><div class="tier-cut-body">Explain all 3 SEO types (On-Page, Off-Page, Technical) with 2 techniques each and name 4 CAPTCHA types.</div></details><details class="tier-cut" data-tier="5"><summary>If asked for 5 Marks (W26 Cut)</summary><div class="tier-cut-body">Draw the SEO + CAPTCHA SVG, cover all 3 SEO pillars + CAPTCHA types/limits, and write the SEO <code>&lt;meta&gt;</code> + CAPTCHA verify snippet.</div></details></div>
 <div class="keywords-section"><span class="keywords-label">Keywords for Examiner:</span><span class="kw-chip">SEO</span><span class="kw-chip">On-Page SEO</span><span class="kw-chip">Off-Page SEO (Backlinks)</span><span class="kw-chip">Technical SEO</span><span class="kw-chip">Sitemap &amp; robots.txt</span><span class="kw-chip">CAPTCHA</span><span class="kw-chip">reCAPTCHA v3 / Turnstile</span><span class="kw-chip">Bot Protection</span></div>
       </div>
       <aside class="toc-rail" aria-label="On this question"></aside>
@@ -2962,9 +3390,19 @@ export default function Notices({ loggedIn }) {
 </div>
 <h4>Comparison: Static vs Dynamic Websites (QB35 Q4)</h4>
 <p class="scroll-hint">← Scroll table →</p><div class="tbl-wrap"><table><thead><tr><th>Feature</th><th>Static Websites</th><th>Dynamic Websites</th></tr></thead><tbody><tr><td>Architecture</td><td>Pre-built HTML, CSS, JS files</td><td>Backend server plus active database</td></tr><tr><td>Content Updates</td><td>Manual code edit and redeploy</td><td>Real-time updates via CMS/database</td></tr><tr><td>Loading Speed</td><td>Ultra-fast via global CDN caching</td><td>Slower due to server query processing</td></tr><tr><td>Security Surface</td><td>Minimal; no DB or server runtime</td><td>Higher; requires auth and patches</td></tr><tr><td>Hosting Cost</td><td>Free or very low (Vercel/Netlify)</td><td>Higher server and database costs</td></tr><tr><td>Examples</td><td>Personal portfolio, documentation</td><td>Online banking, e-commerce, Instagram</td></tr></tbody></table></div>
+<div class="code-box-lbl">Static HTML Page vs Dynamic Express Server Rendering</div><pre class="code"><code>&lt;!-- Static Website (about.html — identical for every user) --&gt;
+&lt;h1&gt;AIT Computer Engineering&lt;/h1&gt;
+&lt;p&gt;Established 2004 · Ahmedabad&lt;/p&gt;
+
+// Dynamic Website (Express + Database — personalized per user)
+app.get(&quot;/dashboard/:id&quot;, async (req, res) =&gt; {
+  const student = await Student.findById(req.params.id);
+  res.send(`&lt;h1&gt;Welcome, ${student.name}&lt;/h1&gt;&lt;p&gt;SPI: ${student.spi}&lt;/p&gt;`);
+});</code></pre>
 <p><strong>Conclusion:</strong> Static sites win on raw speed, cost, and minimal security risk, while dynamic web apps are indispensable whenever user accounts and live database state are required.</p>
 
 
+<div class="tier-cuts-wrap"><div class="box-title">W26 Mark-Tier Cuts (Trim Downward from 7M)</div><details class="tier-cut" data-tier="3"><summary>If asked for 3 Marks (W26 Cut)</summary><div class="tier-cut-body">Define <strong>Static</strong> vs <strong>Dynamic Websites</strong> with 1 example and 3 key differences (content, speed, cost).</div></details><details class="tier-cut" data-tier="4"><summary>If asked for 4 Marks (W26 Cut)</summary><div class="tier-cut-body">Present all 6 rows of the <strong>Static vs Dynamic Websites</strong> table with real deployment examples.</div></details><details class="tier-cut" data-tier="5"><summary>If asked for 5 Marks (W26 Cut)</summary><div class="tier-cut-body">Include the 6-row table, Static vs Dynamic code contrast, and explain when to choose each architecture.</div></details></div>
 <div class="keywords-section"><span class="keywords-label">Keywords for Examiner:</span><span class="kw-chip">Static Website</span><span class="kw-chip">Dynamic Website</span><span class="kw-chip">CDN Caching</span><span class="kw-chip">Server-Side Rendering</span><span class="kw-chip">Database Integration</span><span class="kw-chip">Attack Surface</span><span class="kw-chip">Hosting Cost</span></div>
       </div>
       <aside class="toc-rail" aria-label="On this question"></aside>
@@ -2998,6 +3436,31 @@ export default function Notices({ loggedIn }) {
     <li><strong>Security &amp; APIs:</strong> HTTPS/TLS encryption + OTP Multi-Factor Authentication verify identity before backend APIs commit atomic ledger updates.</li>
   </ul>
 </div>
+<figure class="fig"><svg class="sv" viewBox="0 0 700 155" role="img" aria-label="Figure: Secure Online Banking Web Transaction Architecture"><defs><marker id="ah-q033-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-line)"/></marker></defs>
+  <rect x="14" y="24" width="144" height="84" rx="6" fill="var(--svg-hi)" stroke="var(--svg-line)" stroke-width="1.6"/>
+  <text x="86" y="46" text-anchor="middle" font-size="11" font-weight="700" fill="var(--primary)">1. Client Portal</text>
+  <text x="86" y="66" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">Responsive Web / App</text>
+  <text x="86" y="84" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">IFSC &amp; Amount Validation</text>
+  <line x1="158" y1="66" x2="186" y2="66" stroke="var(--svg-line)" stroke-width="1.6" marker-end="url(#ah-q033-1)"/>
+
+  <rect x="188" y="24" width="156" height="84" rx="6" fill="var(--svg-fill)" stroke="var(--editorial)" stroke-width="1.6"/>
+  <text x="266" y="46" text-anchor="middle" font-size="11" font-weight="700" fill="var(--editorial)">2. TLS + MFA Gate</text>
+  <text x="266" y="66" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">HTTPS Encryption</text>
+  <text x="266" y="84" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">OTP / Biometric + Captcha</text>
+  <line x1="344" y1="66" x2="372" y2="66" stroke="var(--svg-line)" stroke-width="1.6" marker-end="url(#ah-q033-1)"/>
+
+  <rect x="374" y="24" width="154" height="84" rx="6" fill="var(--svg-hi)" stroke="var(--svg-line)" stroke-width="1.6"/>
+  <text x="451" y="46" text-anchor="middle" font-size="11" font-weight="700" fill="var(--primary)">3. Payment API</text>
+  <text x="451" y="66" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">UPI / NEFT / IMPS Gateway</text>
+  <text x="451" y="84" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">Fraud Anomaly Scoring</text>
+  <line x1="528" y1="66" x2="556" y2="66" stroke="var(--svg-line)" stroke-width="1.6" marker-end="url(#ah-q033-1)"/>
+
+  <rect x="558" y="24" width="128" height="84" rx="6" fill="var(--svg-fill)" stroke="var(--success)" stroke-width="1.6"/>
+  <text x="622" y="46" text-anchor="middle" font-size="11" font-weight="700" fill="var(--success)">4. Core Ledger</text>
+  <text x="622" y="66" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">Atomic ACID Debit/Credit</text>
+  <text x="622" y="84" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">Real-Time SMS Alert</text>
+  <text x="350" y="132" text-anchor="middle" font-size="10" fill="var(--text-mut)">Atomic ACID transactions guarantee either both debit and credit succeed or neither is applied</text>
+</svg><figcaption class="figcap">Figure: End-to-End Online Banking Web Architecture (TLS, MFA, Open Banking APIs &amp; Atomic Ledger)</figcaption></figure>
 <h4>6 Key Roles of Web Technologies in Banking &amp; Finance (QB35 Q5)</h4>
 <ul>
   <li><strong>24/7 Accessibility &amp; Convenience:</strong> Balance checks, bill payments, and fund transfers (UPI/IMPS/NEFT) from anywhere without visiting branches.</li>
@@ -3007,9 +3470,12 @@ export default function Notices({ loggedIn }) {
   <li><strong>Operational Cost Reduction:</strong> Digital self-service lowers physical branch infrastructure and manual paperwork costs.</li>
   <li><strong>Global Market Reach &amp; Open Banking APIs:</strong> Integrates payment gateways, stock trading platforms, and fintech apps across borders seamlessly.</li>
 </ul>
+<h4>Core FinTech Web Mechanisms &amp; Security Controls</h4>
+<p class="scroll-hint">← Scroll table →</p><div class="tbl-wrap"><table><thead><tr><th>Banking Mechanism</th><th>Web Technology Used</th><th>Business &amp; Customer Impact</th></tr></thead><tbody><tr><td>Encrypted Data Transit</td><td>HTTPS with SSL/TLS</td><td>Blocks eavesdropping on credentials and balances</td></tr><tr><td>Multi-Factor Auth (MFA)</td><td>OTP, TOTP, WebAuthn biometrics</td><td>Prevents unauthorized account takeover</td></tr><tr><td>Instant Fund Transfer</td><td>REST Payment APIs (UPI/IMPS)</td><td>Enables 24/7 real-time settlement</td></tr><tr><td>Consistent Balances</td><td>ACID Database Transactions</td><td>Prevents double-spend or partial transfer</td></tr><tr><td>Automated Fraud Guard</td><td>Rate limiting &amp; anomaly rules</td><td>Flags suspicious logins and card activity</td></tr></tbody></table></div>
 <p><strong>Conclusion:</strong> Secure, responsive web platforms and APIs form the backbone of modern cashless economies and resilient digital financial ecosystems.</p>
 
 
+<div class="tier-cuts-wrap"><div class="box-title">W26 Mark-Tier Cuts (Trim Downward from 7M)</div><details class="tier-cut" data-tier="3"><summary>If asked for 3 Marks (W26 Cut)</summary><div class="tier-cut-body">State 4 key roles of Web Technologies in Banking &amp; Finance (24/7 access, real-time UPI/NEFT, TLS/MFA security, cost savings).</div></details><details class="tier-cut" data-tier="4"><summary>If asked for 4 Marks (W26 Cut)</summary><div class="tier-cut-body">Explain how HTTPS/TLS, MFA/OTP, Payment APIs, and ACID transactions protect an online fund transfer.</div></details><details class="tier-cut" data-tier="5"><summary>If asked for 5 Marks (W26 Cut)</summary><div class="tier-cut-body">Draw the Secure Banking Transaction SVG, explain all 6 roles, and summarize the FinTech security controls table.</div></details></div>
 <div class="keywords-section"><span class="keywords-label">Keywords for Examiner:</span><span class="kw-chip">Digital Banking</span><span class="kw-chip">Real-Time Transactions</span><span class="kw-chip">SSL/TLS Encryption</span><span class="kw-chip">Multi-Factor Authentication (MFA)</span><span class="kw-chip">Payment APIs (UPI/NEFT)</span><span class="kw-chip">Fraud Detection</span><span class="kw-chip">24/7 Accessibility</span></div>
       </div>
       <aside class="toc-rail" aria-label="On this question"></aside>
@@ -3156,8 +3622,303 @@ export default function Notices({ loggedIn }) {
   <div class="comp-inner"><p class="scroll-hint">← Scroll table →</p><div class="tbl-wrap"><table><thead><tr><th>Feature</th><th>Props (Properties)</th><th>State (useState)</th></tr></thead><tbody><tr><td>Ownership</td><td>Passed from parent to child</td><td>Owned and managed inside component</td></tr><tr><td>Mutability</td><td>Read-only immutable inside child</td><td>Mutable via setter like setCount</td></tr><tr><td>Re-render Trigger</td><td>Re-renders when parent updates prop</td><td>Re-renders when setter updates state</td></tr><tr><td>Data Flow</td><td>Top-down unidirectional parent input</td><td>Local internal component memory</td></tr><tr><td>Usage Syntax</td><td>Function parameter ({ name })</td><td>const [val, setVal] = useState()</td></tr><tr><td>Default Role</td><td>Configure reusable child components</td><td>Track interactive changing UI data</td></tr><tr><td>Example</td><td>&lt;Student name=&quot;Jay&quot; /&gt;</td><td>Counter value, form input text</td></tr></tbody></table></div></div>
   <p class="comp-tradeoff"><strong>Exam Trade-off:</strong> Use Props to pass read-only configuration downward; use State for data that changes over user interaction.</p>
 </article>
+          <article class="card comp-card" data-comp-search="c7 loose equality (==) vs strict equality (===) t17 u3 · co-3 feature loose equality (==) strict equality (===) type conversion performs automatic type coercion no type coercion performed checks value yes, after converting operand types yes, exact value match required checks data type no; ignores differing operand types yes; types must match identically example: 5 vs &amp;#x27;5&amp;#x27; 5 == &amp;#x27;5&amp;#x27; evaluates to true 5 === &amp;#x27;5&amp;#x27; evaluates to false example: 0 vs false 0 == false evaluates to true 0 === false evaluates to false best practice avoid; causes subtle type bugs recommended default in modern js">
+  <div class="comp-card-head">
+    <div>
+      <span class="q-kicker">C7 · U3 · CO-3</span>
+      <h3 class="comp-title">Loose Equality (==) vs Strict Equality (===)</h3>
+    </div>
+    <button type="button" class="nav-btn interactive" onclick="jumpFromHub('q017-js-fundamentals-operators-popups')">Open Q17 →</button>
+  </div>
+  <div class="comp-inner"><p class="scroll-hint">← Scroll table →</p><div class="tbl-wrap"><table><thead><tr><th>Feature</th><th>Loose Equality (==)</th><th>Strict Equality (===)</th></tr></thead><tbody><tr><td>Type Conversion</td><td>Performs automatic type coercion</td><td>No type coercion performed</td></tr><tr><td>Checks Value</td><td>Yes, after converting operand types</td><td>Yes, exact value match required</td></tr><tr><td>Checks Data Type</td><td>No; ignores differing operand types</td><td>Yes; types must match identically</td></tr><tr><td>Example: 5 vs &#x27;5&#x27;</td><td>5 == &#x27;5&#x27; evaluates to true</td><td>5 === &#x27;5&#x27; evaluates to false</td></tr><tr><td>Example: 0 vs false</td><td>0 == false evaluates to true</td><td>0 === false evaluates to false</td></tr><tr><td>Best Practice</td><td>Avoid; causes subtle type bugs</td><td>Recommended default in modern JS</td></tr></tbody></table></div></div>
+  <p class="comp-tradeoff"><strong>Exam Trade-off:</strong> Always prefer === to prevent silent JavaScript type-coercion bugs.</p>
+</article>
+          <article class="card comp-card" data-comp-search="c8 css flexbox vs css grid t20 u2 · co-2 feature css flexbox css grid dimension one-dimensional (row or column) two-dimensional (rows and columns) layout focus content-driven item spacing grid-first page structure main property display: flex display: grid alignment justify-content and align-items grid-template-columns and gap overlap support requires negative margin or absolute direct grid-row and grid-column placement when to use navbars, button rows, card alignment full page layouts and dashboards">
+  <div class="comp-card-head">
+    <div>
+      <span class="q-kicker">C8 · U2 · CO-2</span>
+      <h3 class="comp-title">CSS Flexbox vs CSS Grid</h3>
+    </div>
+    <button type="button" class="nav-btn interactive" onclick="jumpFromHub('q020-css-box-model-positioning-flexbo')">Open Q20 →</button>
+  </div>
+  <div class="comp-inner"><p class="scroll-hint">← Scroll table →</p><div class="tbl-wrap"><table><thead><tr><th>Feature</th><th>CSS Flexbox</th><th>CSS Grid</th></tr></thead><tbody><tr><td>Dimension</td><td>One-dimensional (row or column)</td><td>Two-dimensional (rows and columns)</td></tr><tr><td>Layout Focus</td><td>Content-driven item spacing</td><td>Grid-first page structure</td></tr><tr><td>Main Property</td><td>display: flex</td><td>display: grid</td></tr><tr><td>Alignment</td><td>justify-content and align-items</td><td>grid-template-columns and gap</td></tr><tr><td>Overlap Support</td><td>Requires negative margin or absolute</td><td>Direct grid-row and grid-column placement</td></tr><tr><td>When to Use</td><td>Navbars, button rows, card alignment</td><td>Full page layouts and dashboards</td></tr></tbody></table></div></div>
+  <p class="comp-tradeoff"><strong>Exam Trade-off:</strong> Use Flexbox for 1D rows/columns and CSS Grid for 2D page layouts.</p>
+</article>
+          <article class="card comp-card" data-comp-search="c9 http query parameters vs request body t22 u4 · co-3 feature query parameters request body location appended to url after &amp;#x27;?&amp;#x27; carried inside http message payload common methods primarily http get requests http post, put, patch requests primary purpose filtering, sorting, search, pagination creating or updating structured records visibility visible in url and server logs hidden from url; encrypted in https data format flat key=value pairs (&amp;amp; separated) nested json, xml, or multipart files api example get /students?branch=ce&amp;amp;sem=5 post /students {&amp;quot;name&amp;quot;:&amp;quot;jay&amp;quot;}">
+  <div class="comp-card-head">
+    <div>
+      <span class="q-kicker">C9 · U4 · CO-3</span>
+      <h3 class="comp-title">HTTP Query Parameters vs Request Body</h3>
+    </div>
+    <button type="button" class="nav-btn interactive" onclick="jumpFromHub('q022-http-status-codes-query-params-b')">Open Q22 →</button>
+  </div>
+  <div class="comp-inner"><p class="scroll-hint">← Scroll table →</p><div class="tbl-wrap"><table><thead><tr><th>Feature</th><th>Query Parameters</th><th>Request Body</th></tr></thead><tbody><tr><td>Location</td><td>Appended to URL after &#x27;?&#x27;</td><td>Carried inside HTTP message payload</td></tr><tr><td>Common Methods</td><td>Primarily HTTP GET requests</td><td>HTTP POST, PUT, PATCH requests</td></tr><tr><td>Primary Purpose</td><td>Filtering, sorting, search, pagination</td><td>Creating or updating structured records</td></tr><tr><td>Visibility</td><td>Visible in URL and server logs</td><td>Hidden from URL; encrypted in HTTPS</td></tr><tr><td>Data Format</td><td>Flat key=value pairs (&amp; separated)</td><td>Nested JSON, XML, or multipart files</td></tr><tr><td>API Example</td><td>GET /students?branch=CE&amp;sem=5</td><td>POST /students {&quot;name&quot;:&quot;Jay&quot;}</td></tr></tbody></table></div></div>
+  <p class="comp-tradeoff"><strong>Exam Trade-off:</strong> Use Query Params for GET filters/pagination and Request Body for POST/PUT payloads.</p>
+</article>
+          <article class="card comp-card" data-comp-search="c10 authentication (authn) vs authorization (authz) t27 u5 · co-4 feature authentication (authn) authorization (authz) core question verifies who the user is verifies what user can access execution order always happens first at login happens after successful authentication common methods passwords, otp, jwt, oauth login role-based access control (rbac) failure http code 401 unauthorized (invalid login) 403 forbidden (insufficient role) user visibility visible login form or prompt enforced silently by server middleware college example student logs in with enrollment id only faculty can edit exam marks">
+  <div class="comp-card-head">
+    <div>
+      <span class="q-kicker">C10 · U5 · CO-4</span>
+      <h3 class="comp-title">Authentication (AuthN) vs Authorization (AuthZ)</h3>
+    </div>
+    <button type="button" class="nav-btn interactive" onclick="jumpFromHub('q027-authentication-vs-authorization')">Open Q27 →</button>
+  </div>
+  <div class="comp-inner"><p class="scroll-hint">← Scroll table →</p><div class="tbl-wrap"><table><thead><tr><th>Feature</th><th>Authentication (AuthN)</th><th>Authorization (AuthZ)</th></tr></thead><tbody><tr><td>Core Question</td><td>Verifies WHO the user is</td><td>Verifies WHAT user can access</td></tr><tr><td>Execution Order</td><td>Always happens first at login</td><td>Happens after successful authentication</td></tr><tr><td>Common Methods</td><td>Passwords, OTP, JWT, OAuth login</td><td>Role-Based Access Control (RBAC)</td></tr><tr><td>Failure HTTP Code</td><td>401 Unauthorized (invalid login)</td><td>403 Forbidden (insufficient role)</td></tr><tr><td>User Visibility</td><td>Visible login form or prompt</td><td>Enforced silently by server middleware</td></tr><tr><td>College Example</td><td>Student logs in with enrollment ID</td><td>Only faculty can edit exam marks</td></tr></tbody></table></div></div>
+  <p class="comp-tradeoff"><strong>Exam Trade-off:</strong> Authentication verifies WHO you are (401); Authorization verifies WHAT you can access (403).</p>
+</article>
+          <article class="card comp-card" data-comp-search="c11 fetch api vs axios library t15 u6 · co-5 feature fetch api axios library installation built natively into modern browsers external npm package (npm i axios) json parsing requires manual await response.json() auto-parses json in response.data http error handling only rejects on network failures auto-rejects on 4xx/5xx status codes request timeout needs manual abortcontroller setup built-in timeout configuration option interceptors not natively supported out-of-box built-in request/response interceptors bundle size zero extra bundle weight adds small library footprint">
+  <div class="comp-card-head">
+    <div>
+      <span class="q-kicker">C11 · U6 · CO-5</span>
+      <h3 class="comp-title">Fetch API vs Axios Library</h3>
+    </div>
+    <button type="button" class="nav-btn interactive" onclick="jumpFromHub('q015-react-api-integration-fetch-axio')">Open Q15 →</button>
+  </div>
+  <div class="comp-inner"><p class="scroll-hint">← Scroll table →</p><div class="tbl-wrap"><table><thead><tr><th>Feature</th><th>Fetch API</th><th>Axios Library</th></tr></thead><tbody><tr><td>Installation</td><td>Built natively into modern browsers</td><td>External npm package (npm i axios)</td></tr><tr><td>JSON Parsing</td><td>Requires manual await response.json()</td><td>Auto-parses JSON in response.data</td></tr><tr><td>HTTP Error Handling</td><td>Only rejects on network failures</td><td>Auto-rejects on 4xx/5xx status codes</td></tr><tr><td>Request Timeout</td><td>Needs manual AbortController setup</td><td>Built-in timeout configuration option</td></tr><tr><td>Interceptors</td><td>Not natively supported out-of-box</td><td>Built-in request/response interceptors</td></tr><tr><td>Bundle Size</td><td>Zero extra bundle weight</td><td>Adds small library footprint</td></tr></tbody></table></div></div>
+  <p class="comp-tradeoff"><strong>Exam Trade-off:</strong> Use built-in Fetch for zero-dependency calls; use Axios for automatic JSON parsing and interceptors.</p>
+</article>
+          <article class="card comp-card" data-comp-search="c12 cloud service models: iaas vs paas vs saas t30 u7 · co-5 feature iaas (infrastructure) paas (platform) saas (software) what is rented virtual machines, storage, networks managed runtime and deploy platform ready-to-use browser software app user controls os, runtime, code, and data application code and data only user settings and data only setup effort high; manual os/server patching medium; push code, auto-scaled zero; open browser and use target audience system admins and devops teams full-stack software developers end-users and office teams flexibility maximum infrastructure customization moderate platform-bound flexibility low; fixed vendor features examples aws ec2, azure vms, gce google app engine, render, heroku google workspace, gmail, slack">
+  <div class="comp-card-head">
+    <div>
+      <span class="q-kicker">C12 · U7 · CO-5</span>
+      <h3 class="comp-title">Cloud Service Models: IaaS vs PaaS vs SaaS</h3>
+    </div>
+    <button type="button" class="nav-btn interactive" onclick="jumpFromHub('q030-cloud-computing-architecture-mod')">Open Q30 →</button>
+  </div>
+  <div class="comp-inner"><p class="scroll-hint">← Scroll table →</p><div class="tbl-wrap"><table><thead><tr><th>Feature</th><th>IaaS (Infrastructure)</th><th>PaaS (Platform)</th><th>SaaS (Software)</th></tr></thead><tbody><tr><td>What Is Rented</td><td>Virtual machines, storage, networks</td><td>Managed runtime and deploy platform</td><td>Ready-to-use browser software app</td></tr><tr><td>User Controls</td><td>OS, runtime, code, and data</td><td>Application code and data only</td><td>User settings and data only</td></tr><tr><td>Setup Effort</td><td>High; manual OS/server patching</td><td>Medium; push code, auto-scaled</td><td>Zero; open browser and use</td></tr><tr><td>Target Audience</td><td>System admins and DevOps teams</td><td>Full-stack software developers</td><td>End-users and office teams</td></tr><tr><td>Flexibility</td><td>Maximum infrastructure customization</td><td>Moderate platform-bound flexibility</td><td>Low; fixed vendor features</td></tr><tr><td>Examples</td><td>AWS EC2, Azure VMs, GCE</td><td>Google App Engine, Render, Heroku</td><td>Google Workspace, Gmail, Slack</td></tr></tbody></table></div></div>
+  <p class="comp-tradeoff"><strong>Exam Trade-off:</strong> IaaS gives raw VMs, PaaS speeds web deployment (Vercel/Render), SaaS delivers turnkey apps.</p>
+</article>
+          <article class="card comp-card" data-comp-search="c13 static vs dynamic websites t32 u1 · co-1 feature static websites dynamic websites architecture pre-built html, css, js files backend server plus active database content updates manual code edit and redeploy real-time updates via cms/database loading speed ultra-fast via global cdn caching slower due to server query processing security surface minimal; no db or server runtime higher; requires auth and patches hosting cost free or very low (vercel/netlify) higher server and database costs examples personal portfolio, documentation online banking, e-commerce, instagram">
+  <div class="comp-card-head">
+    <div>
+      <span class="q-kicker">C13 · U1 · CO-1</span>
+      <h3 class="comp-title">Static vs Dynamic Websites</h3>
+    </div>
+    <button type="button" class="nav-btn interactive" onclick="jumpFromHub('q032-static-vs-dynamic-websites')">Open Q32 →</button>
+  </div>
+  <div class="comp-inner"><p class="scroll-hint">← Scroll table →</p><div class="tbl-wrap"><table><thead><tr><th>Feature</th><th>Static Websites</th><th>Dynamic Websites</th></tr></thead><tbody><tr><td>Architecture</td><td>Pre-built HTML, CSS, JS files</td><td>Backend server plus active database</td></tr><tr><td>Content Updates</td><td>Manual code edit and redeploy</td><td>Real-time updates via CMS/database</td></tr><tr><td>Loading Speed</td><td>Ultra-fast via global CDN caching</td><td>Slower due to server query processing</td></tr><tr><td>Security Surface</td><td>Minimal; no DB or server runtime</td><td>Higher; requires auth and patches</td></tr><tr><td>Hosting Cost</td><td>Free or very low (Vercel/Netlify)</td><td>Higher server and database costs</td></tr><tr><td>Examples</td><td>Personal portfolio, documentation</td><td>Online banking, e-commerce, Instagram</td></tr></tbody></table></div></div>
+  <p class="comp-tradeoff"><strong>Exam Trade-off:</strong> Pick Static for speed and zero backend cost; pick Dynamic when accounts and live DB state are required.</p>
+</article>
+          <article class="card comp-card" data-comp-search="c14 json vs xml data formats t34 u4 · co-3 feature json (javascript object notation) xml (extensible markup language) syntax style lightweight key-value pairs { } verbose opening/closing tags &amp;lt; &amp;gt; data types supports strings, numbers, arrays, booleans treats all values as text strings payload size compact; faster network transfer larger; extra tag overhead js parsing native json.parse() and stringify() requires domparser or xml library comments support no native comment syntax supports &amp;lt;!-- comments --&amp;gt; natively primary use modern rest apis and configs soap services, rss, android layouts">
+  <div class="comp-card-head">
+    <div>
+      <span class="q-kicker">C14 · U4 · CO-3</span>
+      <h3 class="comp-title">JSON vs XML Data Formats</h3>
+    </div>
+    <button type="button" class="nav-btn interactive" onclick="jumpFromHub('q034-json-and-xml-overview')">Open Q34 →</button>
+  </div>
+  <div class="comp-inner"><p class="scroll-hint">← Scroll table →</p><div class="tbl-wrap"><table><thead><tr><th>Feature</th><th>JSON (JavaScript Object Notation)</th><th>XML (eXtensible Markup Language)</th></tr></thead><tbody><tr><td>Syntax Style</td><td>Lightweight key-value pairs { }</td><td>Verbose opening/closing tags &lt; &gt;</td></tr><tr><td>Data Types</td><td>Supports strings, numbers, arrays, booleans</td><td>Treats all values as text strings</td></tr><tr><td>Payload Size</td><td>Compact; faster network transfer</td><td>Larger; extra tag overhead</td></tr><tr><td>JS Parsing</td><td>Native JSON.parse() and stringify()</td><td>Requires DOMParser or XML library</td></tr><tr><td>Comments Support</td><td>No native comment syntax</td><td>Supports &lt;!-- comments --&gt; natively</td></tr><tr><td>Primary Use</td><td>Modern REST APIs and configs</td><td>SOAP services, RSS, Android layouts</td></tr></tbody></table></div></div>
+  <p class="comp-tradeoff"><strong>Exam Trade-off:</strong> Default to JSON for lightweight REST APIs; use XML where strict XSD schemas or SOAP contracts are required.</p>
+</article>
+          <article class="card comp-card" data-comp-search="c15 evolution of web: web 1.0 vs web 2.0 vs web 3.0 t35 u1 · co-1 feature web 1.0 (static) web 2.0 (social) web 3.0 (semantic/decentralized) era 1990s to early 2000s mid-2000s to 2010s 2010s to present interaction mode read-only static information read-write user-generated content read-write-own decentralized apps core tech basic html, http, urls js, css, ajax, rest, cloud blockchain, ai, smart contracts content creator site owners and publishers only billions of everyday users users + ai agents + daos data control static files on web servers centralized big-tech platforms user-owned cryptographic wallets examples early yahoo directories, static sites youtube, instagram, wikipedia ethereum dapps, ipfs, defi">
+  <div class="comp-card-head">
+    <div>
+      <span class="q-kicker">C15 · U1 · CO-1</span>
+      <h3 class="comp-title">Evolution of Web: Web 1.0 vs Web 2.0 vs Web 3.0</h3>
+    </div>
+    <button type="button" class="nav-btn interactive" onclick="jumpFromHub('q035-evolution-of-websites-web1-web2')">Open Q35 →</button>
+  </div>
+  <div class="comp-inner"><p class="scroll-hint">← Scroll table →</p><div class="tbl-wrap"><table><thead><tr><th>Feature</th><th>Web 1.0 (Static)</th><th>Web 2.0 (Social)</th><th>Web 3.0 (Semantic/Decentralized)</th></tr></thead><tbody><tr><td>Era</td><td>1990s to early 2000s</td><td>Mid-2000s to 2010s</td><td>2010s to present</td></tr><tr><td>Interaction Mode</td><td>Read-only static information</td><td>Read-write user-generated content</td><td>Read-write-own decentralized apps</td></tr><tr><td>Core Tech</td><td>Basic HTML, HTTP, URLs</td><td>JS, CSS, AJAX, REST, Cloud</td><td>Blockchain, AI, Smart Contracts</td></tr><tr><td>Content Creator</td><td>Site owners and publishers only</td><td>Billions of everyday users</td><td>Users + AI agents + DAOs</td></tr><tr><td>Data Control</td><td>Static files on web servers</td><td>Centralized big-tech platforms</td><td>User-owned cryptographic wallets</td></tr><tr><td>Examples</td><td>Early Yahoo directories, static sites</td><td>YouTube, Instagram, Wikipedia</td><td>Ethereum dApps, IPFS, DeFi</td></tr></tbody></table></div></div>
+  <p class="comp-tradeoff"><strong>Exam Trade-off:</strong> Web 1.0 delivered static read-only pages, Web 2.0 enabled interactive social apps, Web 3.0 targets decentralized semantics.</p>
+</article>
         </div>
       </section>
+      <section id="practice-mode" class="view-panel hub-panel" aria-label="Practice and Code Tracing Lab">
+        <div class="hub-header">
+          <button type="button" class="nav-btn hub-back-btn interactive" onclick="closeAllPanels('questions')">← Back to Questions</button>
+          <div class="pm-nav-grp">
+            <button type="button" class="nav-btn interactive" id="pm-prev-btn" onclick="stepDrill(-1)">← Prev Drill</button>
+            <span class="mono" id="pm-counter">Drill 1 / 8</span>
+            <button type="button" class="nav-btn interactive" id="pm-next-btn" onclick="stepDrill(1)">Next Drill →</button>
+          </div>
+        </div>
+        
+        <article class="card pm-slide active" data-drill-idx="0">
+          <div class="q-header">
+            <span class="q-kicker">Unit 3 · CO-3 · Output Tracing (PDS-Style Trap)</span>
+            <h2 class="question-title">Drill 1 — JS Loose (==) vs Strict (===) & typeof Output Trace</h2>
+          </div>
+          <div class="practice-panel" data-qid="wad-drill-1">
+            <div class="formula-strip"><strong>Rules &amp; Concepts to Recall First</strong><ul><li><code>===</code> compares BOTH value and data type (no implicit coercion).</li><li><code>==</code> coerces operands before comparing (<code>null == undefined</code> is <code>true</code>).</li><li><code>typeof null === "object"</code> (classic JS quirk) &amp; <code>NaN === NaN</code> is <code>false</code>.</li></ul></div>
+            <div class="given-box"><strong>Given Code / Task</strong><ul><li>Predict the console output of the 5 JavaScript statements below:</li></ul></div>
+            <pre class="code"><code>console.log(&quot;5&quot; == 5, &quot;5&quot; === 5);
+console.log(null == undefined, null === undefined);
+console.log(typeof null, typeof []);
+console.log(true + false, &quot;5&quot; - 2, &quot;5&quot; + 2);
+console.log(NaN === NaN, Number.isNaN(NaN));</code></pre>
+            <div class="step step-block hidden" data-step="0"><div class="step-head">Step 1 — Loose vs Strict Equality &amp; null/undefined</div><ul><li><code>"5" == 5</code> → <code>true</code> (string <code>"5"</code> coerced to number <code>5</code>); <code>"5" === 5</code> → <code>false</code> (string vs number).</li><li><code>null == undefined</code> → <code>true</code> (spec rule); <code>null === undefined</code> → <code>false</code> (different types).</li></ul></div><div class="step step-block hidden" data-step="1"><div class="step-head">Step 2 — typeof Quirks &amp; Operator Coercion</div><ul><li><code>typeof null</code> → <code>"object"</code>; <code>typeof []</code> → <code>"object"</code> (use <code>Array.isArray([])</code>).</li><li><code>true + false</code> → <code>1 + 0 = 1</code>; <code>"5" - 2</code> → <code>3</code> (numeric <code>-</code>); <code>"5" + 2</code> → <code>"52"</code> (string concatenation).</li><li><code>NaN === NaN</code> → <code>false</code>; <code>Number.isNaN(NaN)</code> → <code>true</code>.</li></ul></div>
+            <div class="final-answer result-box hidden"><strong>Verified Output / Answer</strong><ul><li>Line 1: <code>true false</code></li><li>Line 2: <code>true false</code></li><li>Line 3: <code>object object</code></li><li>Line 4: <code>1 3 "52"</code></li><li>Line 5: <code>false true</code></li></ul></div>
+            <div class="pm-actions">
+              <button type="button" class="reveal-btn interactive" data-next="0" data-qid="wad-drill-1" onclick="revealNextStep(this.dataset.qid, parseInt(this.dataset.next, 10))">Reveal Step 1</button>
+              <button type="button" class="try-again-btn interactive hidden" data-qid="wad-drill-1" onclick="resetPractice(this.dataset.qid)">Try Again (Reset Steps)</button>
+            </div>
+          </div>
+        </article>
+        <article class="card pm-slide" data-drill-idx="1">
+          <div class="q-header">
+            <span class="q-kicker">Unit 3 · CO-3 · Output Tracing</span>
+            <h2 class="question-title">Drill 2 — JS var vs let Scope, Hoisting &amp; Loop Closure Trace</h2>
+          </div>
+          <div class="practice-panel" data-qid="wad-drill-2">
+            <div class="formula-strip"><strong>Rules &amp; Concepts to Recall First</strong><ul><li><code>var</code> is function-scoped and hoisted initialized to <code>undefined</code>.</li><li><code>let</code> / <code>const</code> are block-scoped and stay in the Temporal Dead Zone (TDZ) until declared.</li><li>A <code>for (let i...)</code> loop creates a fresh binding per iteration; <code>var i</code> shares one binding.</li></ul></div>
+            <div class="given-box"><strong>Given Code / Task</strong><ul><li>Predict the exact output (including any error) of both snippets:</li></ul></div>
+            <pre class="code"><code>console.log(a);
+var a = 10;
+for (var i = 0; i &lt; 3; i++) {
+  setTimeout(() =&gt; console.log(&quot;var:&quot;, i), 0);
+}
+for (let j = 0; j &lt; 3; j++) {
+  setTimeout(() =&gt; console.log(&quot;let:&quot;, j), 0);
+}</code></pre>
+            <div class="step step-block hidden" data-step="0"><div class="step-head">Step 1 — Hoisting Check (Synchronous First)</div><ul><li><code>console.log(a)</code> runs before <code>var a = 10</code> → prints <code>undefined</code> (not <code>ReferenceError</code>; <code>let a</code> would throw TDZ error).</li></ul></div><div class="step step-block hidden" data-step="1"><div class="step-head">Step 2 — Timer Callbacks After Loop Finishes</div><ul><li>First loop finishes with shared <code>i = 3</code> → all three <code>setTimeout</code> callbacks print <code>var: 3</code>.</li><li>Second loop gives each iteration its own block-scoped <code>j</code> → prints <code>let: 0</code>, <code>let: 1</code>, <code>let: 2</code>.</li></ul></div>
+            <div class="final-answer result-box hidden"><strong>Verified Output / Answer</strong><ul><li>Sync line: <code>undefined</code></li><li>First loop timers: <code>var: 3</code> (three times)</li><li>Second loop timers: <code>let: 0</code>, <code>let: 1</code>, <code>let: 2</code></li></ul></div>
+            <div class="pm-actions">
+              <button type="button" class="reveal-btn interactive" data-next="0" data-qid="wad-drill-2" onclick="revealNextStep(this.dataset.qid, parseInt(this.dataset.next, 10))">Reveal Step 1</button>
+              <button type="button" class="try-again-btn interactive hidden" data-qid="wad-drill-2" onclick="resetPractice(this.dataset.qid)">Try Again (Reset Steps)</button>
+            </div>
+          </div>
+        </article>
+        <article class="card pm-slide" data-drill-idx="2">
+          <div class="q-header">
+            <span class="q-kicker">Unit 3 · CO-3 · Microtask vs Macrotask Trace</span>
+            <h2 class="question-title">Drill 3 — Async JS Event Loop Order (Sync vs Promise vs setTimeout)</h2>
+          </div>
+          <div class="practice-panel" data-qid="wad-drill-3">
+            <div class="formula-strip"><strong>Rules &amp; Concepts to Recall First</strong><ul><li>Execution priority: <strong>1. Call Stack (Sync)</strong> → <strong>2. Microtask Queue (<code>Promise.then</code> / <code>await</code>)</strong> → <strong>3. Macrotask Queue (<code>setTimeout</code>)</strong>.</li><li>Even <code>setTimeout(fn, 0)</code> waits until ALL synchronous code and ALL microtasks drain.</li></ul></div>
+            <div class="given-box"><strong>Given Code / Task</strong><ul><li>Determine the exact order in which A, B, C, D, E print:</li></ul></div>
+            <pre class="code"><code>console.log(&quot;A&quot;);
+setTimeout(() =&gt; console.log(&quot;B&quot;), 0);
+Promise.resolve().then(() =&gt; console.log(&quot;C&quot;));
+async function run() {
+  console.log(&quot;D&quot;);
+  await Promise.resolve();
+  console.log(&quot;E&quot;);
+}
+run();</code></pre>
+            <div class="step step-block hidden" data-step="0"><div class="step-head">Step 1 — Synchronous Call Stack</div><ul><li><code>console.log("A")</code> executes immediately → prints <strong>A</strong>.</li><li><code>setTimeout</code> queues <code>B</code> in Macrotask Queue; <code>Promise.then</code> queues <code>C</code> in Microtask Queue.</li><li><code>run()</code> starts synchronously → prints <strong>D</strong>, hits <code>await</code>, and queues <code>E</code> in Microtask Queue.</li></ul></div><div class="step step-block hidden" data-step="1"><div class="step-head">Step 2 — Drain Microtasks Before Macrotasks</div><ul><li>Microtask queue drains in FIFO order → prints <strong>C</strong> then <strong>E</strong>.</li><li>Macrotask queue runs last → prints <strong>B</strong>.</li></ul></div>
+            <div class="final-answer result-box hidden"><strong>Verified Output / Answer</strong><ul><li>Exact Output Order: <code>A → D → C → E → B</code></li></ul></div>
+            <div class="pm-actions">
+              <button type="button" class="reveal-btn interactive" data-next="0" data-qid="wad-drill-3" onclick="revealNextStep(this.dataset.qid, parseInt(this.dataset.next, 10))">Reveal Step 1</button>
+              <button type="button" class="try-again-btn interactive hidden" data-qid="wad-drill-3" onclick="resetPractice(this.dataset.qid)">Try Again (Reset Steps)</button>
+            </div>
+          </div>
+        </article>
+        <article class="card pm-slide" data-drill-idx="3">
+          <div class="q-header">
+            <span class="q-kicker">Unit 3 · CO-3 · Practical JS Data Pipeline</span>
+            <h2 class="question-title">Drill 4 — Array .filter(), .map(), .reduce() &amp; Reference Copy Trace</h2>
+          </div>
+          <div class="practice-panel" data-qid="wad-drill-4">
+            <div class="formula-strip"><strong>Rules &amp; Concepts to Recall First</strong><ul><li><code>arr.filter(fn)</code> keeps elements returning truthy; <code>arr.map(fn)</code> transforms 1-to-1; <code>arr.reduce(fn, init)</code> accumulates.</li><li>Assignment <code>const b = a</code> copies the reference; spread <code>[...a]</code> creates a shallow copy.</li></ul></div>
+            <div class="given-box"><strong>Given Code / Task</strong><ul><li>Trace the final array values and total output:</li></ul></div>
+            <pre class="code"><code>const scores = [35, 60, 80];
+const alias = scores;
+alias.push(45);
+const passed = scores.filter(s =&gt; s &gt;= 40).map(s =&gt; s + 5);
+const total = passed.reduce((sum, x) =&gt; sum + x, 0);
+console.log(scores, passed, total);</code></pre>
+            <div class="step step-block hidden" data-step="0"><div class="step-head">Step 1 — Alias Reference Mutation</div><ul><li><code>alias</code> points to the same array as <code>scores</code> → <code>alias.push(45)</code> mutates <code>scores</code> to <code>[35, 60, 80, 45]</code>.</li></ul></div><div class="step step-block hidden" data-step="1"><div class="step-head">Step 2 — Filter → Map → Reduce Pipeline</div><ul><li><code>filter(s =&gt; s &gt;= 40)</code> keeps <code>[60, 80, 45]</code> (drops <code>35</code>).</li><li><code>map(s =&gt; s + 5)</code> produces <code>passed = [65, 85, 50]</code>.</li><li><code>reduce</code> sums <code>65 + 85 + 50 = 200</code>.</li></ul></div>
+            <div class="final-answer result-box hidden"><strong>Verified Output / Answer</strong><ul><li><code>scores</code> = <code>[35, 60, 80, 45]</code></li><li><code>passed</code> = <code>[65, 85, 50]</code></li><li><code>total</code> = <code>200</code></li></ul></div>
+            <div class="pm-actions">
+              <button type="button" class="reveal-btn interactive" data-next="0" data-qid="wad-drill-4" onclick="revealNextStep(this.dataset.qid, parseInt(this.dataset.next, 10))">Reveal Step 1</button>
+              <button type="button" class="try-again-btn interactive hidden" data-qid="wad-drill-4" onclick="resetPractice(this.dataset.qid)">Try Again (Reset Steps)</button>
+            </div>
+          </div>
+        </article>
+        <article class="card pm-slide" data-drill-idx="4">
+          <div class="q-header">
+            <span class="q-kicker">Unit 2 · CO-2 · Exam Coding Debug (S26 Q2c Pattern)</span>
+            <h2 class="question-title">Drill 5 — HTML Table rowspan + colspan Cell-Count Audit</h2>
+          </div>
+          <div class="practice-panel" data-qid="wad-drill-5">
+            <div class="formula-strip"><strong>Rules &amp; Concepts to Recall First</strong><ul><li>Total columns per logical row must stay constant across the entire <code>&lt;table&gt;</code>.</li><li>A cell with <code>rowspan="n"</code> consumes 1 column in its own row plus the next <code>n − 1</code> rows.</li></ul></div>
+            <div class="given-box"><strong>Given Code / Task</strong><ul><li>Find and fix the structural bug in this 3-column HTML student table:</li></ul></div>
+            <pre class="code"><code>&lt;table border=&quot;1&quot;&gt;
+  &lt;tr&gt;&lt;th&gt;Roll&lt;/th&gt;&lt;th&gt;Subject&lt;/th&gt;&lt;th&gt;Marks&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td rowspan=&quot;2&quot;&gt;101&lt;/td&gt;&lt;td&gt;WAD&lt;/td&gt;&lt;td&gt;64&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;101&lt;/td&gt;&lt;td&gt;MPI&lt;/td&gt;&lt;td&gt;61&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+            <div class="step step-block hidden" data-step="0"><div class="step-head">Step 1 — Count Logical Columns Row by Row</div><ul><li>Header row has 3 columns (<code>Roll</code>, <code>Subject</code>, <code>Marks</code>).</li><li>Row 2 uses <code>rowspan="2"</code> on <code>101</code>, so column 1 is occupied in both Row 2 and Row 3.</li><li>Row 3 mistakenly writes 3 <code>&lt;td&gt;</code> cells (<code>101</code>, <code>MPI</code>, <code>61</code>), overflowing to 4 columns!</li></ul></div><div class="step step-block hidden" data-step="1"><div class="step-head">Step 2 — Apply Fix</div><ul><li>Delete the duplicate <code>&lt;td&gt;101&lt;/td&gt;</code> from Row 3 so Row 3 contains only <code>&lt;td&gt;MPI&lt;/td&gt;&lt;td&gt;61&lt;/td&gt;</code>.</li></ul></div>
+            <div class="final-answer result-box hidden"><strong>Verified Output / Answer</strong><ul><li>Corrected Row 3: <code>&lt;tr&gt;&lt;td&gt;MPI&lt;/td&gt;&lt;td&gt;61&lt;/td&gt;&lt;/tr&gt;</code></li></ul></div>
+            <div class="pm-actions">
+              <button type="button" class="reveal-btn interactive" data-next="0" data-qid="wad-drill-5" onclick="revealNextStep(this.dataset.qid, parseInt(this.dataset.next, 10))">Reveal Step 1</button>
+              <button type="button" class="try-again-btn interactive hidden" data-qid="wad-drill-5" onclick="resetPractice(this.dataset.qid)">Try Again (Reset Steps)</button>
+            </div>
+          </div>
+        </article>
+        <article class="card pm-slide" data-drill-idx="5">
+          <div class="q-header">
+            <span class="q-kicker">Unit 4 &amp; 5 · CO-3/CO-4 · Backend Request Trace</span>
+            <h2 class="question-title">Drill 6 — Express.js Middleware next(), Params vs Query &amp; 401/403 Trace</h2>
+          </div>
+          <div class="practice-panel" data-qid="wad-drill-6">
+            <div class="formula-strip"><strong>Rules &amp; Concepts to Recall First</strong><ul><li><code>req.params</code> reads URL path variables (<code>/users/:id</code>); <code>req.query</code> reads <code>?key=val</code>; <code>req.body</code> needs <code>express.json()</code>.</li><li>Middleware must either call <code>next()</code> or send a response (otherwise the request hangs).</li></ul></div>
+            <div class="given-box"><strong>Given Code / Task</strong><ul><li>Trace the HTTP status code and JSON output for <code>GET /students/101?sem=5</code> with header <code>Authorization: Bearer ok</code> (where <code>role = "student"</code>):</li></ul></div>
+            <pre class="code"><code>app.use((req, res, next) =&gt; { req.user = { role: &quot;student&quot; }; next(); });
+function authAdmin(req, res, next) {
+  if (!req.headers.authorization) return res.status(401).json({ err: &quot;No token&quot; });
+  if (req.user.role !== &quot;admin&quot;) return res.status(403).json({ err: &quot;Admins only&quot; });
+  next();
+}
+app.get(&quot;/students/:id&quot;, authAdmin, (req, res) =&gt; {
+  res.status(200).json({ id: req.params.id, sem: req.query.sem });
+});</code></pre>
+            <div class="step step-block hidden" data-step="0"><div class="step-head">Step 1 — Global Middleware + Authentication Check</div><ul><li>Global middleware sets <code>req.user = { role: "student" }</code> and calls <code>next()</code>.</li><li><code>authAdmin</code> checks <code>req.headers.authorization</code> (present → passes <code>401</code> gate).</li></ul></div><div class="step step-block hidden" data-step="1"><div class="step-head">Step 2 — Role Authorization Gate (403) vs Route Handler</div><ul><li><code>req.user.role !== "admin"</code> is true (<code>"student" !== "admin"</code>) → returns <code>403 Forbidden</code> and stops before the route handler.</li><li>If role were <code>"admin"</code>, the route would return <code>200</code> with <code>{ id: "101", sem: "5" }</code>.</li></ul></div>
+            <div class="final-answer result-box hidden"><strong>Verified Output / Answer</strong><ul><li>With <code>role = "student"</code>: <strong>HTTP 403</strong> <code>{"err":"Admins only"}</code></li><li>With <code>role = "admin"</code>: <strong>HTTP 200</strong> <code>{"id":"101","sem":"5"}</code></li></ul></div>
+            <div class="pm-actions">
+              <button type="button" class="reveal-btn interactive" data-next="0" data-qid="wad-drill-6" onclick="revealNextStep(this.dataset.qid, parseInt(this.dataset.next, 10))">Reveal Step 1</button>
+              <button type="button" class="try-again-btn interactive hidden" data-qid="wad-drill-6" onclick="resetPractice(this.dataset.qid)">Try Again (Reset Steps)</button>
+            </div>
+          </div>
+        </article>
+        <article class="card pm-slide" data-drill-idx="6">
+          <div class="q-header">
+            <span class="q-kicker">Unit 6 · CO-5 · React Hooks Output Trace</span>
+            <h2 class="question-title">Drill 7 — React Functional setState Batching &amp; useEffect Dependency Trace</h2>
+          </div>
+          <div class="practice-panel" data-qid="wad-drill-7">
+            <div class="formula-strip"><strong>Rules &amp; Concepts to Recall First</strong><ul><li>Calling <code>setCount(count + 1)</code> twice in one click reads the same stale <code>count</code> snapshot (batches to +1).</li><li>Calling <code>setCount(prev =&gt; prev + 1)</code> queues functional updates (results in +2).</li></ul></div>
+            <div class="given-box"><strong>Given Code / Task</strong><ul><li>Initial state is <code>count = 0</code>. Trace what renders after clicking the button once, and how many times <code>useEffect</code> logs:</li></ul></div>
+            <pre class="code"><code>function Counter() {
+  const [count, setCount] = useState(0);
+  useEffect(() =&gt; { console.log(&quot;Effect:&quot;, count); }, [count]);
+  function handleClick() {
+    setCount(count + 1);
+    setCount(prev =&gt; prev + 1);
+  }
+  return &lt;button onClick={handleClick}&gt;{count}&lt;/button&gt;;
+}</code></pre>
+            <div class="step step-block hidden" data-step="0"><div class="step-head">Step 1 — Initial Mount Render</div><ul><li>Component mounts with <code>count = 0</code> → Effect runs once on mount and logs <code>Effect: 0</code>.</li></ul></div><div class="step step-block hidden" data-step="1"><div class="step-head">Step 2 — Click Handler State Queue</div><ul><li><code>setCount(count + 1)</code> queues value <code>0 + 1 = 1</code>.</li><li><code>setCount(prev =&gt; prev + 1)</code> receives <code>prev = 1</code> and returns <code>2</code>.</li><li>Component re-renders with <code>count = 2</code> → dependency <code>[count]</code> changed → logs <code>Effect: 2</code>.</li></ul></div>
+            <div class="final-answer result-box hidden"><strong>Verified Output / Answer</strong><ul><li>Button UI after 1 click: <strong>2</strong></li><li>Console log sequence: <code>Effect: 0</code> (mount) → <code>Effect: 2</code> (after click)</li></ul></div>
+            <div class="pm-actions">
+              <button type="button" class="reveal-btn interactive" data-next="0" data-qid="wad-drill-7" onclick="revealNextStep(this.dataset.qid, parseInt(this.dataset.next, 10))">Reveal Step 1</button>
+              <button type="button" class="try-again-btn interactive hidden" data-qid="wad-drill-7" onclick="resetPractice(this.dataset.qid)">Try Again (Reset Steps)</button>
+            </div>
+          </div>
+        </article>
+        <article class="card pm-slide" data-drill-idx="7">
+          <div class="q-header">
+            <span class="q-kicker">Unit 4 &amp; 5 · CO-3/CO-4 · Applied API Design</span>
+            <h2 class="question-title">Drill 8 — RESTful API &amp; Mongoose CRUD Status-Code Design</h2>
+          </div>
+          <div class="practice-panel" data-qid="wad-drill-8">
+            <div class="formula-strip"><strong>Rules &amp; Concepts to Recall First</strong><ul><li>Create → <code>POST /resource</code> (<code>201 Created</code> or <code>400 Bad Request</code> on missing field).</li><li>Read → <code>GET /resource/:id</code> (<code>200 OK</code> or <code>404 Not Found</code> if <code>null</code>).</li><li>Update → <code>PUT /resource/:id</code> (<code>200 OK</code> w/ <code>{ new: true }</code>) · Delete → <code>DELETE /resource/:id</code> (<code>200</code>/<code>204</code>).</li></ul></div>
+            <div class="given-box"><strong>Given Code / Task</strong><ul><li>Design the exact HTTP verb, endpoint, Mongoose method, and status code for all 4 operations on a <code>Book</code> model:</li></ul></div>
+            <pre class="code"><code>// Operations required:
+// 1. Add a new book (title required)
+// 2. Fetch a single book by MongoDB _id
+// 3. Update book price and return the updated document
+// 4. Delete a book by _id</code></pre>
+            <div class="step step-block hidden" data-step="0"><div class="step-head">Step 1 — Create (POST) &amp; Read (GET)</div><ul><li><strong>Create:</strong> <code>POST /api/books</code> → <code>await Book.create(req.body)</code> → <code>201</code> (<code>400</code> if validation fails).</li><li><strong>Read One:</strong> <code>GET /api/books/:id</code> → <code>await Book.findById(req.params.id)</code> → <code>200</code> (<code>404</code> if null).</li></ul></div><div class="step step-block hidden" data-step="1"><div class="step-head">Step 2 — Update (PUT) &amp; Delete (DELETE)</div><ul><li><strong>Update:</strong> <code>PUT /api/books/:id</code> → <code>await Book.findByIdAndUpdate(req.params.id, req.body, { new: true })</code> → <code>200</code>.</li><li><strong>Delete:</strong> <code>DELETE /api/books/:id</code> → <code>await Book.findByIdAndDelete(req.params.id)</code> → <code>200</code> / <code>204</code>.</li></ul></div>
+            <div class="final-answer result-box hidden"><strong>Verified Output / Answer</strong><ul><li>Create: <code>POST /api/books</code> (<code>Book.create</code> → <code>201</code>)</li><li>Read: <code>GET /api/books/:id</code> (<code>Book.findById</code> → <code>200 / 404</code>)</li><li>Update: <code>PUT /api/books/:id</code> (<code>findByIdAndUpdate(..., { new: true })</code> → <code>200</code>)</li><li>Delete: <code>DELETE /api/books/:id</code> (<code>findByIdAndDelete</code> → <code>200 / 204</code>)</li></ul></div>
+            <div class="pm-actions">
+              <button type="button" class="reveal-btn interactive" data-next="0" data-qid="wad-drill-8" onclick="revealNextStep(this.dataset.qid, parseInt(this.dataset.next, 10))">Reveal Step 1</button>
+              <button type="button" class="try-again-btn interactive hidden" data-qid="wad-drill-8" onclick="resetPractice(this.dataset.qid)">Try Again (Reset Steps)</button>
+            </div>
+          </div>
+        </article>
+      </section>
+
     </main>
   </div>
 </div>
@@ -3218,11 +3979,14 @@ function toggleSidebar() {
   document.body.style.overflow = isOpen ? '' : 'hidden';
 }
 
+let currentDrillIdx = 0;
+
 function closeAllPanels(nextPanel) {
   activePanel = nextPanel || 'questions';
   const views = {
     'questions': document.getElementById('main-question-view'),
-    'comparison-hub': document.getElementById('comparison-hub')
+    'comparison-hub': document.getElementById('comparison-hub'),
+    'practice-mode': document.getElementById('practice-mode')
   };
   Object.keys(views).forEach(function(k) {
     if (views[k]) views[k].classList.toggle('active', k === activePanel);
@@ -3234,6 +3998,69 @@ function openComparisonHub() {
   if (window.innerWidth < 1024 && document.getElementById('sidebar').classList.contains('open')) toggleSidebar();
   const mc = document.getElementById('main-content');
   if (mc) mc.scrollTop = 0;
+}
+
+function openPracticeMode(idx) {
+  closeAllPanels('practice-mode');
+  if (typeof idx === 'number') showDrill(idx);
+  else showDrill(currentDrillIdx);
+  if (window.innerWidth < 1024 && document.getElementById('sidebar').classList.contains('open')) toggleSidebar();
+  const mc = document.getElementById('main-content');
+  if (mc) mc.scrollTop = 0;
+}
+
+function showDrill(idx) {
+  const slides = document.querySelectorAll('#practice-mode .pm-slide');
+  if (!slides.length) return;
+  currentDrillIdx = Math.max(0, Math.min(slides.length - 1, idx));
+  slides.forEach(function(s, i) { s.classList.toggle('active', i === currentDrillIdx); });
+  const ctr = document.getElementById('pm-counter');
+  if (ctr) ctr.textContent = 'Drill ' + (currentDrillIdx + 1) + ' / ' + slides.length;
+  const pBtn = document.getElementById('pm-prev-btn');
+  const nBtn = document.getElementById('pm-next-btn');
+  if (pBtn) pBtn.disabled = currentDrillIdx <= 0;
+  if (nBtn) nBtn.disabled = currentDrillIdx >= slides.length - 1;
+}
+
+function stepDrill(delta) {
+  showDrill(currentDrillIdx + delta);
+}
+
+function revealNextStep(pqid, stepIdx) {
+  const panel = document.querySelector('.practice-panel[data-qid="' + pqid + '"]');
+  if (!panel) return;
+  const steps = panel.querySelectorAll('.step');
+  const btn = panel.querySelector('.reveal-btn');
+  const resetBtn = panel.querySelector('.try-again-btn');
+  if (stepIdx < steps.length) {
+    steps[stepIdx].classList.remove('hidden');
+    const next = stepIdx + 1;
+    if (btn) {
+      btn.dataset.next = String(next);
+      btn.textContent = next < steps.length ? ('Reveal Step ' + (next + 1)) : 'Reveal Final Output';
+    }
+  } else {
+    const ans = panel.querySelector('.final-answer');
+    if (ans) ans.classList.remove('hidden');
+    if (btn) btn.classList.add('hidden');
+    if (resetBtn) resetBtn.classList.remove('hidden');
+  }
+}
+
+function resetPractice(pqid) {
+  const panel = document.querySelector('.practice-panel[data-qid="' + pqid + '"]');
+  if (!panel) return;
+  panel.querySelectorAll('.step').forEach(function(s) { s.classList.add('hidden'); });
+  const ans = panel.querySelector('.final-answer');
+  if (ans) ans.classList.add('hidden');
+  const btn = panel.querySelector('.reveal-btn');
+  if (btn) {
+    btn.dataset.next = '0';
+    btn.textContent = 'Reveal Step 1';
+    btn.classList.remove('hidden');
+  }
+  const resetBtn = panel.querySelector('.try-again-btn');
+  if (resetBtn) resetBtn.classList.add('hidden');
 }
 
 function jumpFromHub(qid) {
@@ -3412,6 +4239,12 @@ document.addEventListener('keydown', function(e) {
   const tag = (e.target && e.target.tagName) || '';
   if (tag === 'INPUT' || tag === 'TEXTAREA') return;
   if (e.key === 'Escape' && document.body.classList.contains('focus-mode')) { toggleFocus(false); return; }
+  if (activePanel === 'practice-mode') {
+    if (e.code === 'ArrowRight') stepDrill(1);
+    else if (e.code === 'ArrowLeft') stepDrill(-1);
+    else if (e.key === 'Escape') closeAllPanels('questions');
+    return;
+  }
   if (activePanel !== 'questions') return;
   if (e.key === 'f' || e.key === 'F') { toggleFocus(); return; }
   if (e.code === 'ArrowRight') goToNextQuestion();
