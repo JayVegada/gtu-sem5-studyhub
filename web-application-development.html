@@ -1365,6 +1365,20 @@ body.focus-mode .tab-content { padding: 20px 20px 24px; }
 document.onkeyup = () =&gt; {
   document.body.style.backgroundColor = &quot;red&quot;;
 };</code></pre>
+<h4>Event Propagation: Bubbling, Capturing &amp; <code>stopPropagation()</code></h4>
+<ul>
+<li><strong>Capturing Phase (top → down):</strong> Fires parent listeners before child when 3rd arg is <code>true</code>.</li>
+<li><strong>Target Phase:</strong> Fires the listener attached to the exact clicked element.</li>
+<li><strong>Bubbling Phase (bottom → up, default):</strong> Fires child first, then bubbles up to ancestors.</li>
+<li><strong><code>e.stopPropagation()</code>:</strong> Stops the event from traveling to remaining ancestor listeners.</li>
+</ul>
+<div class="code-box-lbl">Event Bubbling vs Capturing Snippet</div><pre class="code"><code>parent.addEventListener(&quot;click&quot;, () =&gt; console.log(&quot;Parent (Capture)&quot;), true);
+child.addEventListener(&quot;click&quot;, (e) =&gt; {
+  console.log(&quot;Child (Target)&quot;);
+  e.stopPropagation(); // Stops bubbling up
+});
+parent.addEventListener(&quot;click&quot;, () =&gt; console.log(&quot;Parent (Bubble)&quot;));
+// Clicking child Output: Parent (Capture) -&gt; Child (Target)</code></pre>
 <p><strong>Conclusion:</strong> Using <code>addEventListener</code> keeps JavaScript cleanly separated from HTML and stops invalid form submissions before wasting server bandwidth.</p>
 
 <div class="tier-cuts-wrap"><div class="box-title">W26 Mark-Tier Cuts (Trim Downward from 7M)</div><details class="tier-cut" data-tier="3"><summary>If asked for 3 Marks (W26 Cut)</summary><div class="tier-cut-body">Define <strong>Event Handler</strong>, list 4 major events (<code>click</code>, <code>submit</code>, <code>keydown</code>, <code>change</code>), and show one <code>addEventListener</code> snippet.</div></details><details class="tier-cut" data-tier="4"><summary>If asked for 4 Marks (W26 Cut)</summary><div class="tier-cut-body">Write a standalone JS function validating a <strong>10-digit numeric mobile number</strong> using <code>/^[0-9]{10}$/</code> (S25 Q3b).</div></details><details class="tier-cut" data-tier="5"><summary>If asked for 5 Marks (W26 Cut)</summary><div class="tier-cut-body">Explain event categories (Mouse, Keyboard, Form, Window) and write the Student Registration Form Validation script below.</div></details></div>
@@ -1549,6 +1563,8 @@ p.then(res =&gt; console.log(res))
 </ul>
 <h4>Comparison: HTTP GET vs POST Methods</h4>
 <p class="scroll-hint">← Scroll table →</p><div class="tbl-wrap"><table><thead><tr><th>Feature</th><th>HTTP GET</th><th>HTTP POST</th></tr></thead><tbody><tr><td>Primary Purpose</td><td>Retrieve or read existing resources</td><td>Submit data to create resources</td></tr><tr><td>Data Location</td><td>Appended in URL query string</td><td>Sent inside HTTP request body</td></tr><tr><td>Visibility &amp; Security</td><td>Visible in URL and browser logs</td><td>Hidden from URL; safer over HTTPS</td></tr><tr><td>Data Size Limit</td><td>Restricted by URL length limits</td><td>Supports large JSON and file uploads</td></tr><tr><td>Idempotency</td><td>Idempotent; safe to repeat calls</td><td>Non-idempotent; repeats create duplicates</td></tr><tr><td>Caching &amp; Bookmarks</td><td>Cacheable and easily bookmarked</td><td>Not cached or bookmarkable directly</td></tr><tr><td>Typical Use Cases</td><td>Search filters, product listings</td><td>Login forms, registration, orders</td></tr></tbody></table></div><p><strong>Exam Trade-off:</strong> Use GET for read-only searches and filters; always use POST for sensitive credentials and state-changing writes.</p>
+<h4>Core HTTP Methods Overview (REST Reference)</h4>
+<p class="scroll-hint">← Scroll table →</p><div class="tbl-wrap"><table><thead><tr><th>Method</th><th>Purpose (CRUD)</th><th>Safe?</th><th>Idempotent?</th><th>Request Body</th></tr></thead><tbody><tr><td><code>GET</code></td><td>Read / fetch resource</td><td>Yes</td><td>Yes</td><td>No</td></tr><tr><td><code>POST</code></td><td>Create new resource</td><td>No</td><td>No</td><td>Yes</td></tr><tr><td><code>PUT</code></td><td>Replace full resource</td><td>No</td><td>Yes</td><td>Yes</td></tr><tr><td><code>PATCH</code></td><td>Partially update fields</td><td>No</td><td>Usually No</td><td>Yes</td></tr><tr><td><code>DELETE</code></td><td>Remove resource</td><td>No</td><td>Yes</td><td>Optional</td></tr><tr><td><code>HEAD</code></td><td>Fetch headers only (no body)</td><td>Yes</td><td>Yes</td><td>No</td></tr></tbody></table></div>
 <p><strong>Conclusion:</strong> Understanding HTTP message anatomy and GET/POST semantics is essential for building secure RESTful APIs and debugging status codes.</p>
 
 <div class="tier-cuts-wrap"><div class="box-title">W26 Mark-Tier Cuts (Trim Downward from 7M)</div><details class="tier-cut" data-tier="3"><summary>If asked for 3 Marks (W26 Cut)</summary><div class="tier-cut-body">Write the <strong>HTTP GET vs POST</strong> comparison table above and state the main purpose of POST (creating resources safely in the request body).</div></details><details class="tier-cut" data-tier="4"><summary>If asked for 4 Marks (W26 Cut)</summary><div class="tier-cut-body">Define <strong>HTTP</strong> (stateless application-layer protocol) and list the 4 parts of an HTTP Request and HTTP Response with a raw 4-line example.</div></details><details class="tier-cut" data-tier="5"><summary>If asked for 5 Marks (W26 Cut)</summary><div class="tier-cut-body">Draw the <strong>HTTP Request-Response Structure</strong> diagram above, explain its 4 components, and include the GET vs POST comparison.</div></details></div>
@@ -1633,6 +1649,19 @@ p.then(res =&gt; console.log(res))
   <li><strong>Event Queue &amp; Single-Threaded Event Loop:</strong> Accepts incoming requests and dispatches completed callbacks without thread-creation overhead.</li>
   <li><strong>Libuv &amp; Worker Thread Pool:</strong> C library handling asynchronous OS I/O and delegating blocking file/crypto tasks to background worker threads.</li>
 </ul>
+<h4>Event Loop Phases (Libuv Execution Order)</h4>
+<ul>
+<li><strong>Microtasks (run between phases):</strong> <code>process.nextTick()</code> runs first, then resolved <code>Promise</code> callbacks.</li>
+<li><strong>1. Timers:</strong> Executes expired <code>setTimeout()</code> and <code>setInterval()</code> callbacks.</li>
+<li><strong>2. Pending Callbacks:</strong> Runs deferred system-level I/O error callbacks (e.g., TCP errors).</li>
+<li><strong>3. Poll:</strong> Retrieves new I/O events and executes ready <code>fs</code>/network callbacks.</li>
+<li><strong>4. Check &amp; 5. Close:</strong> Runs <code>setImmediate()</code> callbacks, then cleanup handlers like <code>socket.on(&quot;close&quot;)</code>.</li>
+</ul>
+<div class="code-box-lbl">Event Loop Priority Trace (Exam Output Question)</div><pre class="code"><code>console.log(&quot;1. Sync&quot;);
+setTimeout(() =&gt; console.log(&quot;4. Timer&quot;), 0);
+Promise.resolve().then(() =&gt; console.log(&quot;3. Promise&quot;));
+process.nextTick(() =&gt; console.log(&quot;2. nextTick&quot;));
+// Output: 1. Sync -&gt; 2. nextTick -&gt; 3. Promise -&gt; 4. Timer</code></pre>
 <h4>Comparison: Node.js vs Traditional Server-Side Technologies</h4>
 <p class="scroll-hint">← Scroll table →</p><div class="tbl-wrap"><table><thead><tr><th>Feature</th><th>Node.js Runtime</th><th>Traditional Servers (PHP/Java/Apache)</th></tr></thead><tbody><tr><td>Language Stack</td><td>JavaScript across frontend and backend</td><td>Separate backend language (PHP/Java)</td></tr><tr><td>Concurrency Model</td><td>Single-threaded non-blocking event loop</td><td>Multi-threaded thread-per-request model</td></tr><tr><td>I/O Handling</td><td>Asynchronous Libuv I/O operations</td><td>Mostly synchronous blocking I/O</td></tr><tr><td>Memory Overhead</td><td>Low RAM under high concurrency</td><td>Higher RAM per active thread</td></tr><tr><td>Execution Engine</td><td>Google Chrome V8 JIT engine</td><td>JVM, Zend Engine, or interpreter</td></tr><tr><td>Real-Time Fit</td><td>Ideal for chat and live streams</td><td>Needs extra sockets or frameworks</td></tr><tr><td>Weakness</td><td>CPU-heavy tasks block event loop</td><td>Slower under massive idle connections</td></tr></tbody></table></div><p><strong>Exam Trade-off:</strong> Choose Node.js for I/O-heavy REST APIs and real-time apps; avoid pure Node threads for heavy CPU crunching.</p>
 <p><strong>Conclusion:</strong> Node.js excels at scalable REST APIs, real-time chat, and streaming backends where thousands of concurrent I/O connections must run efficiently.</p>
@@ -1727,6 +1756,16 @@ fs.writeFile(&quot;student.txt&quot;, &quot;Name: Jay\nRoll: 101\n&quot;, (err) 
     });
   });
 });</code></pre>
+<div class="code-box-lbl">Delete &amp; Rename (Completing fs File CRUD)</div><pre class="code"><code>const fs = require(&quot;fs&quot;);
+// Rename student.txt -&gt; info.txt, then delete it
+fs.rename(&quot;student.txt&quot;, &quot;info.txt&quot;, (err) =&gt; {
+  if (err) return console.error(err);
+  fs.unlink(&quot;info.txt&quot;, (err) =&gt; {
+    if (err) return console.error(err);
+    console.log(&quot;File renamed and deleted!&quot;);
+  });
+});
+// Output: File renamed and deleted!</code></pre>
 <p><strong>Conclusion:</strong> Node.js's modular system and built-in asynchronous <code>http</code>/<code>fs</code> modules let developers build clean, non-blocking servers with zero external boilerplate.</p>
 
 <div class="tier-cuts-wrap"><div class="box-title">W26 Mark-Tier Cuts (Trim Downward from 7M)</div><details class="tier-cut" data-tier="3"><summary>If asked for 3 Marks (W26 Cut)</summary><div class="tier-cut-body">Define a <strong>Node.js Module</strong> and name the 3 types: <strong>Core</strong> (<code>http</code>, <code>fs</code>), <strong>Local</strong> (custom files via <code>module.exports</code>), and <strong>Third-Party</strong> (installed via <code>npm</code> like <code>express</code>).</div></details><details class="tier-cut" data-tier="4"><summary>If asked for 4 Marks (W26 Cut)</summary><div class="tier-cut-body">Write the 8-line <code>http.createServer()</code> program listening on port 3000 and explain <code>req</code> and <code>res</code>.</div></details><details class="tier-cut" data-tier="5"><summary>If asked for 5 Marks (W26 Cut)</summary><div class="tier-cut-body">Explain the 3 module types and write the complete asynchronous <code>fs.writeFile()</code> + <code>fs.readFile()</code> student file program.</div></details></div>
@@ -2102,6 +2141,24 @@ export default function Students() {
 
   return &lt;ul&gt;{list.map(s =&gt; &lt;li key={s.id}&gt;{s.name}&lt;/li&gt;)}&lt;/ul&gt;;
 }</code></pre>
+<div class="code-box-lbl">Axios GET &amp; POST Snippet (Auto-JSON + Error Handling)</div><pre class="code"><code>import axios from &quot;axios&quot;;
+const API = &quot;http://localhost:5000/api/students&quot;;
+
+// GET — auto-parses JSON into res.data
+async function loadStudents() {
+  try {
+    const res = await axios.get(API);
+    console.log(res.data); // [{ id: 1, name: &quot;Jay&quot; }]
+  } catch (err) {
+    console.error(err.response?.status, err.message); // Auto-catches 4xx/5xx
+  }
+}
+
+// POST — sends JSON body (Content-Type set automatically)
+async function addStudent() {
+  const res = await axios.post(API, { name: &quot;Riya&quot;, branch: &quot;CE&quot; });
+  console.log(res.status, res.data); // 201 { id: 2, name: &quot;Riya&quot;, branch: &quot;CE&quot; }
+}</code></pre>
 <p><strong>Conclusion:</strong> Proper CORS configuration paired with Fetch or Axios inside <code>useEffect</code> connects React frontends cleanly and securely to Express REST APIs.</p>
 
 <div class="tier-cuts-wrap"><div class="box-title">W26 Mark-Tier Cuts (Trim Downward from 7M)</div><details class="tier-cut" data-tier="3"><summary>If asked for 3 Marks (W26 Cut)</summary><div class="tier-cut-body">Define <strong>CORS (Cross-Origin Resource Sharing)</strong> and <strong>Same-Origin Policy</strong> (Scheme + Host + Port) with a localhost:5173 → localhost:5000 example.</div></details><details class="tier-cut" data-tier="4"><summary>If asked for 4 Marks (W26 Cut)</summary><div class="tier-cut-body">Write the <strong>Fetch API vs Axios</strong> comparison table above and explain how <code>app.use(cors())</code> fixes blocked browser responses.</div></details><details class="tier-cut" data-tier="5"><summary>If asked for 5 Marks (W26 Cut)</summary><div class="tier-cut-body">Draw the <strong>React-Express CORS Flow</strong> diagram above, enable CORS in Express, and write a React <code>useEffect</code> fetch component.</div></details></div>
@@ -2376,23 +2433,28 @@ console.log(&quot;Days until birthday:&quot;, daysLeft(1, 20));</code></pre></di
 <h4>Key Elements Tested in GTU 3M / 4M Questions</h4>
 <ul>
   <li><strong>Document Skeleton:</strong> <code>&lt;!DOCTYPE html&gt;</code> declares HTML5, <code>&lt;head&gt;</code> holds metadata/title/CSS, and <code>&lt;body&gt;</code> holds visible content.</li>
-  <li><strong>Lists (S24 Q4a):</strong> <code>&lt;ol&gt;</code> renders numbered ordered lists (steps/ranks); <code>&lt;ul&gt;</code> renders bulleted unordered lists; items use <code>&lt;li&gt;</code>.</li>
+  <li><strong>Lists (S24 Q4a):</strong> <code>&lt;ol&gt;</code> renders numbered ordered lists (steps/ranks); <code>&lt;ul&gt;</code> renders bulleted unordered lists; items use <code>&lt;li&gt;</code>; <code>&lt;dl&gt;</code> with <code>&lt;dt&gt;</code>/<code>&lt;dd&gt;</code> renders term-definition pairs.</li>
   <li><strong><code>&lt;img&gt;</code> &amp; <code>&lt;iframe&gt;</code> (S26 Q1a, S25 Q2b):</strong> <code>&lt;img src="..." alt="..."&gt;</code> embeds images; <code>&lt;iframe src="..." title="..."&gt;</code> embeds an external page/map/video inline (replaces obsolete <code>&lt;frameset&gt;</code>).</li>
+  <li><strong>HTML5 Media (<code>&lt;audio&gt;</code> &amp; <code>&lt;video&gt;</code>):</strong> Native playback tags using <code>controls</code> and <code>&lt;source&gt;</code> with zero plugins (supports MP3/OGG audio and MP4/WebM video).</li>
   <li><strong><code>&lt;div&gt;</code> vs Semantic Elements:</strong> <code>&lt;div&gt;</code> is a generic container; semantic tags (<code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;footer&gt;</code>) improve SEO and screen-reader accessibility.</li>
 </ul>
-<div class="code-box-lbl">HTML5 Semantic Structure, List, Image &amp; Iframe</div><pre class="code"><code>&lt;!DOCTYPE html&gt;
+<div class="code-box-lbl">HTML5 Semantic Structure, Lists, Media &amp; Iframe</div><pre class="code"><code>&lt;!DOCTYPE html&gt;
 &lt;html&gt;
 &lt;head&gt;&lt;title&gt;HTML5 Basics&lt;/title&gt;&lt;/head&gt;
 &lt;body&gt;
   &lt;header&gt;&lt;h1&gt;WAD Course&lt;/h1&gt;&lt;/header&gt;
   &lt;main&gt;
     &lt;ol&gt;&lt;li&gt;HTML&lt;/li&gt;&lt;li&gt;CSS&lt;/li&gt;&lt;li&gt;JS&lt;/li&gt;&lt;/ol&gt;
+    &lt;dl&gt;&lt;dt&gt;HTTP&lt;/dt&gt;&lt;dd&gt;Stateless web protocol&lt;/dd&gt;&lt;/dl&gt;
     &lt;img src=&quot;pic.png&quot; alt=&quot;Logo&quot; width=&quot;150&quot;&gt;
+    &lt;audio controls&gt;&lt;source src=&quot;intro.mp3&quot; type=&quot;audio/mpeg&quot;&gt;&lt;/audio&gt;
+    &lt;video controls width=&quot;280&quot;&gt;&lt;source src=&quot;demo.mp4&quot; type=&quot;video/mp4&quot;&gt;&lt;/video&gt;
     &lt;iframe src=&quot;https://example.com&quot; width=&quot;300&quot; height=&quot;150&quot;&gt;&lt;/iframe&gt;
   &lt;/main&gt;
   &lt;footer&gt;GTU Sem 5&lt;/footer&gt;
 &lt;/body&gt;
-&lt;/html&gt;</code></pre>
+&lt;/html&gt;
+&lt;!-- Renders: heading, numbered list, HTTP definition, image, audio/video players, embedded frame --&gt;</code></pre>
 
 
 <div class="keywords-section"><span class="keywords-label">Keywords for Examiner:</span><span class="kw-chip">&lt;!DOCTYPE html&gt;</span><span class="kw-chip">Semantic Tags</span><span class="kw-chip">Ordered vs Unordered List</span><span class="kw-chip">&lt;img&gt; alt Attribute</span><span class="kw-chip">&lt;iframe&gt; Tag</span><span class="kw-chip">&lt;div&gt; vs &lt;section&gt;</span></div>
@@ -2551,6 +2613,17 @@ async function getUsers() {
 localStorage.setItem(&quot;user&quot;, &quot;Jay&quot;);
 console.log(localStorage.getItem(&quot;user&quot;));
 localStorage.removeItem(&quot;user&quot;);</code></pre>
+<div class="code-box-lbl">Fetch POST Example (Sending JSON Payload)</div><pre class="code"><code>async function createUser() {
+  const res = await fetch(&quot;https://jsonplaceholder.typicode.com/users&quot;, {
+    method: &quot;POST&quot;,
+    headers: { &quot;Content-Type&quot;: &quot;application/json&quot; },
+    body: JSON.stringify({ name: &quot;Jay&quot;, branch: &quot;CE&quot; }),
+  });
+  if (!res.ok) throw new Error(&quot;HTTP &quot; + res.status);
+  console.log(res.status, await res.json()); // 201 { name: &quot;Jay&quot;, branch: &quot;CE&quot;, id: 11 }
+}</code></pre>
+<h4>Comparison: <code>localStorage</code> vs <code>sessionStorage</code> vs Cookies</h4>
+<p class="scroll-hint">← Scroll table →</p><div class="tbl-wrap"><table><thead><tr><th>Feature</th><th>localStorage</th><th>sessionStorage</th><th>HTTP Cookies</th></tr></thead><tbody><tr><td>Lifespan</td><td>Persists until cleared manually</td><td>Clears when tab closes</td><td>Expires per Max-Age / Expires</td></tr><tr><td>Storage Limit</td><td>~5 MB per origin</td><td>~5 MB per tab</td><td>~4 KB per cookie</td></tr><tr><td>Sent to Server?</td><td>Never (client-only)</td><td>Never (client-only)</td><td>Yes, every HTTP request</td></tr><tr><td>Tab Sharing</td><td>Shared across same-origin tabs</td><td>Isolated per single tab</td><td>Shared across same-origin tabs</td></tr><tr><td>JS API / Format</td><td>setItem / getItem (strings)</td><td>setItem / getItem (strings)</td><td>document.cookie (key=value)</td></tr><tr><td>Typical Use</td><td>Theme, cached prefs, cart</td><td>Multi-step form wizard</td><td>Auth sessions, CSRF tokens</td></tr></tbody></table></div>
 <p><strong>Conclusion:</strong> Together, <code>fetch()</code> and <code>localStorage</code> enable smooth client-side data loading and offline-friendly state persistence.</p>
 
 
