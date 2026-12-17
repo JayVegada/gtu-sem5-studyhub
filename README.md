@@ -4,6 +4,8 @@ Interactive, self-contained exam preparation hubs for **Gujarat Technological Un
 
 **Live Site:** https://jayvegada.github.io/gtu-sem5-studyhub/
 
+> **Feedback & Sem 6 Collab (20s, no login):** Used these hubs in Sem 5 or spotted a gap? **[Share honest feedback (positive or negative) here](https://forms.gle/muvZdCPieqquSxUb6)** — helps fix mistakes and build better Sem 6 hubs.
+
 ---
 
 ## Subjects Covered
