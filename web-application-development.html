@@ -466,7 +466,6 @@ pre.code code { background: none; border: none; padding: 0; color: inherit; font
 .fig { margin: 16px 0; padding: 12px; background: var(--card-hi); border: 1px solid var(--border); border-radius: var(--r-md); overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .sv { display: block; width: 100%; max-width: 860px; height: auto; margin: 0 auto; }
 .figcap { font-family: var(--font-body); font-style: italic; font-size: 13px; color: var(--text-mut); text-align: center; margin-top: 8px; }
-.fig-note { font-family: var(--font-ui); font-size: 12px; color: var(--text-sec); text-align: center; margin-top: 4px; line-height: 1.45; }
 
 .comparison-table-wrapper, .tbl-wrap {
   width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
@@ -791,7 +790,7 @@ body.focus-mode .tab-content { padding: 20px 20px 24px; }
   <li>Server returns an <strong>HTTP Response</strong> (status code + HTML/JSON) for the browser to display.</li>
 </ol>
 <h4>Client-Side vs Server-Side Technologies</h4>
-<p class="scroll-hint">← Scroll table →</p><div class="tbl-wrap"><table><thead><tr><th>Feature</th><th>Client-Side (Frontend)</th><th>Server-Side (Backend)</th></tr></thead><tbody><tr><td>Execution Place</td><td>Runs inside user&#x27;s web browser</td><td>Runs on remote web server</td></tr><tr><td>Primary Role</td><td>Renders UI and handles interactions</td><td>Processes logic and database queries</td></tr><tr><td>Core Languages</td><td>HTML, CSS, JavaScript, React</td><td>Node.js, Express, Python, Java</td></tr><tr><td>Code Visibility</td><td>Source code visible in browser</td><td>Source code hidden from users</td></tr><tr><td>Database Access</td><td>No direct database connection</td><td>Direct SQL and NoSQL access</td></tr><tr><td>Security Level</td><td>Lower; easily inspected or modified</td><td>Higher; enforces auth and rules</td></tr><tr><td>Use Cases</td><td>Form validation, DOM animations</td><td>Login verification, payment APIs</td></tr></tbody></table></div><p><strong>Exam Trade-off:</strong> Use Client-Side for instant UI feedback; always enforce security and database writes on Server-Side.</p>
+<p class="scroll-hint">← Scroll table →</p><div class="tbl-wrap"><table><thead><tr><th>Feature</th><th>Client-Side (Frontend)</th><th>Server-Side (Backend)</th></tr></thead><tbody><tr><td>Execution Place</td><td>Runs inside user&#x27;s web browser</td><td>Runs on remote web server</td></tr><tr><td>Primary Role</td><td>Renders UI and handles interactions</td><td>Processes logic and database queries</td></tr><tr><td>Common Technologies</td><td>HTML, CSS, JavaScript, React</td><td>Node.js, Express, Python, Java</td></tr><tr><td>Code Visibility</td><td>Source code visible in browser</td><td>Source code hidden from users</td></tr><tr><td>Database Access</td><td>No direct database connection</td><td>Direct SQL and NoSQL access</td></tr><tr><td>Security Level</td><td>Lower; easily inspected or modified</td><td>Higher; enforces auth and rules</td></tr><tr><td>Use Cases</td><td>Form validation, DOM animations</td><td>Login verification, payment APIs</td></tr></tbody></table></div><p><strong>Exam Trade-off:</strong> Use Client-Side for instant UI feedback; always enforce security and database writes on Server-Side.</p>
 <p><strong>Conclusion:</strong> Separating presentation, application logic, and storage makes modern web applications scalable, secure, and maintainable.</p>
 
 <div class="tier-cuts-wrap"><div class="box-title">W26 Mark-Tier Cuts (Trim Downward from 7M)</div><details class="tier-cut" data-tier="3"><summary>If asked for 3 Marks (W26 Cut)</summary><div class="tier-cut-body">Define <strong>Client</strong> (requests services), <strong>Server</strong> (processes requests and returns responses), and <strong>Web Server</strong> (delivers HTML/JSON over HTTP). Add 1-line example (Browser → Express Server).</div></details><details class="tier-cut" data-tier="4"><summary>If asked for 4 Marks (W26 Cut)</summary><div class="tier-cut-body">Write the 4-step Request-Response cycle plus the <strong>Client-Side vs Server-Side</strong> comparison table above with one example each.</div></details><details class="tier-cut" data-tier="5"><summary>If asked for 5 Marks (W26 Cut)</summary><div class="tier-cut-body">Draw the <strong>Three-Tier Client-Server Diagram</strong> above, list the 3 layers (Frontend, Backend, Database), and include the Client-Side vs Server-Side comparison.</div></details></div>
@@ -830,7 +829,7 @@ body.focus-mode .tab-content { padding: 20px 20px 24px; }
   </ul>
 </div>
 <h4>Comparison: Inline vs Internal vs External CSS</h4>
-<p class="scroll-hint">← Scroll table →</p><div class="tbl-wrap"><table><thead><tr><th>Feature</th><th>Inline CSS</th><th>Internal CSS</th><th>External CSS</th></tr></thead><tbody><tr><td>Placement</td><td>Inside element style attribute</td><td>Inside &lt;style&gt; in &lt;head&gt;</td><td>Separate .css linked via &lt;link&gt;</td></tr><tr><td>Scope</td><td>Affects single HTML element</td><td>Affects single HTML document</td><td>Affects entire multi-page website</td></tr><tr><td>Reusability</td><td>Zero reuse across elements</td><td>Reusable within one page only</td><td>Maximum reuse across all pages</td></tr><tr><td>Precedence</td><td>Highest priority</td><td>Equal to external (later rule wins)</td><td>Equal to internal (later rule wins)</td></tr><tr><td>Maintainability</td><td>Hard to update large sites</td><td>Moderate for small single pages</td><td>Easiest global theme updates</td></tr><tr><td>Page Load Speed</td><td>Bloats HTML; never cached</td><td>Re-downloaded with every page</td><td>Cached once by browser</td></tr><tr><td>Best Use Case</td><td>Quick single-element override</td><td>Unique single-page landing styles</td><td>Production multi-page web apps</td></tr></tbody></table></div><p><strong>Exam Trade-off:</strong> Always default to External CSS for caching and maintainability; reserve Inline CSS for dynamic JS style overrides.</p>
+<p class="scroll-hint">← Scroll table →</p><div class="tbl-wrap"><table><thead><tr><th>Feature</th><th>Inline CSS</th><th>Internal CSS</th><th>External CSS</th></tr></thead><tbody><tr><td>Placement</td><td>Inside element style attribute</td><td>Inside &lt;style&gt; in &lt;head&gt;</td><td>Separate .css linked via &lt;link&gt;</td></tr><tr><td>Scope</td><td>Affects single HTML element</td><td>Affects single HTML document</td><td>Affects entire multi-page website</td></tr><tr><td>Reusability</td><td>Zero reuse across elements</td><td>Reusable within one page only</td><td>Maximum reuse across all pages</td></tr><tr><td>Precedence</td><td>Highest (normal rules)</td><td>Depends on specificity &amp; order</td><td>Depends on specificity &amp; order</td></tr><tr><td>Maintainability</td><td>Hard to update large sites</td><td>Moderate for small single pages</td><td>Easiest global theme updates</td></tr><tr><td>Page Load Speed</td><td>Bloats HTML; never cached</td><td>Re-downloaded with every page</td><td>Cached once by browser</td></tr><tr><td>Best Use Case</td><td>Quick single-element override</td><td>Unique single-page landing styles</td><td>Production multi-page web apps</td></tr></tbody></table></div><p><strong>Precedence Rule:</strong> Inline styles generally override normal internal and external rules. Between internal and external CSS, specificity and source order decide — when specificity and importance are equal, the later rule wins. Always default to External CSS for caching and maintainability.</p>
 <h4>Key CSS Selectors (Class, ID, Pseudo-Classes &amp; Wildcards)</h4>
 <ul>
   <li><strong>Class Selector (<code>.name</code>):</strong> Styles multiple HTML elements sharing the same reusable class attribute.</li>
@@ -927,7 +926,7 @@ body.focus-mode .tab-content { padding: 20px 20px 24px; }
 <text x="307" y="142" text-anchor="middle" font-size="10" fill="var(--text-pri)">English</text>
 <rect x="365" y="124" width="115" height="28" fill="var(--card)" stroke="var(--svg-stroke)"/>
 <text x="422" y="142" text-anchor="middle" font-size="10" fill="var(--text-pri)">A</text>
-</svg><figcaption class="figcap">Figure: HTML Table Grid Alignment with rowspan="3" and colspan="2"</figcaption><div class="fig-note">Note: Rows 2 and 3 omit the spanned <code>&lt;td&gt;</code> cells and write only Subject + Grade so every logical row sums to 4 columns.</div></figure>
+</svg><figcaption class="figcap">Figure: HTML Table Grid Alignment with rowspan="3" and colspan="2"</figcaption></figure>
 <h4>Essential HTML Table Elements &amp; Attributes</h4>
 <ul>
   <li><strong><code>&lt;table&gt;</code> / <code>&lt;tr&gt;</code>:</strong> Defines the table container and each horizontal table row.</li>
@@ -1036,7 +1035,7 @@ body.focus-mode .tab-content { padding: 20px 20px 24px; }
 <text x="626" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="var(--success)">4. Server URL</text>
 <text x="626" y="62" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">action="/register"</text>
 <text x="626" y="80" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">Reads name=value</text>
-</svg><figcaption class="figcap">Figure: HTML5 Form Validation, Method Encoding, and Server Submission Flow</figcaption><div class="fig-note">Note: Add <code>enctype="multipart/form-data"</code> whenever a form includes <code>&lt;input type="file"&gt;</code>.</div></figure>
+</svg><figcaption class="figcap">Figure: HTML5 Form Validation, Method Encoding, and Server Submission Flow</figcaption></figure>
 <h4>Key Form Attributes, Input Attributes &amp; Input DOM Methods</h4>
 <ul>
   <li><strong>Form Attributes:</strong> <code>action</code> (target URL), <code>method</code> (<code>GET</code>/<code>POST</code>), <code>enctype="multipart/form-data"</code> (for file uploads), <code>novalidate</code>.</li>
@@ -1137,7 +1136,7 @@ body.focus-mode .tab-content { padding: 20px 20px 24px; }
 <text x="687" y="138" text-anchor="middle" font-size="10.5" fill="var(--text-sec)">Col 3</text>
 <line x1="168" y1="118" x2="206" y2="118" stroke="var(--svg-line)" stroke-width="1.8" marker-end="url(#ah-q005-responsive-design-media-queries-1)"/>
 <line x1="423" y1="118" x2="461" y2="118" stroke="var(--svg-line)" stroke-width="1.8" marker-end="url(#ah-q005-responsive-design-media-queries-1)"/>
-</svg><figcaption class="figcap">Figure: Responsive Web Design Breakpoints (Mobile-First Media Query Adaptation)</figcaption><div class="fig-note">Note: Mobile-first CSS rules <code>@media (min-width: 601px)</code> and <code>@media (min-width: 1025px)</code> scale from 1 → 2 → 3 columns.</div></figure>
+</svg><figcaption class="figcap">Figure: Responsive Web Design Breakpoints (Mobile-First Media Query Adaptation)</figcaption></figure>
 <h4>CSS Units for Responsive Layouts</h4>
 <ul>
   <li><strong>Percentage (<code>%</code>):</strong> Sizes containers relative to parent width (e.g., <code>width: 100%; max-width: 1100px;</code>).</li>
@@ -1489,7 +1488,7 @@ body.focus-mode .tab-content { padding: 20px 20px 24px; }
 <text x="488" y="196" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">2nd</text>
 <path d="M 339 185 L 104 185 L 104 179" fill="none" stroke="var(--editorial)" stroke-width="1.8" marker-end="url(#ah-q008-async-js-callbacks-timers-promis-2)"/>
 <text x="225" y="205" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--editorial)">Push when Stack is empty</text>
-</svg><figcaption class="figcap">Figure: JavaScript Single-Threaded Event Loop, Web APIs, Microtask &amp; Callback Queues</figcaption><div class="fig-note">Note: Event Loop drains the Microtask Queue (<code>Promise</code> / <code>await</code>) <strong>1st</strong> before pulling the next Callback Queue (<code>setTimeout</code>) task.</div></figure>
+</svg><figcaption class="figcap">Figure: JavaScript Single-Threaded Event Loop, Web APIs, Microtask &amp; Callback Queues</figcaption></figure>
 <h4>Synchronous vs Asynchronous Web Programming</h4>
 <p class="scroll-hint">← Scroll table →</p><div class="tbl-wrap"><table><thead><tr><th>Feature</th><th>Synchronous Programming</th><th>Asynchronous Programming</th></tr></thead><tbody><tr><td>Execution Flow</td><td>Sequential line-by-line blocking execution</td><td>Non-blocking concurrent task execution</td></tr><tr><td>Waiting Behavior</td><td>Halts thread until task finishes</td><td>Continues next code while waiting</td></tr><tr><td>UI Responsiveness</td><td>Can freeze browser UI on lag</td><td>Keeps UI smooth and responsive</td></tr><tr><td>Throughput</td><td>Lower under heavy I/O loads</td><td>Higher for network and file I/O</td></tr><tr><td>Core Mechanisms</td><td>Standard functions and loops</td><td>Callbacks, Promises, async/await</td></tr><tr><td>Error Handling</td><td>Simple direct try-catch blocks</td><td>.catch() chains or async try-catch</td></tr><tr><td>Best Use Cases</td><td>Fast local math calculations</td><td>API calls, timers, database reads</td></tr></tbody></table></div><p><strong>Exam Trade-off:</strong> Use Synchronous code for instant CPU math; use Asynchronous Promises/async-await for all network, timer, and I/O calls.</p>
 <h4>Part 1 — Callbacks vs Promises (Solving Callback Hell)</h4>
@@ -1768,7 +1767,7 @@ process.nextTick(() =&gt; console.log(&quot;2. nextTick&quot;));
 <text x="580" y="118" text-anchor="middle" font-size="11" font-weight="700" fill="var(--success)">Third-Party (npm)</text>
 <text x="580" y="138" text-anchor="middle" font-size="10" fill="var(--text-sec)">express · mongoose · cors</text>
 <text x="580" y="153" text-anchor="middle" font-size="9.5" fill="var(--text-mut)">Installed in node_modules/</text>
-</svg><figcaption class="figcap">Figure: Three Types of Node.js Modules (Core, Local, and Third-Party)</figcaption><div class="fig-note">Note: Non-blocking callbacks in <code>fs</code> keep the Node.js event loop responsive during disk I/O.</div></figure>
+</svg><figcaption class="figcap">Figure: Three Types of Node.js Modules (Core, Local, and Third-Party)</figcaption></figure>
 <h4>Part 1 — Creating a Basic HTTP Server (<code>http</code> Core Module)</h4>
 <div class="code-box-lbl">server.js — Core http Module with Route &amp; JSON Handling</div><pre class="code"><code>const http = require(&quot;http&quot;);
 
@@ -2136,7 +2135,7 @@ export default function Counter() {
   <li><strong>Preflight Request:</strong> For non-simple requests (like <code>POST</code> with JSON), the browser sends an automatic <code>OPTIONS</code> check first.</li>
   </ul>
 </div>
-<figure class="fig"><svg class="sv" viewBox="0 0 760 190" role="img" aria-label="Figure: Cross-Origin Resource Sharing (CORS) Flow Between React (:5173) and Express (:5000)"><defs><marker id="ah-q015-react-api-integration-fetch-axio-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-line)"/></marker><marker id="ah-q015-react-api-integration-fetch-axio-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--editorial)"/></marker></defs>
+<figure class="fig"><svg class="sv" viewBox="0 0 760 174" role="img" aria-label="Figure: Cross-Origin Resource Sharing (CORS) Flow Between React (:5173) and Express (:5000)"><defs><marker id="ah-q015-react-api-integration-fetch-axio-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-line)"/></marker><marker id="ah-q015-react-api-integration-fetch-axio-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--editorial)"/></marker></defs>
 <rect x="18" y="34" width="185" height="125" rx="8" fill="var(--svg-hi)" stroke="var(--svg-line)" stroke-width="1.8"/>
 <text x="110" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text-pri)">React Frontend</text>
 <text x="110" y="84" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="var(--primary)">localhost:5173</text>
@@ -2157,8 +2156,8 @@ export default function Counter() {
 <text x="380" y="28" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--text-pri)">1. Origin: :5173</text>
 <line x1="556" y1="124" x2="476" y2="124" stroke="var(--editorial)" stroke-width="1.8" marker-end="url(#ah-q015-react-api-integration-fetch-axio-2)"/>
 <line x1="288" y1="124" x2="207" y2="124" stroke="var(--editorial)" stroke-width="1.8" marker-end="url(#ah-q015-react-api-integration-fetch-axio-2)"/>
-<text x="380" y="176" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--editorial)">2. Access-Control-Allow-Origin</text>
-</svg><figcaption class="figcap">Figure: Cross-Origin Resource Sharing (CORS) Flow Between React (:5173) and Express (:5000)</figcaption><div class="fig-note">Note: When the backend returns <code>Access-Control-Allow-Origin</code>, the browser allows React JS to read the JSON response.</div></figure>
+<text x="380" y="159" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--editorial)">2. Allow-Origin</text>
+</svg><figcaption class="figcap">Figure: Cross-Origin Resource Sharing (CORS) Flow Between React (:5173) and Express (:5000)</figcaption></figure>
 <h4>Comparison: Fetch API vs Axios in React</h4>
 <p class="scroll-hint">← Scroll table →</p><div class="tbl-wrap"><table><thead><tr><th>Feature</th><th>Fetch API</th><th>Axios Library</th></tr></thead><tbody><tr><td>Installation</td><td>Built natively into modern browsers</td><td>External npm package (npm i axios)</td></tr><tr><td>JSON Parsing</td><td>Requires manual await response.json()</td><td>Auto-parses JSON in response.data</td></tr><tr><td>HTTP Error Handling</td><td>Only rejects on network failures</td><td>Auto-rejects on 4xx/5xx status codes</td></tr><tr><td>Request Timeout</td><td>Needs manual AbortController setup</td><td>Built-in timeout configuration option</td></tr><tr><td>Interceptors</td><td>Not natively supported out-of-box</td><td>Built-in request/response interceptors</td></tr><tr><td>Bundle Size</td><td>Zero extra bundle weight</td><td>Adds small library footprint</td></tr></tbody></table></div>
 <h4>Full-Stack Code: Express CORS Backend + React Fetch Client (QB35 Q37 &amp; Q38)</h4>
@@ -2170,9 +2169,10 @@ app.use(cors()); // Allow cross-origin requests
 app.use(express.json());
 
 const students = [{ id: 1, name: &quot;Jay&quot;, branch: &quot;CE&quot; }];
+let nextId = 2;
 app.get(&quot;/api/students&quot;, (req, res) =&gt; res.json(students));
 app.post(&quot;/api/students&quot;, (req, res) =&gt; {
-  const s = { id: students.length + 1, ...req.body };
+  const s = { id: nextId++, name: req.body.name, branch: req.body.branch }; // Never let client set id
   students.push(s);
   res.status(201).json(s);
 });
@@ -2195,7 +2195,7 @@ export default function Students() {
   if (error) return &lt;p&gt;Error: {error}&lt;/p&gt;;
   return &lt;ul&gt;{list.map(s =&gt; &lt;li key={s.id}&gt;{s.name}&lt;/li&gt;)}&lt;/ul&gt;;
 }</code></pre>
-<div class="code-box-lbl">Axios GET &amp; POST Snippet (Auto-JSON + Error Handling)</div><pre class="code"><code>import axios from &quot;axios&quot;;
+<div class="code-box-lbl">Optional Alternative — Compact Axios GET &amp; POST (instead of Fetch)</div><pre class="code"><code>import axios from &quot;axios&quot;;
 const API = &quot;http://localhost:5000/api/students&quot;;
 
 // GET — auto-parses JSON into res.data
@@ -2410,12 +2410,12 @@ try {
 <text x="623" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="var(--success)">.reduce(sum)</text>
 <text x="623" y="60" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-sec)">232 (Total)</text>
 <text x="623" y="84" text-anchor="middle" font-size="9.5" fill="var(--text-mut)">Folds to single value</text>
-</svg><figcaption class="figcap">Figure: JavaScript Functional Array Processing Pipeline (filter → map → reduce)</figcaption><div class="fig-note">Note: Non-mutating pipeline — <code>filter()</code>, <code>map()</code>, and <code>reduce()</code> keep the original array unchanged.</div></figure>
+</svg><figcaption class="figcap">Figure: JavaScript Functional Array Processing Pipeline (filter → map → reduce)</figcaption></figure>
 <h4>Core Methods &amp; Logic Building Blocks</h4>
 <ul>
   <li><strong>Conditionals &amp; Loops:</strong> <code>if/else</code>, <code>switch</code>, <code>for</code>, <code>while</code>, and <code>for...of</code> iterate cleanly over arrays.</li>
   <li><strong>Functions:</strong> Named functions (<code>function add(a,b)</code>) and concise ES6 arrow functions (<code>(a, b) =&gt; a + b</code>).</li>
-  <li><strong>Array Methods:</strong> Basic mutating methods: <code>push()</code>, <code>pop()</code>. Higher-order methods (take callbacks): <code>map()</code>, <code>filter()</code>, <code>reduce()</code>, <code>find()</code>.</li>
+  <li><strong>Array Methods:</strong> Basic mutating methods: <code>push()</code>, <code>pop()</code>. Higher-order methods (take callbacks, non-mutating — keep original array unchanged): <code>map()</code>, <code>filter()</code>, <code>reduce()</code>, <code>find()</code>.</li>
 </ul>
 <div class="code-pair">
   <div><div class="code-box-lbl">Program 1: Prime Number Check &amp; Array Filter</div><pre class="code"><code>function isPrime(n) {
@@ -2531,7 +2531,7 @@ console.log(&quot;Days until birthday:&quot;, daysLeft(1, 20));</code></pre></di
     <div class="question-shell">
       <div class="answer-body">
 
-<p>The <strong>CSS Box Model</strong> wraps every HTML element in content, padding, border, and margin layers arranged via positioning or Flexbox.</p>
+<p>The <strong>CSS Box Model</strong> describes each HTML element as four layers: Content, Padding, Border, and Margin. Positioning and Flexbox control how elements are arranged on a webpage.</p>
 <div class="simple-box"><strong>In simple words:</strong> Like a framed photo: picture is <strong>Content</strong>, mat is <strong>Padding</strong>, frame is <strong>Border</strong>, wall gap is <strong>Margin</strong>.</div>
 <div class="intuition-box">
   <div class="box-title">Quick Example: Positioning Values at a Glance (S26 Q2b)</div>
@@ -2552,9 +2552,10 @@ console.log(&quot;Days until birthday:&quot;, daysLeft(1, 20));</code></pre></di
 <text x="380" y="98" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text-pri)">PADDING (Inner Space Around Content)</text>
 <rect x="285" y="110" width="190" height="44" rx="4" fill="var(--svg-hi)" stroke="var(--svg-line)" stroke-width="1.6"/>
 <text x="380" y="137" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text-pri)">CONTENT (width × height)</text>
-</svg><figcaption class="figcap">Figure: CSS Box Model Layers (Content, Padding, Border, Margin)</figcaption><div class="fig-note">Note: <code>content-box</code> element width = <code>width + padding + border</code> (margin is outside space); <code>border-box</code> includes padding + border inside <code>width</code>.</div></figure>
+</svg><figcaption class="figcap">Figure: CSS Box Model Layers (Content, Padding, Border, Margin)</figcaption></figure>
 <h4>Flexbox 1D Layout Essentials</h4>
 <ul>
+  <li><strong>Box-Sizing Rule:</strong> <code>content-box</code> element width = <code>width + padding + border</code> (margin is outside space); <code>border-box</code> keeps padding + border inside <code>width</code>.</li>
   <li><strong>Flex Container:</strong> Enabled by <code>display: flex;</code> with <code>flex-direction: row | column</code> and <code>flex-wrap: wrap</code>.</li>
   <li><strong>Main-Axis Alignment:</strong> <code>justify-content</code> (<code>space-between</code>, <code>center</code>, <code>flex-start</code>).</li>
   <li><strong>Cross-Axis Alignment:</strong> <code>align-items</code> (<code>center</code>, <code>stretch</code>) and uniform spacing via <code>gap</code>.</li>
@@ -2977,7 +2978,7 @@ async function getWeather() {
 <line x1="606" y1="98" x2="560" y2="98" stroke="var(--editorial)" stroke-width="1.8" marker-end="url(#ah-q025-backend-database-connectivity-cr-2)"/>
 <line x1="396" y1="98" x2="350" y2="98" stroke="var(--editorial)" stroke-width="1.8" marker-end="url(#ah-q025-backend-database-connectivity-cr-2)"/>
 <line x1="196" y1="98" x2="150" y2="98" stroke="var(--editorial)" stroke-width="1.8" marker-end="url(#ah-q025-backend-database-connectivity-cr-2)"/>
-</svg><figcaption class="figcap">Figure: Node.js + Express Backend Database Connectivity &amp; Async CRUD Flow</figcaption><div class="fig-note">→ Request/query flows right · ← Results return via DB → Driver → Express Route → JSON Response.</div></figure>
+</svg><figcaption class="figcap">Figure: Node.js + Express Backend Database Connectivity &amp; Async CRUD Flow</figcaption></figure>
 <h4>4 Steps to Integrate a Database in Express.js</h4>
 <ol>
   <li><strong>Install Driver/ODM:</strong> Run <code>npm install mongoose</code> (MongoDB) or <code>npm install mysql2</code> (MySQL).</li>
@@ -2990,10 +2991,6 @@ const express = require(&quot;express&quot;);
 const mongoose = require(&quot;mongoose&quot;);
 const app = express();
 app.use(express.json());
-
-mongoose.connect(process.env.DB_URI || &quot;mongodb://127.0.0.1:27017/college&quot;)
-  .then(() =&gt; console.log(&quot;MongoDB connected&quot;))
-  .catch(err =&gt; console.error(&quot;DB error:&quot;, err));
 
 const studentSchema = new mongoose.Schema({ name: { type: String, required: true }, sem: Number });
 const Student = mongoose.model(&quot;Student&quot;, studentSchema);
@@ -3020,7 +3017,17 @@ app.delete(&quot;/students/:id&quot;, async (req, res) =&gt; {
     res.json({ message: &quot;Deleted&quot; });
   } catch (err) { res.status(400).json({ error: err.message }); }
 });
-app.listen(3000, () =&gt; console.log(&quot;Server on port 3000&quot;));</code></pre>
+
+// Connect to MongoDB first, then start the server
+async function start() {
+  try {
+    await mongoose.connect(process.env.DB_URI || &quot;mongodb://127.0.0.1:27017/college&quot;);
+    app.listen(3000, () =&gt; console.log(&quot;DB connected · Server on port 3000&quot;));
+  } catch (err) {
+    console.error(&quot;DB connection failed:&quot;, err.message);
+  }
+}
+start();</code></pre>
 <p><strong>Conclusion:</strong> Asynchronous database drivers with parameterized queries or schemas make Express backends persistent, scalable, and resistant to injection attacks.</p>
 
 
@@ -3171,10 +3178,13 @@ const jwt = require(&quot;jsonwebtoken&quot;);
 const app = express();
 app.use(express.json());
 
-// 1. Login Route — issues signed JWT after bcrypt.compare() succeeds
-app.post(&quot;/login&quot;, async (req, res) =&gt; {
-  // const user = await User.findOne({ email: req.body.email }); (verify password via bcrypt)
-  const token = jwt.sign({ id: user._id, role: user.role }, process.env.JWT_SECRET, { expiresIn: &quot;1h&quot; });
+// Sample in-memory user record (replace with DB lookup + bcrypt.compare in production)
+const demoUser = { _id: &quot;u101&quot;, email: &quot;prof@ait.edu&quot;, role: &quot;faculty&quot; };
+
+// 1. Login Route — issues signed JWT after verifying credentials
+app.post(&quot;/login&quot;, (req, res) =&gt; {
+  if (req.body.email !== demoUser.email) return res.status(401).json({ error: &quot;Invalid login&quot; });
+  const token = jwt.sign({ id: demoUser._id, role: demoUser.role }, process.env.JWT_SECRET, { expiresIn: &quot;1h&quot; });
   res.json({ token });
 });
 
@@ -3192,7 +3202,8 @@ function authenticate(req, res, next) {
 const authorizeRole = role =&gt; (req, res, next) =&gt;
   req.user.role !== role ? res.status(403).json({ error: &quot;Forbidden&quot; }) : next();
 
-// deleteMarks = your route handler to delete marks from DB
+// Protected route handler
+const deleteMarks = (req, res) =&gt; res.json({ deletedId: req.params.id, by: req.user.id });
 app.delete(&quot;/api/marks/:id&quot;, authenticate, authorizeRole(&quot;faculty&quot;), deleteMarks);</code></pre>
 <p><strong>Conclusion:</strong> Combining hashed passwords (<code>bcrypt</code>), signed JWTs, and role-based middleware protects backend APIs against unauthorized access and users doing actions above their role (privilege escalation).</p>
 
@@ -3252,10 +3263,10 @@ app.delete(&quot;/api/marks/:id&quot;, authenticate, authorizeRole(&quot;faculty
 <text x="624" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="var(--success)">4. .map() + key</text>
 <text x="624" y="60" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">&lt;li key={item.id}&gt;</text>
 <text x="624" y="78" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">Fast VDOM diffing</text>
-</svg><figcaption class="figcap">Figure: React useEffect Execution Cycle, Conditional Branching &amp; Keyed List Rendering</figcaption><div class="fig-note">Note: The cleanup function runs before the next effect execution and on component unmount to prevent memory leaks.</div></figure>
+</svg><figcaption class="figcap">Figure: React useEffect Execution Cycle, Conditional Branching &amp; Keyed List Rendering</figcaption></figure>
 <h4>Key Patterns for Full Marks</h4>
 <ul>
-  <li><strong>Cleanup Return Function:</strong> Returning <code>() =&gt; clearInterval(id)</code> inside <code>useEffect</code> prevents memory leaks on unmount.</li>
+  <li><strong>Cleanup Return Function:</strong> Returning <code>() =&gt; clearInterval(id)</code> inside <code>useEffect</code> runs before the next effect execution and on unmount to prevent memory leaks.</li>
   <li><strong>Conditional Rendering:</strong> Use ternary (<code>cond ? A : B</code>) for two branches and logical AND (<code>isAdmin &amp;&amp; &lt;Btn /&gt;</code>) for optional UI.</li>
   <li><strong>Why <code>key</code> Is Mandatory in <code>map()</code>:</strong> A stable unique <code>key=&#123;item.id&#125;</code> lets React's Virtual DOM track inserted, updated, or deleted list rows accurately.</li>
 </ul>
@@ -3341,10 +3352,10 @@ export default function NoticeBoard({ loggedIn }) {
 <rect x="520" y="46" width="150" height="58" rx="4" fill="var(--svg-hi)" stroke="var(--svg-line)" stroke-width="1.5"/>
 <text x="595" y="72" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--primary)">.col-md-4</text>
 <text x="595" y="89" text-anchor="middle" font-size="9" fill="var(--text-sec)">Card 3 (4/12)</text>
-</svg><figcaption class="figcap">Figure: Bootstrap 5 Mobile-First 12-Column Grid Scaling from 1 Column (Mobile) to 3 Columns (Desktop)</figcaption><div class="fig-note">Breakpoints: <code>sm</code> (≥576px) · <code>md</code> (≥768px) · <code>lg</code> (≥992px) · <code>xl</code> (≥1200px) · <code>xxl</code> (≥1400px)</div></figure>
+</svg><figcaption class="figcap">Figure: Bootstrap 5 Mobile-First 12-Column Grid Scaling from 1 Column (Mobile) to 3 Columns (Desktop)</figcaption></figure>
 <h4>Key Features &amp; 12-Column Grid System</h4>
 <ul>
-  <li><strong>12-Column Flexbox Grid:</strong> Every <code>.row</code> divides width into 12 columns using <code>.col-sm-*</code>, <code>.col-md-*</code>, <code>.col-lg-*</code>, and <code>.col-xl-*</code>.</li>
+  <li><strong>12-Column Flexbox Grid:</strong> Every <code>.row</code> divides width into 12 columns using <code>.col-sm-*</code> (≥576px), <code>.col-md-*</code> (≥768px), <code>.col-lg-*</code> (≥992px), <code>.col-xl-*</code> (≥1200px), and <code>.col-xxl-*</code> (≥1400px).</li>
   <li><strong>Mobile-First Design:</strong> Base classes target small phones first and scale cleanly upward for tablets and desktops.</li>
   <li><strong>Prebuilt Components:</strong> Ready-to-use responsive navbars, cards, modals, alerts, carousels, and styled forms.</li>
   <li><strong>Utility Classes &amp; Cross-Browser Support:</strong> Rapid spacing (<code>p-3</code>, <code>my-4</code>), colors, and consistent rendering across Chrome, Firefox, and Safari.</li>
@@ -3538,7 +3549,12 @@ export default function NoticeBoard({ loggedIn }) {
   &lt;link rel=&quot;canonical&quot; href=&quot;https://example.com/wad&quot;&gt;
 &lt;/head&gt;
 
-// 2. Express Backend CAPTCHA Verification (app.use(express.urlencoded({ extended: true })))
+// 2. Express Backend CAPTCHA Verification
+const express = require(&quot;express&quot;);
+const app = express();
+app.use(express.urlencoded({ extended: true })); // Parses form-submitted CAPTCHA token
+app.use(express.json());
+
 app.post(&quot;/signup&quot;, async (req, res) =&gt; {
   const token = req.body[&quot;g-recaptcha-response&quot;];
   if (!token) return res.status(400).send(&quot;CAPTCHA missing&quot;);
@@ -3656,7 +3672,7 @@ app.get(&quot;/dashboard/:id&quot;, async (req, res) =&gt; {
 <text x="646" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="var(--success)">4. Core Ledger</text>
 <text x="646" y="58" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">ACID Debit / Credit</text>
 <text x="646" y="76" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">Real-Time SMS Alert</text>
-</svg><figcaption class="figcap">Figure: End-to-End Online Banking Web Architecture (TLS, MFA, Open Banking APIs &amp; Atomic Ledger)</figcaption><div class="fig-note">Note: Atomic ACID transactions guarantee either both debit and credit succeed or neither is applied.</div></figure>
+</svg><figcaption class="figcap">Figure: End-to-End Online Banking Web Architecture (TLS, MFA, Open Banking APIs &amp; Atomic Ledger)</figcaption></figure>
 <h4>6 Key Roles of Web Technologies in Banking &amp; Finance (QB35 Q5)</h4>
 <ul>
   <li><strong>24/7 Accessibility &amp; Convenience:</strong> Balance checks, bill payments, and fund transfers (UPI/IMPS/NEFT) from anywhere without visiting branches.</li>
@@ -3844,7 +3860,7 @@ const str = JSON.stringify(obj);             // object -&gt; string</code></pre>
     </div>
     <button type="button" class="nav-btn interactive" onclick="jumpFromHub('q001-client-server-architecture')">Open T01 →</button>
   </div>
-  <div class="comp-inner"><p class="scroll-hint">← Scroll table →</p><div class="tbl-wrap"><table><thead><tr><th>Feature</th><th>Client-Side (Frontend)</th><th>Server-Side (Backend)</th></tr></thead><tbody><tr><td>Execution Place</td><td>Runs inside user&#x27;s web browser</td><td>Runs on remote web server</td></tr><tr><td>Primary Role</td><td>Renders UI and handles interactions</td><td>Processes logic and database queries</td></tr><tr><td>Core Languages</td><td>HTML, CSS, JavaScript, React</td><td>Node.js, Express, Python, Java</td></tr><tr><td>Code Visibility</td><td>Source code visible in browser</td><td>Source code hidden from users</td></tr><tr><td>Database Access</td><td>No direct database connection</td><td>Direct SQL and NoSQL access</td></tr><tr><td>Security Level</td><td>Lower; easily inspected or modified</td><td>Higher; enforces auth and rules</td></tr><tr><td>Use Cases</td><td>Form validation, DOM animations</td><td>Login verification, payment APIs</td></tr></tbody></table></div></div>
+  <div class="comp-inner"><p class="scroll-hint">← Scroll table →</p><div class="tbl-wrap"><table><thead><tr><th>Feature</th><th>Client-Side (Frontend)</th><th>Server-Side (Backend)</th></tr></thead><tbody><tr><td>Execution Place</td><td>Runs inside user&#x27;s web browser</td><td>Runs on remote web server</td></tr><tr><td>Primary Role</td><td>Renders UI and handles interactions</td><td>Processes logic and database queries</td></tr><tr><td>Common Technologies</td><td>HTML, CSS, JavaScript, React</td><td>Node.js, Express, Python, Java</td></tr><tr><td>Code Visibility</td><td>Source code visible in browser</td><td>Source code hidden from users</td></tr><tr><td>Database Access</td><td>No direct database connection</td><td>Direct SQL and NoSQL access</td></tr><tr><td>Security Level</td><td>Lower; easily inspected or modified</td><td>Higher; enforces auth and rules</td></tr><tr><td>Use Cases</td><td>Form validation, DOM animations</td><td>Login verification, payment APIs</td></tr></tbody></table></div></div>
   <p class="comp-tradeoff"><strong>Exam Trade-off:</strong> Use Client-Side for instant UI feedback; always enforce security and database writes on Server-Side.</p>
 </article><article class="card comp-card" data-comp-search="c2 inline vs internal vs external css t08 u2 co-2 placement inside element style attribute inside &lt;style&gt; in &lt;head&gt; separate .css linked via &lt;link&gt; scope affects single html element affects single html document affects entire multi-page website reusability zero reuse across elements reusable within one page only maximum reuse across all pages precedence highest specificity priority medium priority (overrides external) lowest priority (default baseline) maintainability hard to update large sites moderate for small single pages easiest global theme updates page load speed bloats html; never cached re-downloaded with every page cached once by browser best use case quick single-element override unique single-page landing styles production multi-page web apps">
   <div class="comp-card-head">
@@ -3854,8 +3870,8 @@ const str = JSON.stringify(obj);             // object -&gt; string</code></pre>
     </div>
     <button type="button" class="nav-btn interactive" onclick="jumpFromHub('q002-css-methods-selectors')">Open T08 →</button>
   </div>
-  <div class="comp-inner"><p class="scroll-hint">← Scroll table →</p><div class="tbl-wrap"><table><thead><tr><th>Feature</th><th>Inline CSS</th><th>Internal CSS</th><th>External CSS</th></tr></thead><tbody><tr><td>Placement</td><td>Inside element style attribute</td><td>Inside &lt;style&gt; in &lt;head&gt;</td><td>Separate .css linked via &lt;link&gt;</td></tr><tr><td>Scope</td><td>Affects single HTML element</td><td>Affects single HTML document</td><td>Affects entire multi-page website</td></tr><tr><td>Reusability</td><td>Zero reuse across elements</td><td>Reusable within one page only</td><td>Maximum reuse across all pages</td></tr><tr><td>Precedence</td><td>Highest priority</td><td>Equal to external (later rule wins)</td><td>Equal to internal (later rule wins)</td></tr><tr><td>Maintainability</td><td>Hard to update large sites</td><td>Moderate for small single pages</td><td>Easiest global theme updates</td></tr><tr><td>Page Load Speed</td><td>Bloats HTML; never cached</td><td>Re-downloaded with every page</td><td>Cached once by browser</td></tr><tr><td>Best Use Case</td><td>Quick single-element override</td><td>Unique single-page landing styles</td><td>Production multi-page web apps</td></tr></tbody></table></div></div>
-  <p class="comp-tradeoff"><strong>Exam Trade-off:</strong> Always default to External CSS for caching and maintainability; reserve Inline CSS for dynamic JS style overrides.</p>
+  <div class="comp-inner"><p class="scroll-hint">← Scroll table →</p><div class="tbl-wrap"><table><thead><tr><th>Feature</th><th>Inline CSS</th><th>Internal CSS</th><th>External CSS</th></tr></thead><tbody><tr><td>Placement</td><td>Inside element style attribute</td><td>Inside &lt;style&gt; in &lt;head&gt;</td><td>Separate .css linked via &lt;link&gt;</td></tr><tr><td>Scope</td><td>Affects single HTML element</td><td>Affects single HTML document</td><td>Affects entire multi-page website</td></tr><tr><td>Reusability</td><td>Zero reuse across elements</td><td>Reusable within one page only</td><td>Maximum reuse across all pages</td></tr><tr><td>Precedence</td><td>Highest (normal rules)</td><td>Depends on specificity &amp; order</td><td>Depends on specificity &amp; order</td></tr><tr><td>Maintainability</td><td>Hard to update large sites</td><td>Moderate for small single pages</td><td>Easiest global theme updates</td></tr><tr><td>Page Load Speed</td><td>Bloats HTML; never cached</td><td>Re-downloaded with every page</td><td>Cached once by browser</td></tr><tr><td>Best Use Case</td><td>Quick single-element override</td><td>Unique single-page landing styles</td><td>Production multi-page web apps</td></tr></tbody></table></div></div>
+  <p class="comp-tradeoff"><strong>Precedence Rule:</strong> Inline styles generally override normal internal and external rules. Between internal and external CSS, specificity and source order decide — when specificity and importance are equal, the later rule wins. Always default to External CSS for caching and maintainability.</p>
 </article><article class="card comp-card" data-comp-search="c3 synchronous vs asynchronous web programming t16 u3 co-3 execution flow sequential line-by-line blocking execution non-blocking concurrent task execution waiting behavior halts thread until task finishes continues next code while waiting ui responsiveness can freeze browser ui on lag keeps ui smooth and responsive throughput lower under heavy i/o loads higher for network and file i/o core mechanisms standard functions and loops callbacks, promises, async/await error handling simple direct try-catch blocks .catch() chains or async try-catch best use cases fast local math calculations api calls, timers, database reads">
   <div class="comp-card-head">
     <div>
