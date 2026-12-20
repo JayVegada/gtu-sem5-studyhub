@@ -851,7 +851,8 @@ body.focus-mode .tab-content { padding: 20px 20px 24px; }
   <li><strong>Pseudo-Classes:</strong> Target dynamic states — <code>a:hover</code> (mouse over), <code>a:visited</code> (opened link), <code>input:focus</code> (active input), <code>li:first-child</code>.</li>
   <li><strong>Attribute Wildcards:</strong> <code>[href^="https"]</code> (starts with <code>^</code>), <code>[href$=".pdf"]</code> (ends with <code>$</code>), <code>[title*="exam"]</code> (contains <code>*</code>).</li>
 </ul>
-<div class="code-box-lbl">1. External Stylesheet — style.css</div><pre class="code"><code>body { font-family: Arial, sans-serif; } /* External CSS */</code></pre>
+<div class="code-box-lbl">1. External Stylesheet — style.css</div><pre class="code"><code>body { font-family: Arial, sans-serif; } /* External CSS */
+/* Renders: Arial font applied globally across linked HTML pages */</code></pre>
 <div class="code-box-lbl">2. Complete HTML + Internal &amp; Inline CSS (All Selectors &amp; Wildcards)</div><pre class="code"><code>&lt;!DOCTYPE html&gt;
 &lt;html&gt;
 &lt;head&gt;
@@ -872,7 +873,8 @@ body.focus-mode .tab-content { padding: 20px 20px 24px; }
   &lt;p class=&quot;card-box&quot;&gt;&lt;a href=&quot;https://gtu.ac.in/notes.pdf&quot;&gt;Download Notes&lt;/a&gt;&lt;/p&gt;
   &lt;input type=&quot;text&quot; placeholder=&quot;Click to test :focus&quot;&gt;
 &lt;/body&gt;
-&lt;/html&gt;</code></pre>
+&lt;/html&gt;
+&lt;!-- Renders: 24px navy heading, gold-bordered box w/ link, focus-outlined input --&gt;</code></pre>
 <figure class="fig"><svg class="sv" viewBox="0 0 700 138" role="img" aria-label="Figure: CSS Specificity Hierarchy and Cascade Order"><defs><marker id="ah-q002-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-line)"/></marker></defs>
 <text x="350" y="18" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text-pri)">CSS Specificity Priority (Highest Wins on Conflicting Rules)</text>
 <rect x="16" y="34" width="118" height="72" rx="6" fill="var(--svg-hi)" stroke="var(--editorial)" stroke-width="1.8"/>
@@ -1106,7 +1108,8 @@ body.focus-mode .tab-content { padding: 20px 20px 24px; }
     &lt;input type=&quot;reset&quot; value=&quot;Reset&quot;&gt;
   &lt;/form&gt;
 &lt;/body&gt;
-&lt;/html&gt;</code></pre>
+&lt;/html&gt;
+&lt;!-- Renders: Registration form w/ labeled fields, validation, Submit &amp; Reset --&gt;</code></pre>
 <p><strong>Conclusion:</strong> Using semantic HTML5 input types with proper <code>&lt;label&gt;</code> tags improves accessibility, mobile UX, and built-in client validation.</p>
 
 <div class="tier-cuts-wrap"><div class="box-title">W26 Mark-Tier Cuts (Trim Downward from 7M)</div><details class="tier-cut" data-tier="3"><summary>If asked for 3 Marks (W26 Cut)</summary><div class="tier-cut-body">Define <code>&lt;form&gt;</code> and list 4 attributes (<code>action</code>, <code>method</code>, <code>enctype</code>, <code>autocomplete</code>) plus 3 semantic input types (<code>email</code>, <code>tel</code>, <code>date</code>).</div></details><details class="tier-cut" data-tier="4"><summary>If asked for 4 Marks (W26 Cut)</summary><div class="tier-cut-body">Explain 2 <code>&lt;input&gt;</code> attributes (<code>required</code>, <code>placeholder</code>/<code>pattern</code>) and 2 DOM methods (<code>focus()</code>, <code>select()</code> or <code>checkValidity()</code>) with examples.</div></details><details class="tier-cut" data-tier="5"><summary>If asked for 5 Marks (W26 Cut)</summary><div class="tier-cut-body">List key form attributes and write the Registration Form snippet covering text, email, tel, radio, checkbox, select, date, and submit/reset buttons.</div></details></div>
@@ -1205,7 +1208,8 @@ body.focus-mode .tab-content { padding: 20px 20px 24px; }
   &lt;/section&gt;
   &lt;footer&gt;Contact: jay@example.com&lt;/footer&gt;
 &lt;/body&gt;
-&lt;/html&gt;</code></pre>
+&lt;/html&gt;
+&lt;!-- Renders: 1-col stacked cards on mobile -&gt; multi-col grid on tablet/desktop --&gt;</code></pre>
 <p><strong>Conclusion:</strong> Combining mobile-first media queries, relative CSS units, and CSS Grid/Flexbox guarantees readable layouts on every device without separate mobile sites.</p>
 
 <div class="tier-cuts-wrap"><div class="box-title">W26 Mark-Tier Cuts (Trim Downward from 7M)</div><details class="tier-cut" data-tier="3"><summary>If asked for 3 Marks (W26 Cut)</summary><div class="tier-cut-body">Define <strong>Responsive Web Design (RWD)</strong>, write the mandatory <code>&lt;meta name="viewport"&gt;</code> tag, and show one <code>@media (max-width: 600px)</code> rule.</div></details><details class="tier-cut" data-tier="4"><summary>If asked for 4 Marks (W26 Cut)</summary><div class="tier-cut-body">Explain relative CSS units (<code>%</code>, <code>rem</code>, <code>em</code>, <code>vw/vh</code>) and fluid layouts using Flexbox/Grid with one media query example.</div></details><details class="tier-cut" data-tier="5"><summary>If asked for 5 Marks (W26 Cut)</summary><div class="tier-cut-body">Draw the <strong>Responsive Breakpoints Diagram</strong> above, explain the 3 RWD pillars (fluid grids, flexible images, media queries), and write a compact responsive card layout.</div></details></div>
@@ -1316,7 +1320,8 @@ body.focus-mode .tab-content { padding: 20px 20px 24px; }
     document.getElementById(&quot;box&quot;).appendChild(btn);
   &lt;/script&gt;
 &lt;/body&gt;
-&lt;/html&gt;</code></pre>
+&lt;/html&gt;
+&lt;!-- Renders: Dynamic list items + appended clickable button inside #box --&gt;</code></pre>
 
 <h4>Dynamic Table &amp; List Builder Using <code>createElement()</code>, <code>appendChild()</code> &amp; <code>setAttribute()</code> (<code>W24</code> 7M Regular)</h4>
 <div class="code-box-lbl">One-Click Dynamic Table &amp; List Generator</div><pre class="code"><code>&lt;button id="genBtn"&gt;Build Table &amp; List&lt;/button&gt;
@@ -1346,7 +1351,8 @@ body.focus-mode .tab-content { padding: 20px 20px 24px; }
     out.appendChild(tbl);
     out.appendChild(ul);
   });
-&lt;/script&gt;</code></pre>
+&lt;/script&gt;
+&lt;!-- Renders: Click button -&gt; 3-row bordered table + HTML/CSS/JS bullet list --&gt;</code></pre>
 <p><strong>Conclusion:</strong> Mastering DOM tree selection and dynamic node creation enables interactive Single-Page interfaces without full page reloads.</p>
 
 <div class="tier-cuts-wrap"><div class="box-title">W26 Mark-Tier Cuts (Trim Downward from 7M)</div><details class="tier-cut" data-tier="3"><summary>If asked for 3 Marks (W26 Cut)</summary><div class="tier-cut-body">Define <strong>DOM</strong> as a tree of nodes representing HTML, and list 3 selection methods (<code>getElementById</code>, <code>querySelector</code>, <code>getElementsByClassName</code>).</div></details><details class="tier-cut" data-tier="4"><summary>If asked for 4 Marks (W26 Cut)</summary><div class="tier-cut-body">Draw the <strong>HTML DOM Tree</strong> above and explain any two DOM objects (<code>document</code> and <code>element</code>) with 2-line JS examples.</div></details><details class="tier-cut" data-tier="5"><summary>If asked for 5 Marks (W26 Cut)</summary><div class="tier-cut-body">Draw the DOM Tree, list the 4-step dynamic creation pattern (<code>createElement</code> → set text → attach listener → <code>appendChild</code>), and write the dynamic button script.</div></details></div>
@@ -1449,7 +1455,8 @@ body.focus-mode .tab-content { padding: 20px 20px 24px; }
     }
     return true; // return false blocks submit like e.preventDefault()
   }
-&lt;/script&gt;</code></pre>
+&lt;/script&gt;
+&lt;!-- Output: Shows alert/error &amp; blocks submit if invalid; submits if valid --&gt;</code></pre>
 <hr class="part-divider">
 <span class="part-kicker">Part 2 · Keyboard &amp; Mouse Event Handlers (QB35 Q17)</span>
 <div class="code-box-lbl">Keyboard &amp; Mouse Event Handling Snippet (Runnable)</div><pre class="code"><code>&lt;p id=&quot;out&quot;&gt;Press any key or click below&lt;/p&gt;
@@ -1467,7 +1474,8 @@ body.focus-mode .tab-content { padding: 20px 20px 24px; }
   document.getElementById(&quot;mb&quot;).addEventListener(&quot;mousedown&quot;, (e) =&gt; {
     out.textContent = &quot;Mouse button: &quot; + e.button; // 0=Left, 1=Mid, 2=Right
   });
-&lt;/script&gt;</code></pre>
+&lt;/script&gt;
+&lt;!-- Output: Updates #out live on key/mouse press (e.g. &quot;Mouse button: 0&quot;) --&gt;</code></pre>
 <h4>Event Propagation: Bubbling, Capturing &amp; <code>stopPropagation()</code></h4>
 <ul>
 <li><strong>Capturing Phase (top → down):</strong> Fires parent listeners before child when 3rd arg is <code>true</code>.</li>
@@ -1504,7 +1512,8 @@ body.focus-mode .tab-content { padding: 20px 20px 24px; }
     return "Enter a valid email address.";
   }
   return "OK";
-}</code></pre>
+}
+// Output: validateLogin(&quot;_jay&quot;,&quot;12345&quot;) -&gt; error msg | valid inputs -&gt; &quot;OK&quot;</code></pre>
 <p><strong>Conclusion:</strong> Using <code>addEventListener</code> keeps JavaScript cleanly separated from HTML and stops invalid form submissions before wasting server bandwidth.</p>
 
 <div class="tier-cuts-wrap"><div class="box-title">W26 Mark-Tier Cuts (Trim Downward from 7M)</div><details class="tier-cut" data-tier="3"><summary>If asked for 3 Marks (W26 Cut)</summary><div class="tier-cut-body">Define <strong>Event Handler</strong>, list 4 major events (<code>click</code>, <code>submit</code>, <code>keydown</code>, <code>change</code>), and show one <code>addEventListener</code> snippet.</div></details><details class="tier-cut" data-tier="4"><summary>If asked for 4 Marks (W26 Cut)</summary><div class="tier-cut-body">Write a 4–6 line JS regex snippet validating a <strong>10-digit mobile number</strong> (<code>/^[0-9]{10}$/</code>) — skip full HTML form code for 4M.</div></details><details class="tier-cut" data-tier="5"><summary>If asked for 5 Marks (W26 Cut)</summary><div class="tier-cut-body">Explain event categories (Mouse, Keyboard, Form, Window) and write the Student Registration Form Validation script below.</div></details></div>
@@ -1597,7 +1606,8 @@ p.then(res =&gt; console.log(res))
 async function loadData() {
   try { console.log(await p); } catch (err) { console.log(err); }
 }
-loadData();</code></pre>
+loadData();
+// Output: Callback executes, then Promise resolves &quot;Data loaded&quot; (or catch error)</code></pre>
 <hr class="part-divider">
 <span class="part-kicker">Part 2 · 60-Second Countdown Timer (S26 Q4b OR)</span>
 <div class="code-box-lbl">60-Second Countdown Timer using setInterval</div><pre class="code"><code>&lt;h2 id=&quot;timer&quot;&gt;60&lt;/h2&gt;
@@ -1612,7 +1622,8 @@ loadData();</code></pre>
       el.textContent = &quot;Countdown Finished!&quot;;
     }
   }, 1000);
-&lt;/script&gt;</code></pre>
+&lt;/script&gt;
+&lt;!-- Output: Counts 60 -&gt; 59 -&gt; ... -&gt; 0 every 1s, then &quot;Countdown Finished!&quot; --&gt;</code></pre>
 <h4>Quick Trace: Event Loop Execution Order</h4>
 <ul>
   <li><strong>Output Order:</strong> <code>log(&quot;1&quot;); setTimeout(() =&gt; log(&quot;2&quot;), 0); Promise.resolve().then(() =&gt; log(&quot;3&quot;)); log(&quot;4&quot;);</code> prints <code>1 4 3 2</code>.</li>
@@ -1874,7 +1885,8 @@ const server = http.createServer((req, res) =&gt; {
     res.end(&quot;404 Route Not Found&quot;);
   }
 });
-server.listen(3000, () =&gt; console.log(&quot;Running at http://localhost:3000&quot;));</code></pre>
+server.listen(3000, () =&gt; console.log(&quot;Running at http://localhost:3000&quot;));
+// Output: Logs &quot;Running at http://localhost:3000&quot;; unknown URL -&gt; 404</code></pre>
 <hr class="part-divider">
 <span class="part-kicker">Part 2 · File Write &amp; Read Program (<code>fs</code> Module — QB35 Q29)</span>
 <div class="code-box-lbl">student_fs.js — Asynchronous writeFile, appendFile &amp; readFile</div><pre class="code"><code>const fs = require(&quot;fs&quot;);
@@ -1891,7 +1903,8 @@ fs.writeFile(&quot;student.txt&quot;, &quot;Name: Jay\nRoll: 101\n&quot;, (err) 
       console.log(&quot;Contents:\n&quot; + data);
     });
   });
-});</code></pre>
+});
+// Output: Prints full student.txt contents after write + append complete</code></pre>
 <div class="code-box-lbl">Custom Local Module — math.js &amp; app.js (module.exports)</div><pre class="code"><code>// math.js
 module.exports = { add: (a, b) =&gt; a + b };
 
@@ -2112,7 +2125,8 @@ app.listen(3000, () =&gt; console.log(&quot;Server on port 3000&quot;));
 
 export default function App() {
   return &lt;Student name=&quot;Jay&quot; branch=&quot;CE&quot; /&gt;;
-}</code></pre>
+}
+// Renders: Student card showing &quot;Jay&quot; and branch &quot;CE&quot;</code></pre>
 <p><strong>Conclusion:</strong> React's component reusability, JSX readability, and Virtual DOM diffing make it the leading choice for modern scalable web frontends.</p>
 
 <div class="tier-cuts-wrap"><div class="box-title">W26 Mark-Tier Cuts (Trim Downward from 7M)</div><details class="tier-cut" data-tier="3"><summary>If asked for 3 Marks (W26 Cut)</summary><div class="tier-cut-body">Define <strong>JSX (JavaScript XML)</strong>, list its 3 syntax rules (single root element, closed tags like <code>&lt;input /&gt;</code>, <code>className</code> instead of <code>class</code>), plus a 2–3 line JSX snippet (no imports or full component wrapper needed for 3M).</div></details><details class="tier-cut" data-tier="4"><summary>If asked for 4 Marks (W26 Cut)</summary><div class="tier-cut-body">Explain <strong>React.js</strong> and any 4 core features: Component-Based Architecture, Virtual DOM, JSX, Declarative UI, and Hooks.</div></details><details class="tier-cut" data-tier="5"><summary>If asked for 5 Marks (W26 Cut)</summary><div class="tier-cut-body">Draw the <strong>React Component Tree &amp; Virtual DOM Diagram</strong> above, explain JSX rules, and write a reusable Functional Component.</div></details></div>
@@ -2186,7 +2200,8 @@ export default function Counter() {
       &lt;button onClick={() =&gt; setCount(0)}&gt;Reset&lt;/button&gt;
     &lt;/div&gt;
   );
-}</code></pre>
+}
+// Renders: Count starts at 0; buttons increment (+1), decrement (-1), or reset (0)</code></pre>
 <h4>Quick Trace: React State Batching (<code>useState</code>)</h4>
 <ul>
   <li><strong>Direct vs Functional Update:</strong> Calling <code>setCount(count+1); setCount(count+1);</code> increments by <code>+1</code> (both calls read the same old snapshot of <code>count</code>).</li>
@@ -2203,7 +2218,8 @@ function addTwoWrong() {
 function addTwoRight() {
   setCount(prev => prev + 1);
   setCount(prev => prev + 1);
-}</code></pre>
+}
+// Output: addTwoWrong() -&gt; count + 1 | addTwoRight() -&gt; count + 2</code></pre>
 <p><strong>Conclusion:</strong> Strict separation of immutable Props and reactive State enforces predictable unidirectional data flow and simplifies UI debugging.</p>
 
 <div class="tier-cuts-wrap"><div class="box-title">W26 Mark-Tier Cuts (Trim Downward from 7M)</div><details class="tier-cut" data-tier="3"><summary>If asked for 3 Marks (W26 Cut)</summary><div class="tier-cut-body">Define <strong>Props</strong> (read-only parent inputs) and <strong>State</strong> (mutable internal component memory) and write the <code>useState</code> syntax line.</div></details><details class="tier-cut" data-tier="4"><summary>If asked for 4 Marks (W26 Cut)</summary><div class="tier-cut-body">Write the <strong>Props vs State</strong> comparison table above and explain why state must be updated via <code>setCount</code> instead of direct assignment.</div></details><details class="tier-cut" data-tier="5"><summary>If asked for 5 Marks (W26 Cut)</summary><div class="tier-cut-body">Include the <strong>Props vs State</strong> table, explain <code>useState</code> functional updates, and write the React Counter component with Increase, Decrease, and Reset.</div></details></div>
@@ -2284,7 +2300,8 @@ app.post(&quot;/api/students&quot;, (req, res) =&gt; {
   students.push(s);
   res.status(201).json(s);
 });
-app.listen(5000, () =&gt; console.log(&quot;API on port 5000&quot;));</code></pre>
+app.listen(5000, () =&gt; console.log(&quot;API on port 5000&quot;));
+// Output: Cross-origin React requests allowed; POST returns 201 student JSON</code></pre>
 <div class="code-box-lbl">frontend/StudentList.jsx — React API Integration</div><pre class="code"><code>import { useEffect, useState } from &quot;react&quot;;
 
 export default function Students() {
@@ -2302,7 +2319,8 @@ export default function Students() {
   if (loading) return &lt;p&gt;Loading...&lt;/p&gt;;
   if (error) return &lt;p&gt;Error: {error}&lt;/p&gt;;
   return &lt;ul&gt;{list.map(s =&gt; &lt;li key={s.id}&gt;{s.name}&lt;/li&gt;)}&lt;/ul&gt;;
-}</code></pre>
+}
+// Renders: &quot;Loading...&quot; -&gt; &lt;ul&gt; of student names (or &quot;Error: ...&quot;)</code></pre>
 <div class="code-box-lbl">Optional Alternative — Compact Axios GET &amp; POST (instead of Fetch)</div><pre class="code"><code>import axios from &quot;axios&quot;;
 const API = &quot;http://localhost:5000/api/students&quot;;
 
@@ -2324,7 +2342,8 @@ async function addStudent() {
   } catch (err) {
     console.error(err.response?.status, err.message);
   }
-}</code></pre>
+}
+// Output: Logs parsed res.data automatically; HTTP 4xx/5xx enters catch()</code></pre>
 <div class="intuition-box"><div class="box-title">Exam Trap: <code>fetch()</code> Does Not Reject on HTTP 404/500</div><ul><li>Unlike Axios, <code>fetch()</code> only rejects on network failure — always check <code>if (!response.ok) throw new Error(response.status)</code> before <code>response.json()</code>.</li></ul></div>
 <p><strong>Conclusion:</strong> Proper CORS configuration paired with Fetch or Axios inside <code>useEffect</code> connects React frontends cleanly and securely to Express REST APIs.</p>
 
@@ -2459,7 +2478,8 @@ try {
   console.log(&quot;Error:&quot;, err.message);
 } finally {
   console.log(&quot;Done&quot;);
-}</code></pre>
+}
+// Output: &quot;Error: y is not defined&quot; followed by &quot;Done&quot;</code></pre>
 
 
 <h4>Quick Traces: Predict the Output (Exam Pitfalls)</h4>
@@ -2540,7 +2560,8 @@ const primes = nums.filter(isPrime);
 console.log(&quot;Primes:&quot;, primes); // [7, 11, 29]
 // Sample prompt check:
 const val = parseInt(prompt(&quot;Enter number:&quot;), 10);
-alert(isPrime(val) ? &quot;Prime&quot; : &quot;Not Prime&quot;);</code></pre></div>
+alert(isPrime(val) ? &quot;Prime&quot; : &quot;Not Prime&quot;);
+// Output: Logs Primes [7, 11, 29]; alerts &quot;Prime&quot; or &quot;Not Prime&quot;</code></pre></div>
   <div><div class="code-box-lbl">Program 2 (Optional): Birthday Countdown &amp; Student Object</div><pre class="code"><code>const student = { id: 101, name: &quot;Jay&quot;, scores: [78, 88, 92] };
 const avg = student.scores.reduce((s, x) =&gt; s + x, 0) / student.scores.length;
 
@@ -2552,7 +2573,8 @@ function daysLeft(month, day) {
   return Math.ceil((bday - now) / msPerDay);
 }
 console.log(`${student.name} Avg: ${avg.toFixed(1)}`);
-console.log(&quot;Days until birthday:&quot;, daysLeft(1, 20));</code></pre></div>
+console.log(&quot;Days until birthday:&quot;, daysLeft(1, 20));
+// Output: &quot;Jay Avg: 86.0&quot; and positive integer days remaining</code></pre></div>
 </div>
 <h4>Quick Traces: Predict the Output (Scope &amp; Mutation)</h4>
 <ul>
@@ -2572,11 +2594,13 @@ console.log(&quot;Days until birthday:&quot;, daysLeft(1, 20));</code></pre></di
   if (n &gt; 0) return &quot;Positive&quot;;
   if (n &lt; 0) return &quot;Negative&quot;;
   return &quot;Zero&quot;;
-}</code></pre>
+}
+// Output: checkSign(5)-&gt;&quot;Positive&quot; | checkSign(-2)-&gt;&quot;Negative&quot; | checkSign(0)-&gt;&quot;Zero&quot;</code></pre>
 
 <div class="code-box-lbl">Quick Check: Odd or Even Number</div><pre class="code"><code>function checkOddEven(n) {
   return n % 2 === 0 ? "Even" : "Odd";
-}</code></pre>
+}
+// Output: checkOddEven(4) -&gt; &quot;Even&quot; | checkOddEven(7) -&gt; &quot;Odd&quot;</code></pre>
 <p><strong>Conclusion:</strong> Combining clean helper functions with built-in <code>Math</code>, <code>Date</code>, and Array methods handles virtually all GTU JavaScript logic problems.</p>
 
 
@@ -2709,7 +2733,8 @@ console.log(&quot;Days until birthday:&quot;, daysLeft(1, 20));</code></pre></di
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-}</code></pre>
+}
+/* Renders: Border-box card, sticky nav, fixed FAB, evenly spaced flex row */</code></pre>
 
 <h4>Semantic HTML5 Page Layout with 30% Right Sidebar &amp; Fixed Button (<code>W25</code> 7M Regular)</h4>
 <div class="code-box-lbl">Semantic Layout (HTML + External Flexbox &amp; Fixed CSS)</div><pre class="code"><code>&lt;!-- index.html (linked to style.css) --&gt;
@@ -2726,7 +2751,8 @@ console.log(&quot;Days until birthday:&quot;, daysLeft(1, 20));</code></pre></di
 .layout { display: flex; gap: 16px; }
 main { flex: 1; }
 aside { width: 30%; background: #f3efe6; padding: 12px; }
-.help-btn { position: fixed; right: 20px; bottom: 20px; }</code></pre>
+.help-btn { position: fixed; right: 20px; bottom: 20px; }
+/* Renders: Header/nav, 70% main + 30% right aside, footer, fixed Help btn */</code></pre>
 <p><strong>Conclusion:</strong> Using <code>box-sizing: border-box</code> with Flexbox and sticky/fixed positioning creates predictable, collision-free modern layouts.</p>
 
 
@@ -2814,7 +2840,8 @@ getUsers();
 // 2. Local Storage (strings only — use JSON for objects)
 localStorage.setItem(&quot;user&quot;, JSON.stringify({ name: &quot;Jay&quot;, sem: 5 }));
 console.log(JSON.parse(localStorage.getItem(&quot;user&quot;)));
-localStorage.removeItem(&quot;user&quot;);</code></pre>
+localStorage.removeItem(&quot;user&quot;);
+// Output: Logs { name: &quot;Jay&quot;, sem: 5 }, then removes &quot;user&quot; key</code></pre>
 <div class="code-box-lbl">Fetch POST Example (Sending JSON Payload)</div><pre class="code"><code>async function createUser() {
   const res = await fetch(&quot;https://jsonplaceholder.typicode.com/users&quot;, {
     method: &quot;POST&quot;,
@@ -2823,7 +2850,8 @@ localStorage.removeItem(&quot;user&quot;);</code></pre>
   });
   if (!res.ok) throw new Error(&quot;HTTP &quot; + res.status);
   console.log(res.status, await res.json()); // 201 { name: &quot;Jay&quot;, branch: &quot;CE&quot;, id: 11 }
-}</code></pre>
+}
+// Output: Console logs 201 and created JSON object (throws on 4xx/5xx)</code></pre>
 <h4>Comparison: <code>localStorage</code> vs <code>sessionStorage</code> vs Cookies</h4>
 <p class="scroll-hint">← Scroll table →</p><div class="tbl-wrap"><table><thead><tr><th>Feature</th><th>localStorage</th><th>sessionStorage</th><th>HTTP Cookies</th></tr></thead><tbody><tr><td>Lifespan</td><td>Persists until cleared manually</td><td>Clears when tab closes</td><td>Expires per Max-Age / Expires</td></tr><tr><td>Storage Limit</td><td>~5 MB per origin</td><td>~5 MB per tab</td><td>~4 KB per cookie</td></tr><tr><td>Sent to Server?</td><td>Never (client-only)</td><td>Never (client-only)</td><td>Yes, every HTTP request</td></tr><tr><td>Tab Sharing</td><td>Shared across same-origin tabs</td><td>Isolated per single tab</td><td>Shared across same-origin tabs</td></tr><tr><td>JS API / Format</td><td>setItem / getItem (strings)</td><td>setItem / getItem (strings)</td><td>document.cookie (key=value)</td></tr><tr><td>Typical Use</td><td>Theme, cached prefs, cart</td><td>Multi-step form wizard</td><td>Auth sessions, CSRF tokens</td></tr></tbody></table></div>
 <div class="intuition-box"><div class="box-title">Exam Trap: <code>fetch()</code> Does Not Reject on HTTP 404/500</div><ul><li>Unlike Axios, <code>fetch()</code> only rejects on network failure — always check <code>if (!response.ok) throw new Error(response.status)</code> before <code>response.json()</code>.</li></ul></div>
@@ -2889,7 +2917,8 @@ app.get(&quot;/api/students&quot;, (req, res) =&gt; {
 app.post(&quot;/api/students&quot;, (req, res) =&gt; {
   if (!req.body.name) return res.status(400).json({ error: &quot;Name required&quot; });
   res.status(201).json({ created: req.body });
-});</code></pre>
+});
+// Output: GET -&gt; 200 {filter:{branch:&quot;CE&quot;,sem:&quot;5&quot;}} | POST -&gt; 201 {created:{...}}</code></pre>
 <figure class="fig"><svg class="sv" viewBox="0 0 700 164" role="img" aria-label="Figure: GET URL Query Parameters vs POST HTTP Request Body"><defs><marker id="ah-q022-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-line)"/></marker></defs>
 <rect x="16" y="16" width="440" height="58" rx="6" fill="var(--svg-hi)" stroke="var(--svg-line)" stroke-width="1.6"/>
 <text x="28" y="35" font-size="11" font-weight="700" fill="var(--primary)">GET — Query Parameters (Inside URL Line)</text>
@@ -2996,7 +3025,8 @@ async function getWeather() {
     out.textContent = &quot;Weather unavailable: &quot; + err.message;
   }
 }
-&lt;/script&gt;</code></pre>
+&lt;/script&gt;
+&lt;!-- Output: Displays live temp/condition JSON (or &quot;Weather unavailable&quot; error) --&gt;</code></pre>
 <div class="intuition-box"><div class="box-title">Exam Trap: <code>fetch()</code> Does Not Reject on HTTP 404/500</div><ul><li>Unlike Axios, <code>fetch()</code> only rejects on network failure — always check <code>if (!response.ok) throw new Error(response.status)</code> before <code>response.json()</code>.</li></ul></div>
 <p><strong>Conclusion:</strong> Mapping CRUD directly onto standard HTTP verbs enables clean client-server communication and effortless third-party public API integration.</p>
 
@@ -3085,6 +3115,7 @@ async function getWeather() {
     &quot;nodemon&quot;: &quot;^3.1.0&quot;
   }
 }</code></pre>
+<p class="tiny"><strong>Result:</strong> <code>npm install</code> installs Express into <code>dependencies</code> and Nodemon into <code>devDependencies</code> inside <code>node_modules/</code>.</p>
 <p><strong>Conclusion:</strong> Proper npm dependency management keeps Node.js and React projects portable, reproducible, and easy to maintain across teams.</p>
 
 
@@ -3272,13 +3303,15 @@ mongoose.connect(&quot;mongodb://127.0.0.1:27017/college&quot;)
   &quot;branch&quot;: &quot;CE&quot;,
   &quot;sem&quot;: 5
 }</code></pre>
+<p class="tiny"><strong>Returns:</strong> <code>201 Created</code> JSON with assigned student <code>id</code> and submitted fields.</p>
 <div class="code-box-lbl">2. Postman Tests Tab (JavaScript Assertions)</div><pre class="code"><code>pm.test(&quot;Status code is 201 Created&quot;, () =&gt; {
   pm.response.to.have.status(201);
 });
 pm.test(&quot;Response contains student name&quot;, () =&gt; {
   const json = pm.response.json(); // Matches Q12 / Q25 response
   pm.expect(json.name).to.eql(&quot;Jay Vegada&quot;);
-});</code></pre>
+});
+// Output: Postman Test Results shows PASS (green) if status=201 &amp; name matches</code></pre>
 <p><strong>Conclusion:</strong> Using Postman Collections, Environments, and <code>pm.test()</code> assertions standardizes API verification and accelerates backend debugging.</p>
 <div class="tier-cuts-wrap"><div class="box-title">W26 Mark-Tier Cuts (Trim Downward from 7M)</div><details class="tier-cut" data-tier="3"><summary>If asked for 3 Marks (W26 Cut)</summary><div class="tier-cut-body">Define <strong>Postman</strong> and list 4 core components (Request Builder, Params/Headers, Raw JSON Body, Collections).</div></details><details class="tier-cut" data-tier="4"><summary>If asked for 4 Marks (W26 Cut)</summary><div class="tier-cut-body">Explain the 5-step Postman API testing workflow from selecting the HTTP method to inspecting status codes.</div></details><details class="tier-cut" data-tier="5"><summary>If asked for 5 Marks (W26 Cut)</summary><div class="tier-cut-body">Draw the Postman workflow SVG, list the 5 testing steps, and write the sample JSON payload + <code>pm.test()</code> assertions.</div></details></div>
 <div class="keywords-section"><span class="keywords-label">Keywords for Examiner:</span><span class="kw-chip">Postman</span><span class="kw-chip">API Testing</span><span class="kw-chip">HTTP Method &amp; URL</span><span class="kw-chip">JSON Body &amp; Headers</span><span class="kw-chip">Status Code Check</span><span class="kw-chip">Collections &amp; Environments</span></div>
@@ -3537,7 +3570,8 @@ export default function NoticeFetcher() {
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/body&gt;
-&lt;/html&gt;</code></pre>
+&lt;/html&gt;
+&lt;!-- Renders: Dark navbar + responsive 1-col (mobile) -&gt; 3-col (desktop) grid --&gt;</code></pre>
 <p><strong>Conclusion:</strong> Bootstrap's 12-column Flexbox grid and utility classes cut CSS boilerplate while guaranteeing consistent mobile-first responsiveness.</p>
 
 
@@ -3779,7 +3813,8 @@ app.get(&quot;/dashboard/:id&quot;, async (req, res) =&gt; {
   const student = await Student.findById(req.params.id);
   // Safe tip: escape DB values or return res.json(student) to prevent XSS
   res.json({ name: student.name, spi: student.spi });
-});</code></pre>
+});
+// Output: Static serves fixed HTML; Dynamic returns live DB JSON per student ID</code></pre>
 <figure class="fig"><svg class="sv" viewBox="0 0 700 156" role="img" aria-label="Figure: Static vs Dynamic Website Request Flow"><defs><marker id="ah-q032-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-line)"/></marker></defs>
 <text x="20" y="20" font-size="11" font-weight="700" fill="var(--success)">Static Flow (Pre-built HTML/CSS/JS — Same for Every User)</text>
 <rect x="20" y="28" width="140" height="44" rx="6" fill="var(--svg-hi)" stroke="var(--svg-line)" stroke-width="1.5"/>
@@ -3921,7 +3956,8 @@ app.get(&quot;/dashboard/:id&quot;, async (req, res) =&gt; {
 
 // JS conversion:
 const obj = JSON.parse(&#x27;{&quot;name&quot;:&quot;Jay&quot;}&#x27;); // string -&gt; object
-const str = JSON.stringify(obj);             // object -&gt; string</code></pre>
+const str = JSON.stringify(obj);             // object -&gt; string
+// Output: obj.name === &quot;Jay&quot; | str === &#x27;{&quot;name&quot;:&quot;Jay&quot;}&#x27;</code></pre>
 
 
 
@@ -4017,7 +4053,8 @@ const str = JSON.stringify(obj);             // object -&gt; string</code></pre>
   text-align: center;
   line-height: 1.5;
 }
-.badge { background: rgba(255, 255, 0, 0.25); color: #111; } /* RGBA transparency */</code></pre>
+.badge { background: rgba(255, 255, 0, 0.25); color: #111; } /* RGBA transparency */
+/* Renders: Centered bold white text over cover image + soft yellow badge */</code></pre>
 <p><strong>Conclusion:</strong> Pairing accessible color contrast, properly sized background images, and readable fallback fonts keeps webpages crisp and easy to read across devices.</p>
 
 <div class="tier-cuts-wrap"><div class="box-title">W26 Mark-Tier Cuts (Trim Downward from 4M)</div><details class="tier-cut" data-tier="3"><summary>If asked for 3 Marks (W26 Cut)</summary><div class="tier-cut-body">List 4 <strong>CSS color formats</strong> (named, HEX, RGB/RGBA, HSL), 3 <strong>background properties</strong> (<code>background-color</code>, <code>image</code>, <code>size</code>), and 3 <strong>font/text properties</strong> (<code>font-family</code>, <code>font-size</code>, <code>text-align</code>).</div></details></div>
@@ -4117,7 +4154,8 @@ export default function TaskDashboard({ loggedIn, isAdmin }) {
       )}
     &lt;/section&gt;
   );
-}</code></pre>
+}
+// Renders: Login prompt if logged out; else keyed task list w/ Delete button</code></pre>
 <p><strong>Conclusion:</strong> Pair clean conditional guards with stable ID-keyed <code>.map()</code> lists to keep React UIs predictable and fast during updates.</p>
 
 <div class="tier-cuts-wrap"><div class="box-title">W26 Mark-Tier Cuts (Trim Downward from 7M)</div><details class="tier-cut" data-tier="3"><summary>If asked for 3 Marks (W26 Cut)</summary><div class="tier-cut-body">Name the 3 conditional rendering patterns (<code>if</code>, ternary <code>? :</code>, logical <code>&amp;&amp;</code>) and state why <code>key</code> is mandatory in <code>.map()</code>.</div></details><details class="tier-cut" data-tier="4"><summary>If asked for 4 Marks (W26 Cut)</summary><div class="tier-cut-body">Explain why <code>key=&#123;item.id&#125;</code> beats array index keys plus a 3–4 line <code>.map()</code> + <code>key</code> snippet (skip imports/state/wrapper for 4M).</div></details><details class="tier-cut" data-tier="5"><summary>If asked for 5 Marks (W26 Cut)</summary><div class="tier-cut-body">Include the reconciliation diagram above plus the <code>TaskDashboard.jsx</code> delete-by-ID example with ternary empty state.</div></details></div>
