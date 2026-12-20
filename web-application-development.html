@@ -684,7 +684,7 @@ body.focus-mode .tab-content { padding: 20px 20px 24px; }
         </div>
         <button type="button" class="hub-launch-btn interactive" onclick="openComparisonHub()">
           <span>⚖️ Comparison Hub</span>
-          <span class="mono">17 Tables</span>
+          <span class="mono">18 Tables</span>
         </button>
         <button type="button" class="hub-launch-btn interactive" onclick="openPracticeMode()">
           <span>🧪 Practice &amp; Trace Lab</span>
@@ -714,7 +714,7 @@ body.focus-mode .tab-content { padding: 20px 20px 24px; }
 
       <div class="stage0-banner">
         <div><strong>Web Application Development (BE05000281)</strong> · GTU Sem 5 · W26 Revised Format (Q1–Q3: 3+4+7 | Q4–Q5: 7+7)</div>
-        <div class="mono">36 Cards · 16 HIGH · 19 Predicted · 7 Pairs (P1–P7) · Press <strong>F</strong> for Focus Mode · <a href="https://forms.gle/muvZdCPieqquSxUb6" target="_blank" rel="noopener" style="color:var(--primary);font-weight:600;text-decoration:underline;">Feedback (Sem 5 / WAD) ↗</a></div>
+        <div class="mono">37 Cards · 20 HIGH · 20 Predicted · 9 Pairs (P1–P9) · Press <strong>F</strong> for Focus Mode · <a href="https://forms.gle/muvZdCPieqquSxUb6" target="_blank" rel="noopener" style="color:var(--primary);font-weight:600;text-decoration:underline;">Feedback (Sem 5 / WAD) ↗</a></div>
       </div>
 
       <div id="main-question-view" class="view-panel active">
@@ -1010,17 +1010,10 @@ body.focus-mode .tab-content { padding: 20px 20px 24px; }
     &lt;/tr&gt;
     &lt;tr&gt;&lt;td&gt;Science&lt;/td&gt;&lt;td&gt;A&lt;/td&gt;&lt;/tr&gt;
     &lt;tr&gt;&lt;td&gt;English&lt;/td&gt;&lt;td&gt;A&lt;/td&gt;&lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td rowspan=&quot;3&quot;&gt;103&lt;/td&gt;
-      &lt;td rowspan=&quot;3&quot;&gt;XYZ&lt;/td&gt;
-      &lt;td&gt;Maths&lt;/td&gt;
-      &lt;td&gt;A&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;&lt;td&gt;Science&lt;/td&gt;&lt;td&gt;A&lt;/td&gt;&lt;/tr&gt;
-    &lt;tr&gt;&lt;td&gt;English&lt;/td&gt;&lt;td&gt;B&lt;/td&gt;&lt;/tr&gt;
   &lt;/table&gt;
 &lt;/body&gt;
-&lt;/html&gt;</code></pre>
+&lt;/html&gt;
+&lt;!-- Renders: 2-student (101, 102) merged grade table (rowspan + colspan) --&gt;</code></pre>
 <p class="tiny"><em>Prompt variants:</em> The same <code>rowspan</code>/<code>colspan</code> + CSS column/row striping pattern also solves <strong>Class Timetable</strong> and <strong>Health Chart</strong> exam questions.</p>
 <p><strong>Conclusion:</strong> Pairing semantic table sections with accurate <code>rowspan</code>/<code>colspan</code> cell counts ensures clean, bug-free layouts in exam coding questions.</p>
 
@@ -1295,6 +1288,7 @@ body.focus-mode .tab-content { padding: 20px 20px 24px; }
   <li><strong>Core DOM/BOM Objects:</strong> <code>document</code> (controls page content &amp; elements) and <code>window</code> (controls browser tab, alerts &amp; timers).</li>
 </ul>
 <h4>Exam Program: Dynamic Ordered List &amp; Dynamic Button (Covers Both S26 Q3c &amp; Q3c OR)</h4>
+<p class="tiny"><em>Exam memorization tip:</em> For a 7M exam answer, memorize <strong>1</strong> dynamic builder (list <em>or</em> table) using the 4-step pattern: <code>createElement</code> → <code>textContent</code> → <code>setAttribute</code> → <code>appendChild</code> (~12–15 lines).</p>
 <div class="code-box-lbl">Complete Dynamic DOM Program (S26 Q3c + Q3c OR)</div><pre class="code"><code>&lt;!DOCTYPE html&gt;
 &lt;html&gt;
 &lt;body&gt;
@@ -1425,6 +1419,7 @@ body.focus-mode .tab-content { padding: 20px 20px 24px; }
   <li><strong>Window Events:</strong> <code>DOMContentLoaded</code>, <code>load</code>, <code>resize</code>, <code>scroll</code>.</li>
 </ul>
 <h4>Part 1 — Student Registration Form Validation (S24 Q3c &amp; S25 Q3b)</h4>
+<p class="tiny"><em>Exam memorization tip:</em> For a 7M exam answer, memorize <strong>1</strong> validation function (~15 lines) + <strong>1</strong> <code>addEventListener</code> snippet (~8 lines) — you do not need all 4 blocks in one answer.</p>
 <div class="code-box-lbl">Client-Side Form Validation Script</div><pre class="code"><code>&lt;form onsubmit=&quot;return validate()&quot;&gt;
   Roll: &lt;input id=&quot;roll&quot;&gt;&lt;br&gt;
   Name: &lt;input id=&quot;sname&quot;&gt;&lt;br&gt;
@@ -2024,7 +2019,8 @@ app.delete(&quot;/students/:id&quot;, (req, res) =&gt; {
   res.status(200).json({ message: &quot;Deleted&quot; });
 });
 
-app.listen(3000, () =&gt; console.log(&quot;Server on port 3000&quot;));</code></pre>
+app.listen(3000, () =&gt; console.log(&quot;Server on port 3000&quot;));
+// Output: GET 200 JSON | POST 201 created | PUT/DELETE 200 or 404</code></pre>
 <p><strong>Conclusion:</strong> Express.js middleware chaining and clean REST routing provide the industry-standard backend foundation for full-stack JavaScript applications.</p>
 
 <div class="tier-cuts-wrap"><div class="box-title">W26 Mark-Tier Cuts (Trim Downward from 7M)</div><details class="tier-cut" data-tier="3"><summary>If asked for 3 Marks (W26 Cut)</summary><div class="tier-cut-body">Define <strong>Express.js</strong> and <strong>RESTful Service</strong> (stateless resource-based API using standard HTTP verbs), and write 1 example endpoint per CRUD verb.</div></details><details class="tier-cut" data-tier="4"><summary>If asked for 4 Marks (W26 Cut)</summary><div class="tier-cut-body">Explain <strong>Express Middleware</strong> (<code>(req, res, next)</code>) with <code>app.use(express.json())</code> plus 1 middleware line and 1 <code>GET</code> route snippet (3–5 lines; no full server setup needed for 4M).</div></details><details class="tier-cut" data-tier="5"><summary>If asked for 5 Marks (W26 Cut)</summary><div class="tier-cut-body">Draw the <strong>Express Pipeline Diagram</strong> above, list 4 Express features, and write GET + POST routes for <code>/api/students</code>.</div></details></div>
@@ -2272,6 +2268,7 @@ function addTwoRight() {
 <h4>Comparison: Fetch API vs Axios in React</h4>
 <p class="scroll-hint">← Scroll table →</p><div class="tbl-wrap"><table><thead><tr><th>Feature</th><th>Fetch API</th><th>Axios Library</th></tr></thead><tbody><tr><td>Installation</td><td>Built natively into modern browsers</td><td>External npm package (npm i axios)</td></tr><tr><td>JSON Parsing</td><td>Requires manual await response.json()</td><td>Auto-parses JSON in response.data</td></tr><tr><td>HTTP Error Handling</td><td>Only rejects on network failures</td><td>Auto-rejects on 4xx/5xx status codes</td></tr><tr><td>Request Timeout</td><td>Needs manual AbortController setup</td><td>Built-in timeout configuration option</td></tr><tr><td>Interceptors</td><td>Not natively supported out-of-box</td><td>Built-in request/response interceptors</td></tr><tr><td>Bundle Size</td><td>Zero extra bundle weight</td><td>Adds small library footprint</td></tr></tbody></table></div>
 <h4>Full-Stack Code: Express CORS Backend + React Fetch Client (QB35 Q37 &amp; Q38)</h4>
+<p class="tiny"><em>Exam memorization tip:</em> For a 7M exam answer, write Express <code>app.use(cors())</code> (5 lines) + <strong>either</strong> Fetch <strong>or</strong> Axios (~12 lines) — never both.</p>
 <div class="code-box-lbl">backend/server.js — Enabling CORS</div><pre class="code"><code>// Setup: npm install express cors
 const express = require(&quot;express&quot;);
 const cors = require(&quot;cors&quot;);
@@ -2485,7 +2482,7 @@ try {
     </div>
     <h1 class="question-title">Explain JavaScript Loops, Functions, Arrays, and Objects; Write JS Programs for Prime Check &amp; Birthday Countdown</h1>
     <div class="q-meta-row"><span class="badge badge-medium" role="status">MEDIUM</span><span class="stars" aria-label="Probability 2 of 3">★★</span><span class="co-chip">U3 · CO-3</span><span class="marks-chip">7M</span></div>
-    <div class="q-appearances">Signals: 8 hits / 7 of 7 papers (W25 Q3c/Q3c OR 7M, W24 Q3b/Q4c, S26 Q3a + 3160713) · REG-HEAVY</div>
+    <div class="q-appearances">Signals: 8 hits / 7 of 7 papers (Top MED!) (W25 Q3c/Q3c OR 7M, W24 Q3b/Q4c, S26 Q3a + 3160713) · REG-HEAVY</div>
   </div>
   <div class="tab-bar" data-qid="q018-js-control-flow-functions-arrays">
     <button type="button" class="tab active" data-tab="answer" data-qid="q018-js-control-flow-functions-arrays" aria-label="Exam Answer" onclick="switchTab(this)"><span class="tab-emoji" aria-hidden="true">📝</span><span class="tab-label">Exam Answer</span></button>
@@ -3188,16 +3185,10 @@ app.delete(&quot;/students/:id&quot;, async (req, res) =&gt; {
   } catch (err) { res.status(400).json({ error: err.message }); }
 });
 
-// Connect to MongoDB first, then start the server
-async function start() {
-  try {
-    await mongoose.connect(process.env.DB_URI || &quot;mongodb://127.0.0.1:27017/college&quot;);
-    app.listen(3000, () =&gt; console.log(&quot;DB connected · Server on port 3000&quot;));
-  } catch (err) {
-    console.error(&quot;DB connection failed:&quot;, err.message);
-  }
-}
-start();</code></pre>
+mongoose.connect(&quot;mongodb://127.0.0.1:27017/college&quot;)
+  .then(() =&gt; app.listen(3000, () =&gt; console.log(&quot;DB OK · Port 3000&quot;)))
+  .catch((err) =&gt; console.error(&quot;DB error:&quot;, err.message));
+// Output: 201 Created | 200 OK JSON | 400 Invalid | 404 Not Found</code></pre>
 <p><strong>Conclusion:</strong> Asynchronous database drivers with parameterized queries or schemas make Express backends persistent, scalable, and resistant to injection attacks.</p>
 
 
@@ -3323,7 +3314,7 @@ pm.test(&quot;Response contains student name&quot;, () =&gt; {
     <li><strong>JWT (JSON Web Token):</strong> Server signs a compact <code>Header.Payload.Signature</code> token sent via <code>Authorization: Bearer &lt;token&gt;</code> (stateless, ideal for REST APIs &amp; React).</li>
   </ul>
 </div>
-<figure class="fig"><svg class="sv" viewBox="0 0 760 120" role="img" aria-label="Figure: JWT Authentication and Authorization Flow"><defs><marker id="ah-q027-1" viewBox="0 0 10 10" refX="9" refy="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-line)"></path></marker></defs>
+<figure class="fig"><svg class="sv" viewBox="0 0 760 120" role="img" aria-label="Figure: JWT Authentication and Authorization Flow"><defs><marker id="ah-q027-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-line)"></path></marker></defs>
 <rect x="16" y="22" width="146" height="72" rx="8" fill="var(--svg-hi)" stroke="var(--svg-line)" stroke-width="1.6"></rect>
 <text x="89" y="52" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--primary)">1. POST /login</text>
 <text x="89" y="72" text-anchor="middle" font-size="10" fill="var(--text-sec)">Email + Password</text>
@@ -3349,12 +3340,13 @@ const app = express();
 app.use(express.json());
 
 // Sample in-memory user record (replace with DB lookup + bcrypt.compare in production)
+const SECRET = &quot;secret_key&quot;; // Use process.env in production
 const demoUser = { _id: &quot;u101&quot;, email: &quot;prof@ait.edu&quot;, role: &quot;faculty&quot; };
 
 // 1. Login Route — issues signed JWT after verifying credentials
 app.post(&quot;/login&quot;, (req, res) =&gt; {
   if (req.body.email !== demoUser.email) return res.status(401).json({ error: &quot;Invalid login&quot; });
-  const token = jwt.sign({ id: demoUser._id, role: demoUser.role }, process.env.JWT_SECRET, { expiresIn: &quot;1h&quot; });
+  const token = jwt.sign({ id: demoUser._id, role: demoUser.role }, SECRET, { expiresIn: &quot;1h&quot; });
   res.json({ token });
 });
 
@@ -3363,7 +3355,7 @@ function authenticate(req, res, next) {
   const token = req.headers.authorization?.split(&quot; &quot;)[1];
   if (!token) return res.status(401).json({ error: &quot;Token missing&quot; });
   try {
-    req.user = jwt.verify(token, process.env.JWT_SECRET);
+    req.user = jwt.verify(token, SECRET);
     next();
   } catch { res.status(401).json({ error: &quot;Invalid or expired token&quot; }); }
 }
@@ -3374,7 +3366,8 @@ const authorizeRole = role =&gt; (req, res, next) =&gt;
 
 // Protected route handler
 const deleteMarks = (req, res) =&gt; res.json({ deletedId: req.params.id, by: req.user.id });
-app.delete(&quot;/api/marks/:id&quot;, authenticate, authorizeRole(&quot;faculty&quot;), deleteMarks);</code></pre>
+app.delete(&quot;/api/marks/:id&quot;, authenticate, authorizeRole(&quot;faculty&quot;), deleteMarks);
+// Output: 401 missing/invalid token | 403 wrong role | 200 deletedId JSON</code></pre>
 
 <h4>Comparison: Cookies vs Server Session vs LocalStorage</h4>
 <p class="scroll-hint">← Scroll table →</p><div class="tbl-wrap"><table><thead><tr><th>Feature</th><th>HTTP Cookies</th><th>Server Session</th><th>localStorage</th></tr></thead><tbody><tr><td>Storage Location</td><td>Browser (sent in HTTP header)</td><td>Server memory / Redis / DB</td><td>Browser (client-side only)</td></tr><tr><td>Size Limit</td><td>~4 KB per cookie</td><td>Server RAM/DB (virtually unlimited)</td><td>~5 MB per origin</td></tr><tr><td>Sent on Every Request?</td><td>Yes, automatically via Cookie header</td><td>Only tiny Session ID cookie</td><td>Never (attached manually by JS)</td></tr><tr><td>Lifespan</td><td>Expires / Max-Age or browser close</td><td>Idle timeout or logout invalidates</td><td>Persists until manually cleared</td></tr><tr><td>Security Sensitivity</td><td>Exposed unless HttpOnly + Secure</td><td>High; sensitive data stays on server</td><td>XSS-readable; avoid raw secrets</td></tr><tr><td>JS Access</td><td>document.cookie (unless HttpOnly)</td><td>Indirect via server endpoints</td><td>localStorage.setItem / getItem</td></tr><tr><td>Primary Use Case</td><td>Session ID, CSRF, small preferences</td><td>Auth state, banking, shopping cart</td><td>Theme, UI cache, draft state</td></tr></tbody></table></div>
@@ -3407,74 +3400,66 @@ app.delete(&quot;/api/marks/:id&quot;, authenticate, authorizeRole(&quot;faculty
     <div class="question-shell">
       <div class="answer-body">
 
-<p>In React, <strong><code>useEffect</code></strong> runs side effects after rendering, <strong>Conditional Rendering</strong> displays UI branches based on state, and <strong>List Rendering</strong> maps arrays into keyed elements.</p>
-<div class="simple-box"><strong>In simple words:</strong> <code>useEffect</code> runs side effects on mount, ternary/<code>&amp;&amp;</code> toggles UI blocks, and <code>.map()</code> renders keyed lists.</div>
+<p>The <strong><code>useEffect</code></strong> hook runs side effects (such as API fetches, timers, or subscriptions) <em>after</em> React renders a component.</p>
+<div class="simple-box"><strong>In simple words:</strong> <code>useEffect</code> runs extra work right after JSX paints, controls <em>when</em> it re-runs with a dependency array, and cleans up on unmount.</div>
 <div class="intuition-box">
-  <div class="box-title">Quick Example: The 3 <code>useEffect</code> Dependency Array Modes</div>
+  <div class="box-title">The 3 <code>useEffect</code> Dependency Array Modes</div>
   <ul>
-    <li><strong>No array:</strong> Runs after <em>every</em> render (rarely wanted; risks infinite loops).</li>
-    <li><strong>Empty array <code>[]</code>:</strong> Runs <em>only once</em> on initial component mount (ideal for API fetch).</li>
-    <li><strong>State array <code>[query]</code>:</strong> Runs on mount and re-runs whenever <code>query</code> changes.</li>
+    <li><strong>No array:</strong> Runs after <em>every</em> render (avoid; risks infinite loops).</li>
+    <li><strong>Empty array <code>[]</code>:</strong> Runs <em>only once</em> on mount (ideal for initial API fetch).</li>
+    <li><strong>State array <code>[query]</code>:</strong> Runs on mount and whenever <code>query</code> changes.</li>
   </ul>
 </div>
-<figure class="fig"><svg class="sv" viewBox="0 0 700 120" role="img" aria-label="Figure: React useEffect Lifecycle, Conditional Branching, and Keyed List Rendering"><defs><marker id="ah-q028-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-line)"/></marker></defs>
+<figure class="fig"><svg class="sv" viewBox="0 0 700 120" role="img" aria-label="Figure: React useEffect Hook Lifecycle — Mount, Effect, Dependency Re-run, and Cleanup"><defs><marker id="ah-q028-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-line)"/></marker></defs>
 <rect x="14" y="18" width="148" height="84" rx="6" fill="var(--svg-hi)" stroke="var(--svg-line)" stroke-width="1.6"/>
 <text x="88" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="var(--primary)">1. Component Mount</text>
-<text x="88" y="60" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">Initial JSX Renders</text>
+<text x="88" y="60" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">Initial JSX paints</text>
 <text x="88" y="78" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">loading = true</text>
 <line x1="162" y1="60" x2="190" y2="60" stroke="var(--svg-line)" stroke-width="1.6" marker-end="url(#ah-q028-1)"/>
 <rect x="192" y="18" width="160" height="84" rx="6" fill="var(--svg-fill)" stroke="var(--editorial)" stroke-width="1.6"/>
-<text x="272" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="var(--editorial)">2. useEffect([deps])</text>
-<text x="272" y="60" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">Runs async fetch()</text>
-<text x="272" y="78" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">Returns cleanup fn</text>
+<text x="272" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="var(--editorial)">2. Run Effect Body</text>
+<text x="272" y="60" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">fetch() / timer / listener</text>
+<text x="272" y="78" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">setState updates data</text>
 <line x1="352" y1="60" x2="380" y2="60" stroke="var(--svg-line)" stroke-width="1.6" marker-end="url(#ah-q028-1)"/>
 <rect x="382" y="18" width="150" height="84" rx="6" fill="var(--svg-hi)" stroke="var(--svg-line)" stroke-width="1.6"/>
-<text x="457" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="var(--primary)">3. setState Update</text>
-<text x="457" y="60" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">Conditional ? : / &amp;&amp;</text>
-<text x="457" y="78" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">Re-renders UI branch</text>
+<text x="457" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="var(--primary)">3. Dep Change</text>
+<text x="457" y="60" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">If [dep] changed:</text>
+<text x="457" y="78" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">cleanup -&gt; re-run</text>
 <line x1="532" y1="60" x2="560" y2="60" stroke="var(--svg-line)" stroke-width="1.6" marker-end="url(#ah-q028-1)"/>
 <rect x="562" y="18" width="124" height="84" rx="6" fill="var(--svg-fill)" stroke="var(--success)" stroke-width="1.6"/>
-<text x="624" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="var(--success)">4. .map() + key</text>
-<text x="624" y="60" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">&lt;li key={item.id}&gt;</text>
-<text x="624" y="78" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">Fast VDOM diffing</text>
-</svg><figcaption class="figcap">Figure: React useEffect Execution Cycle, Conditional Branching &amp; Keyed List Rendering</figcaption></figure>
-<h4>Key Patterns for Full Marks</h4>
+<text x="624" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="var(--success)">4. Unmount</text>
+<text x="624" y="60" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">Runs cleanup fn</text>
+<text x="624" y="78" text-anchor="middle" font-size="9.5" fill="var(--text-sec)">No memory leaks</text>
+</svg><figcaption class="figcap">Figure: React <code>useEffect</code> Execution Lifecycle (Mount → Effect → Dependency Re-run → Cleanup on Unmount)</figcaption></figure>
+<h4>Key <code>useEffect</code> Rules for Full Marks</h4>
 <ul>
-  <li><strong>Cleanup Return Function:</strong> Returning <code>() =&gt; clearInterval(id)</code> inside <code>useEffect</code> runs before the next effect execution and on unmount to prevent memory leaks.</li>
-  <li><strong>Conditional Rendering:</strong> Use ternary (<code>cond ? A : B</code>) for two branches and logical AND (<code>isAdmin &amp;&amp; &lt;Btn /&gt;</code>) for optional UI.</li>
-  <li><strong>Why <code>key</code> Is Mandatory in <code>map()</code>:</strong> A stable unique <code>key=&#123;item.id&#125;</code> lets React's Virtual DOM track inserted, updated, or deleted list rows accurately.</li>
+  <li><strong>No Async Callback Directly:</strong> Write an inner <code>async</code> function or <code>.then()</code> chain — never pass <code>async () =&gt;</code> directly to <code>useEffect</code>.</li>
+  <li><strong>Cleanup Return Function:</strong> Returning <code>() =&gt; clearInterval(id)</code> (or setting <code>active = false</code>) runs before the next re-run and on unmount to prevent leaks.</li>
+  <li><strong>Error Guard:</strong> Always check <code>if (!res.ok) throw new Error(res.status)</code> so HTTP <code>404/500</code> triggers <code>.catch()</code>.</li>
 </ul>
-<div class="code-box-lbl">NoticeBoard.jsx — useEffect Cleanup, Conditional &amp; Keyed List Rendering</div><pre class="code"><code>import { useEffect, useState } from &quot;react&quot;;
+<div class="code-box-lbl">NoticeFetcher.jsx — <code>useEffect</code> API Fetch &amp; Unmount Cleanup</div><pre class="code"><code>import { useEffect, useState } from &quot;react&quot;;
 
-export default function NoticeBoard({ loggedIn }) {
-  const [notices, setNotices] = useState([]);
-  const [loading, setLoading] = useState(true);
+export default function NoticeFetcher() {
+  const [count, setCount] = useState(0);
+  const [status, setStatus] = useState(&quot;Loading...&quot;);
 
   useEffect(() =&gt; {
     let active = true;
     fetch(&quot;/api/notices&quot;)
-      .then((res) =&gt; { if (!res.ok) throw new Error(&quot;Failed&quot;); return res.json(); })
-      .then((data) =&gt; { if (active) { setNotices(data); setLoading(false); } })
-      .catch(() =&gt; { if (active) setLoading(false); });
-    return () =&gt; { active = false; }; // Cleanup prevents updates after unmount (e.g., clearInterval)
-  }, []); // Empty array [] = run once on mount
+      .then((res) =&gt; { if (!res.ok) throw new Error(&quot;HTTP &quot; + res.status); return res.json(); })
+      .then((data) =&gt; { if (active) { setCount(data.length); setStatus(&quot;Loaded&quot;); } })
+      .catch((err) =&gt; { if (active) setStatus(&quot;Error: &quot; + err.message); });
+    return () =&gt; { active = false; }; // Cleanup cancels stale state updates on unmount
+  }, []); // [] = run once after initial mount
 
-  if (!loggedIn) return &lt;p&gt;Please login to view notices.&lt;/p&gt;;
-  return (
-    &lt;section&gt;
-      &lt;h3&gt;Department Notices&lt;/h3&gt;
-      {loading ? &lt;p&gt;Loading notices...&lt;/p&gt; : (
-        &lt;ul&gt;{notices.map((n) =&gt; &lt;li key={n.id}&gt;{n.title}&lt;/li&gt;)}&lt;/ul&gt;
-      )}
-    &lt;/section&gt;
-  );
-}</code></pre>
-<p class="tiny"><em>Anti-over-fusing split:</em> See <strong>Q37</strong> for dedicated Conditional Rendering &amp; Keyed List Rendering (<code>.map()</code> + <code>key</code>).</p>
-<p><strong>Conclusion:</strong> Mastering <code>useEffect</code> dependencies, conditional branches, and keyed list mapping covers the core dynamic rendering patterns of every React app.</p>
+  return &lt;p&gt;{status} ({count} notices)&lt;/p&gt;;
+}
+// Renders: &quot;Loading... (0 notices)&quot; -&gt; &quot;Loaded (5 notices)&quot;</code></pre>
+<p class="tiny"><em>Companion card:</em> See <strong>Q37</strong> for Conditional Rendering (<code>? :</code> / <code>&amp;&amp;</code>) and Keyed List Rendering (<code>.map()</code> + <code>key</code>).</p>
+<p><strong>Conclusion:</strong> Pairing the right dependency array with a cleanup return function keeps React side effects predictable, leak-free, and safe against race conditions.</p>
 
-
-<div class="tier-cuts-wrap"><div class="box-title">W26 Mark-Tier Cuts (Trim Downward from 7M)</div><details class="tier-cut" data-tier="3"><summary>If asked for 3 Marks (W26 Cut)</summary><div class="tier-cut-body">Explain the 3 <code>useEffect</code> dependency modes (omitted, <code>[]</code>, <code>[dep]</code>) and why <code>key</code> is required in <code>.map()</code>.</div></details><details class="tier-cut" data-tier="4"><summary>If asked for 4 Marks (W26 Cut)</summary><div class="tier-cut-body">Explain React <strong>Conditional Rendering</strong> (ternary <code>? :</code> vs logical <code>&amp;&amp;</code>) and <code>useEffect</code> cleanup.</div></details><details class="tier-cut" data-tier="5"><summary>If asked for 5 Marks (W26 Cut)</summary><div class="tier-cut-body">Draw the <code>useEffect</code> lifecycle SVG and write the complete <code>NoticeBoard.jsx</code> component with loading state and keyed list.</div></details></div>
-<div class="keywords-section"><span class="keywords-label">Keywords for Examiner:</span><span class="kw-chip">useEffect Hook</span><span class="kw-chip">Side Effects</span><span class="kw-chip">Dependency Array</span><span class="kw-chip">Cleanup Function</span><span class="kw-chip">Conditional Rendering</span><span class="kw-chip">Ternary &amp; Logical &amp;&amp;</span><span class="kw-chip">Array.map()</span><span class="kw-chip">Unique key Prop</span></div>
+<div class="tier-cuts-wrap"><div class="box-title">W26 Mark-Tier Cuts (Trim Downward from 7M)</div><details class="tier-cut" data-tier="3"><summary>If asked for 3 Marks (W26 Cut)</summary><div class="tier-cut-body">Define <code>useEffect</code> and list the 3 dependency-array modes (omitted, <code>[]</code>, <code>[dep]</code>).</div></details><details class="tier-cut" data-tier="4"><summary>If asked for 4 Marks (W26 Cut)</summary><div class="tier-cut-body">Explain <code>useEffect</code> cleanup with a 3–4 line <code>return () =&gt; clearInterval(id)</code> snippet (skip full component wrapper).</div></details><details class="tier-cut" data-tier="5"><summary>If asked for 5 Marks (W26 Cut)</summary><div class="tier-cut-body">Draw the 4-stage <code>useEffect</code> lifecycle SVG and show <code>NoticeFetcher.jsx</code> fetching once on mount with cleanup.</div></details></div>
+<div class="keywords-section"><span class="keywords-label">Keywords for Examiner:</span><span class="kw-chip">useEffect Hook</span><span class="kw-chip">Side Effects</span><span class="kw-chip">Dependency Array</span><span class="kw-chip">Empty Array []</span><span class="kw-chip">Cleanup Function</span><span class="kw-chip">res.ok Guard</span><span class="kw-chip">API Fetching</span><span class="kw-chip">Component Unmount</span></div>
       </div>
       <aside class="toc-rail" aria-label="On this question"></aside>
     </div>
@@ -3724,23 +3709,18 @@ export default function NoticeBoard({ loggedIn }) {
   &lt;link rel=&quot;canonical&quot; href=&quot;https://example.com/wad&quot;&gt;
 &lt;/head&gt;
 
-// 2. Express Backend CAPTCHA Verification
-const express = require(&quot;express&quot;);
-const app = express();
-app.use(express.urlencoded({ extended: true })); // Parses form-submitted CAPTCHA token
-app.use(express.json());
-
+// 2. Conceptual Server CAPTCHA Token Check (POST /signup)
 app.post(&quot;/signup&quot;, async (req, res) =&gt; {
   const token = req.body[&quot;g-recaptcha-response&quot;];
   if (!token) return res.status(400).send(&quot;CAPTCHA missing&quot;);
-  try {
-    const body = new URLSearchParams({ secret: process.env.RECAPTCHA_SECRET, response: token });
-    const verify = await fetch(&quot;https://www.google.com/recaptcha/api/siteverify&quot;, { method: &quot;POST&quot;, body });
-    const result = await verify.json();
-    if (!result.success) return res.status(403).send(&quot;Bot detected&quot;);
-    res.status(201).send(&quot;Human verified &amp; registered&quot;);
-  } catch { res.status(502).send(&quot;Verification failed&quot;); }
-});</code></pre>
+  const check = await fetch(&quot;https://www.google.com/recaptcha/api/siteverify&quot;, {
+    method: &quot;POST&quot;,
+    body: new URLSearchParams({ secret: &quot;YOUR_SECRET&quot;, response: token })
+  });
+  const { success } = await check.json();
+  res.status(success ? 201 : 403).send(success ? &quot;Human verified&quot; : &quot;Bot blocked&quot;);
+});
+// Output: 201 &quot;Human verified&quot; | 400 missing | 403 &quot;Bot blocked&quot;</code></pre>
 
 <h4>6-Step End-to-End SEO Process (<code>QB48</code> 7M Pattern)</h4>
 <ol>
@@ -4038,15 +4018,6 @@ const str = JSON.stringify(obj);             // object -&gt; string</code></pre>
   line-height: 1.5;
 }
 .badge { background: rgba(255, 255, 0, 0.25); color: #111; } /* RGBA transparency */</code></pre>
-
-<h4>Bonus Wild Card (100% Winter Regular): CSS3 <code>@keyframes</code> Animations</h4>
-<p class="tiny"><em>Not explicitly listed in BE05000281 M2, but asked for 7M in both W24 &amp; W25 Regular — keep as 10-minute insurance.</em></p>
-<div class="code-box-lbl">Infinite Color + Position Div Animation</div><pre class="code"><code>@keyframes slideBox {
-  0%   { background: #e11d48; transform: translateX(0); }
-  50%  { background: #f59e0b; transform: translateX(120px); }
-  100% { background: #10b981; transform: translateX(0); }
-}
-.box { animation: slideBox 3s ease-in-out infinite; }</code></pre>
 <p><strong>Conclusion:</strong> Pairing accessible color contrast, properly sized background images, and readable fallback fonts keeps webpages crisp and easy to read across devices.</p>
 
 <div class="tier-cuts-wrap"><div class="box-title">W26 Mark-Tier Cuts (Trim Downward from 4M)</div><details class="tier-cut" data-tier="3"><summary>If asked for 3 Marks (W26 Cut)</summary><div class="tier-cut-body">List 4 <strong>CSS color formats</strong> (named, HEX, RGB/RGBA, HSL), 3 <strong>background properties</strong> (<code>background-color</code>, <code>image</code>, <code>size</code>), and 3 <strong>font/text properties</strong> (<code>font-family</code>, <code>font-size</code>, <code>text-align</code>).</div></details></div>
@@ -4355,6 +4326,18 @@ export default function TaskDashboard({ loggedIn, isAdmin }) {
   </div>
   <div class="comp-inner"><p class="scroll-hint">← Scroll table →</p><div class="tbl-wrap"><table><thead><tr><th>Feature</th><th>HTTP</th><th>HTTPS</th></tr></thead><tbody><tr><td>Full Form</td><td>Hypertext Transfer Protocol</td><td>HTTP Secure (HTTP over TLS/SSL)</td></tr><tr><td>Default Port</td><td>TCP Port 80</td><td>TCP Port 443</td></tr><tr><td>Encryption</td><td>Plaintext; vulnerable to eavesdropping</td><td>Encrypted via TLS/SSL handshake</td></tr><tr><td>SSL/TLS Certificate</td><td>Not required</td><td>CA-signed certificate mandatory</td></tr><tr><td>URL Prefix &amp; Trust</td><td>http:// (browser warns Not Secure)</td><td>https:// (padlock icon; SEO boost)</td></tr><tr><td>Ideal Use Cases</td><td>Local demos, non-sensitive public info</td><td>Login, banking, payments, REST APIs</td></tr></tbody></table></div></div>
   <p class="comp-tradeoff"><strong>Exam Trade-off:</strong> Always use HTTPS in production — POST alone does not encrypt payloads; TLS/SSL on port 443 protects both URLs and bodies.</p>
+</article>
+        
+<article class="card comp-card" data-comp-search="c18 domain name vs web hosting u7 co-5     feature  domain name  web hosting      core role  human-readable website street address  server storage holding website files    analogy  house address on a map  actual land and building structure    managed by  icann registrars (godaddy, namecheap)  cloud/host providers (aws, vercel)    technical link  maps to ip via dns records  provides ip, cpu, ram, storage    cost model  annual domain registration renewal  monthly/yearly server usage plans    example  gtustudyhub.com  aws ec2, hostinger, github pages    ">
+  <div class="comp-card-head">
+    <div>
+      <span class="q-kicker">C18 · U7 · CO-5</span>
+      <h3 class="comp-title">Domain Name vs Web Hosting</h3>
+    </div>
+    <button type="button" class="nav-btn interactive" onclick="jumpFromHub('q016-hosting-domain-dns-deployment')">Open T31 →</button>
+  </div>
+  <div class="comp-inner"><p class="scroll-hint">← Scroll table →</p><div class="tbl-wrap"><table><thead><tr><th>Feature</th><th>Domain Name</th><th>Web Hosting</th></tr></thead><tbody><tr><td>Core Role</td><td>Human-readable website street address</td><td>Server storage holding website files</td></tr><tr><td>Analogy</td><td>House address on a map</td><td>Actual land and building structure</td></tr><tr><td>Managed By</td><td>ICANN registrars (GoDaddy, Namecheap)</td><td>Cloud/host providers (AWS, Vercel)</td></tr><tr><td>Technical Link</td><td>Maps to IP via DNS records</td><td>Provides IP, CPU, RAM, storage</td></tr><tr><td>Cost Model</td><td>Annual domain registration renewal</td><td>Monthly/yearly server usage plans</td></tr><tr><td>Example</td><td>gtustudyhub.com</td><td>AWS EC2, Hostinger, GitHub Pages</td></tr></tbody></table></div></div>
+  <p class="comp-tradeoff"><strong>Exam Trade-off:</strong> A domain gives users a memorable address; hosting stores and serves the actual site files via DNS-mapped IP.</p>
 </article>
         </div>
       </section>

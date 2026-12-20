@@ -17,9 +17,9 @@ Interactive, self-contained exam preparation hubs for **Gujarat Technological Un
 | `BE05000231` | Python for Data Science | [python-data-science.html](https://jayvegada.github.io/gtu-sem5-studyhub/python-data-science.html) | 40 | 23 SVG diagrams, 7 units, 15 comparisons, 6 practice sets |
 | `BE05000481` | Project Management | [project-management.html](https://jayvegada.github.io/gtu-sem5-studyhub/project-management.html) | 38 | 33 SVG diagrams, 5 units, 8 comparisons, 10 practice sets |
 | `BE05000551` | Microprocessor and Interfacing | [microprocessor-interfacing.html](https://jayvegada.github.io/gtu-sem5-studyhub/microprocessor-interfacing.html) | 31 | 27 SVG diagrams, 8 units, 6 comparisons, 5 practice sets |
-| `BE05000281` | Web Application Development | [web-application-development.html](https://jayvegada.github.io/gtu-sem5-studyhub/web-application-development.html) | 37 | 32 SVG diagrams, 7 units, 17 comparisons, 10 practice drills |
+| `BE05000281` | Web Application Development | [web-application-development.html](https://jayvegada.github.io/gtu-sem5-studyhub/web-application-development.html) | 37 | 32 SVG diagrams, 7 units, 18 comparisons, 10 practice drills |
 
-Total: **234 exam answers**, **200 inline SVG diagrams**, and **329 structured tables**.
+Total: **234 exam answers**, **200 inline SVG diagrams**, and **330 structured tables**.
 
 ---
 
@@ -81,7 +81,7 @@ Every subject is audited strictly against the actual GTU Winter 2026 question pa
 - `Q.3(c) OR [7M]` *(Types of branching instructions + conditional example)* — Conditional branch ALP examples existed in `q006`, but `q005` reduced branching taxonomy to one line (`JP`, `JPE`, `JPO` absent).
 - `Q.4(b) [7M]` *(Flag register of 8086 MP)* — `q007` only listed the 9 flag acronyms in a 1-line note (`CF, PF, AF, ZF, SF, OF + TF, IF, DF`), missing the 16-bit bit-map and `OF/TF/IF/DF` definitions.
 - `Q.4(a) OR [7M]` *(2-digit BCD to Binary ALP — **Missed**)* — `q027` (`NEW`) covered `DAA` addition, reverse **Binary → BCD**, and Hex → ASCII, with zero BCD → Binary code.
-- **Note & Prediction Precision:** `4 / 4` Q4/Q5 slots used `7 + 7` (no CO/Bloom codes printed on paper); **`PAIR P4` (`q007 + q018`) hit Q.5 Main verbatim for `14/14M`!** Using strict primary-only attribution (excluding tangential helper mentions like `q028`'s `8 KB = 2000H` or `q006`'s `JNZ`), cohort precision was `PAIR` **7/10 (70.0%)**, `PREDICTED/HIGH` **15/22 (68.2%)**, `MEDIUM` **2/9 (22.2%; `q029` + `q031` = `10M` direct)**, `NEW` **0/3 (low n)**; overall **17/31 (54.8%)**. *(Pre-exam WAD Hub updated `17 Dec 2026` from MPI findings and fully upgraded `20 Dec 2026` to `37` cards / `32` SVGs / `17` comparisons / `10` trace drills / `9` `7+7` pairs with `REG`/`REM`-weighted 7-paper + 3-QB audit.)*
+- **Note & Prediction Precision:** `4 / 4` Q4/Q5 slots used `7 + 7` (no CO/Bloom codes printed on paper); **`PAIR P4` (`q007 + q018`) hit Q.5 Main verbatim for `14/14M`!** Using strict primary-only attribution (excluding tangential helper mentions like `q028`'s `8 KB = 2000H` or `q006`'s `JNZ`), cohort precision was `PAIR` **7/10 (70.0%)**, `PREDICTED/HIGH` **15/22 (68.2%)**, `MEDIUM` **2/9 (22.2%; `q029` + `q031` = `10M` direct)**, `NEW` **0/3 (low n)**; overall **17/31 (54.8%)**. *(Pre-exam WAD Hub updated `17 Dec 2026` from MPI findings and fully upgraded `20 Dec 2026` to `37` cards / `32` SVGs / `18` comparisons / `10` trace drills / `9` `7+7` pairs with `REG`/`REM`-weighted 7-paper + 3-QB audit.)*
 
 ---
 
