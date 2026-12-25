@@ -3,7 +3,7 @@
   GTU Sem 5 Study Hub — Index
   Author: Jay Vegada (@JayVegada) | Pirate
   GitHub: https://github.com/JayVegada/gtu-sem5-studyhub
-  LinkedIn: https://www.linkedin.com/in/jay-vegada-ja045y/
+  LinkedIn: https://www.linkedin.com/in/jayvegada/
   © 2026 Jay Vegada. MIT License.
 -->
 <html lang="en" data-theme="light">
@@ -21,6 +21,8 @@
 <meta property="og:description" content="234 W-26 exam answers, 200 diagrams, comparison tables, and practice numericals &amp; trace labs across all 6 Sem 5 subjects. Works offline.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jayvegada.github.io/gtu-sem5-studyhub/">
+<meta property="og:image" content="https://jayvegada.github.io/gtu-sem5-studyhub/preview.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://jayvegada.github.io/gtu-sem5-studyhub/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -93,7 +95,7 @@
   --ed-bd:      rgba(155, 52, 36, 0.30);
   --text-pri:   #3F3529;
   --text-sec:   #584C3D;
-  --text-mut:   #7D6D54;
+  --text-mut:   #6B5D47;
   --text-faint: #A39279;
   --success:    #256D3B;
 }
@@ -715,6 +717,25 @@ body {
 .ref-list li { margin-bottom: 5px; }
 .ref-list li:last-child { margin-bottom: 0; }
 
+.ref-intro {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-sec);
+  font-family: var(--font-body);
+}
+
+.ref-inline-link {
+  color: var(--primary);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border-hi);
+  transition: color 0.12s ease, border-color 0.12s ease;
+}
+.ref-inline-link:hover {
+  color: var(--text-pri);
+  border-bottom-color: var(--primary);
+}
+.ref-inline-link:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
 .kbd-inline {
   font-family: var(--font-mono);
   font-size: 11.5px;
@@ -741,6 +762,7 @@ body {
 }
 .tool-link:hover { border-color: var(--border-hi); transform: translateY(-1px); }
 .tool-link:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.tool-link--intro { margin-top: 16px; }
 
 .tool-name {
   font-family: var(--font-d);
@@ -749,6 +771,7 @@ body {
   color: var(--text-pri);
   margin: 0 0 2px;
 }
+.tool-name--sm { font-size: 0.98rem; }
 
 .tool-desc {
   font-size: 12.5px;
@@ -828,9 +851,9 @@ body {
       <span class="meta-item" id="next-exam-meta"><span class="meta-dot" id="next-exam-dot"></span><span id="next-exam-text">W-26 Theory · 2–22 Dec</span></span>
       <span class="meta-item" id="global-progress"><span class="meta-dot" id="global-dot"></span><span class="mono" id="global-progress-text">0 / 234</span> marked done on this device</span>
     </div>
-    <a class="tool-link" href="https://forms.gle/muvZdCPieqquSxUb6" target="_blank" rel="noopener" style="margin-top:16px;">
+    <a class="tool-link tool-link--intro" href="https://forms.gle/muvZdCPieqquSxUb6" target="_blank" rel="noopener">
       <div>
-        <p class="tool-name" style="font-size:0.98rem;">Used these hubs in your Sem 5 exams? Share honest feedback ↗</p>
+        <p class="tool-name tool-name--sm">Used these hubs in your Sem 5 exams? Share honest feedback ↗</p>
         <p class="tool-desc">Takes 20 seconds (no login). Positive or negative feedback, missing topics, or Sem 6 collaboration welcome.</p>
       </div>
       <span class="card-arrow" aria-hidden="true">→</span>
@@ -841,8 +864,8 @@ body {
     <div class="toolbar">
       <div class="filter-tabs" role="group" aria-label="Filter subjects">
         <button type="button" class="filter-tab" data-filter="all" aria-pressed="true">All subjects (6)</button>
-        <button type="button" class="filter-tab" data-filter="practice" aria-pressed="false">With numerical practice (5)</button>
-        <button type="button" class="filter-tab" data-filter="theory" aria-pressed="false">Full-stack &amp; theory</button>
+        <button type="button" class="filter-tab" data-filter="core" aria-pressed="false">Core Systems (3)</button>
+        <button type="button" class="filter-tab" data-filter="data-web-pm" aria-pressed="false">Data, Web &amp; PM (3)</button>
       </div>
       <div class="search-wrap">
         <input type="search" id="subject-search" class="search-input" placeholder="Filter by subject, code, or topic…" aria-label="Filter subjects by name, code, or topic">
@@ -851,7 +874,7 @@ body {
     </div>
 
     <div class="catalog-grid" id="catalog-grid">
-      <a class="subject-card" href="computer-networks.html" data-cat="practice" data-ls="cn_hub_done" data-total="43" data-abbr="CN" data-exam="2026-12-02" data-tags="be05000171 cn computer networks http dns tcp udp arq routing osi subnetting csma crc flow congestion">
+      <a class="subject-card" href="computer-networks.html" data-cat="core" data-ls="cn_hub_done" data-total="43" data-abbr="CN" data-exam="2026-12-02" data-tags="be05000171 cn computer networks http dns tcp udp arq routing osi subnetting csma crc flow congestion">
         <div>
           <div class="card-top">
             <span class="code-group"><span class="abbr-tag">CN</span><span>BE05000171</span></span>
@@ -884,7 +907,7 @@ body {
         <div class="card-progress-line"><div class="card-progress-fill"></div></div>
       </a>
 
-      <a class="subject-card" href="system-software.html" data-cat="practice" data-ls="ss_be05000261_hub_done" data-total="45" data-abbr="SS" data-exam="2026-12-04" data-tags="be05000261 ss system software assembler macro linker loader compiler parser ll1 ast optab symtab interpreter debugger">
+      <a class="subject-card" href="system-software.html" data-cat="core" data-ls="ss_be05000261_hub_done" data-total="45" data-abbr="SS" data-exam="2026-12-04" data-tags="be05000261 ss system software assembler macro linker loader compiler parser ll1 ast optab symtab interpreter debugger">
         <div>
           <div class="card-top">
             <span class="code-group"><span class="abbr-tag">SS</span><span>BE05000261</span></span>
@@ -917,7 +940,7 @@ body {
         <div class="card-progress-line"><div class="card-progress-fill"></div></div>
       </a>
 
-      <a class="subject-card" href="python-data-science.html" data-cat="practice" data-ls="pds_be05000231_hub_done" data-total="40" data-abbr="PDS" data-exam="2026-12-09" data-tags="be05000231 pds python data science numpy pandas scipy sklearn beautifulsoup matplotlib seaborn mysql probability clt statistics">
+      <a class="subject-card" href="python-data-science.html" data-cat="data-web-pm" data-ls="pds_be05000231_hub_done" data-total="40" data-abbr="PDS" data-exam="2026-12-09" data-tags="be05000231 pds python data science numpy pandas scipy sklearn beautifulsoup matplotlib seaborn mysql probability clt statistics">
         <div>
           <div class="card-top">
             <span class="code-group"><span class="abbr-tag">PDS</span><span>BE05000231</span></span>
@@ -950,7 +973,7 @@ body {
         <div class="card-progress-line"><div class="card-progress-fill"></div></div>
       </a>
 
-      <a class="subject-card" href="project-management.html" data-cat="practice" data-ls="pm_be05000481_hub_done" data-total="38" data-abbr="PM" data-exam="2026-12-15" data-tags="be05000481 pm project management wbs matrix cpm pert crashing earned value eva risk budgeting lifecycle">
+      <a class="subject-card" href="project-management.html" data-cat="data-web-pm" data-ls="pm_be05000481_hub_done" data-total="38" data-abbr="PM" data-exam="2026-12-15" data-tags="be05000481 pm project management wbs matrix cpm pert crashing earned value eva risk budgeting lifecycle">
         <div>
           <div class="card-top">
             <span class="code-group"><span class="abbr-tag">PM</span><span>BE05000481</span></span>
@@ -983,7 +1006,7 @@ body {
         <div class="card-progress-line"><div class="card-progress-fill"></div></div>
       </a>
 
-      <a class="subject-card" href="microprocessor-interfacing.html" data-cat="practice" data-ls="mpi_be05000551_hub_done" data-total="31" data-abbr="MPI" data-exam="2026-12-17" data-tags="be05000551 mpi microprocessor interfacing 8085 8086 80286 80386 alp timing diagram 8255a 8259a interrupts memory">
+      <a class="subject-card" href="microprocessor-interfacing.html" data-cat="core" data-ls="mpi_be05000551_hub_done" data-total="31" data-abbr="MPI" data-exam="2026-12-17" data-tags="be05000551 mpi microprocessor interfacing 8085 8086 80286 80386 alp timing diagram 8255a 8259a interrupts memory">
         <div>
           <div class="card-top">
             <span class="code-group"><span class="abbr-tag">MPI</span><span>BE05000551</span></span>
@@ -1016,7 +1039,7 @@ body {
         <div class="card-progress-line"><div class="card-progress-fill"></div></div>
       </a>
 
-      <a class="subject-card" href="web-application-development.html" data-cat="theory" data-ls="wad_be05000281_hub_done" data-total="37" data-abbr="WAD" data-exam="2026-12-22" data-tags="be05000281 wad web application development html5 css javascript rest http node nodejs react cloud deployment">
+      <a class="subject-card" href="web-application-development.html" data-cat="data-web-pm" data-ls="wad_be05000281_hub_done" data-total="37" data-abbr="WAD" data-exam="2026-12-22" data-tags="be05000281 wad web application development html5 css javascript rest http node nodejs react cloud deployment express mongodb mysql postman seo dom cors axios bootstrap json xml crud">
         <div>
           <div class="card-top">
             <span class="code-group"><span class="abbr-tag">WAD</span><span>BE05000281</span></span>
@@ -1057,16 +1080,16 @@ body {
     <div class="ref-box">
       <h2 class="ref-heading">How these hubs work</h2>
       <ul class="ref-list">
-        <li>Inside any subject, use <span class="kbd-inline">←</span> and <span class="kbd-inline">→</span> to move between questions, and <span class="kbd-inline">D</span> to cycle Paper, Sepia, and Night themes.</li>
+        <li>Inside any subject, use <span class="kbd-inline">←</span> / <span class="kbd-inline">→</span> to step between questions and <span class="kbd-inline">F</span> for Focus Mode (<span class="kbd-inline">/</span> to search and <span class="kbd-inline">D</span> to cycle Paper/Sepia/Night on this landing page).</li>
         <li>Your reading theme and marked-done checkboxes stay saved in your browser's <span class="kbd-inline">localStorage</span> on this device.</li>
         <li>Every subject page is a single self-contained HTML file—save it once (<span class="kbd-inline">Ctrl+S</span>) if you want to revise completely offline.</li>
-        <li><strong>Transparent post-exam log:</strong> Best Possible Marks count only the stronger Main/OR option per slot (<span class="mono">100%</span> Direct + <span class="mono">⌊M/2⌋</span> Indirect). On CN (2 Dec), <span class="mono">21/21</span> parts appeared (<span class="mono">17</span> direct, <span class="mono">4</span> indirect/fused, <span class="mono">0</span> missed · <span class="mono">64/70M</span> best possible, <span class="mono">59D</span>). On SS (4 Dec), <span class="mono">20/21</span> parts appeared (<span class="mono">14</span> direct, <span class="mono">6</span> indirect, <span class="mono">1</span> missed · <span class="mono">62/70M</span> best possible, <span class="mono">56D</span>). On PDS (9 Dec), <span class="mono">20/21</span> parts appeared (<span class="mono">9</span> direct, <span class="mono">11</span> indirect, <span class="mono">1</span> missed · <span class="mono">48/70M</span> best possible, <span class="mono">34D</span>; <span class="mono">52/70M</span> w/o <span class="mono">randint</span> downgrade). On PM (15 Dec), <span class="mono">21/21</span> parts appeared (<span class="mono">14</span> direct, <span class="mono">7</span> indirect, <span class="mono">0</span> missed · <span class="mono">58/70M</span> best possible, <span class="mono">49D</span>; <span class="mono">52/70M</span> worst Main path). On MPI (17 Dec), <span class="mono">20/21</span> parts appeared (<span class="mono">12</span> direct, <span class="mono">8</span> indirect, <span class="mono">1</span> missed · <span class="mono">54/70M</span> best possible, <span class="mono">42D</span>; <span class="mono">PAIR P4</span> hit Q.5 Main verbatim). On WAD (22 Dec), <span class="mono">21/21</span> parts appeared (<span class="mono">15</span> direct, <span class="mono">6</span> indirect, <span class="mono">0</span> missed · <span class="mono">62/70M</span> best possible, <span class="mono">56D</span>; <span class="mono">54/70M</span> worst path). All six completed W-26 papers used a strict <span class="mono">7+7</span> split in Q4/Q5.</li>
+        <li><strong>Transparent post-exam log:</strong> Across all 6 W-26 exams, <span class="mono">123/126</span> parts covered (<span class="mono">97.6%</span>) · <span class="mono">348/420M</span> best possible (<span class="mono">82.9%</span>) · <span class="mono">6/6</span> W-26 papers used <span class="mono">7+7</span> in Q4/Q5. <a class="ref-inline-link" href="https://github.com/JayVegada/gtu-sem5-studyhub#post-exam-accuracy-log-w-26" target="_blank" rel="noopener">Full breakdown in README.md ↗</a></li>
       </ul>
     </div>
 
     <div class="ref-box">
       <h2 class="ref-heading">Companion tool</h2>
-      <p style="margin:0; font-size:0.92rem; color:var(--text-sec); font-family:var(--font-body);">
+      <p class="ref-intro">
         Need to estimate grades or see what external marks you need for a target SPI?
       </p>
       <a class="tool-link" href="https://jayvegada.github.io/gtu-spi-calculator/" target="_blank" rel="noopener">
@@ -1091,7 +1114,7 @@ body {
     <div class="footer-links">
       <a href="https://github.com/JayVegada/gtu-sem5-studyhub" target="_blank" rel="noopener">Repository</a>
       <a href="https://github.com/JayVegada" target="_blank" rel="noopener">GitHub (@JayVegada)</a>
-      <a href="https://www.linkedin.com/in/jay-vegada-ja045y/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.linkedin.com/in/jayvegada/" target="_blank" rel="noopener">LinkedIn</a>
     </div>
   </footer>
 </main>
@@ -1201,6 +1224,7 @@ body {
   searchInput.addEventListener('input', applyFilter);
 
   document.addEventListener('keydown', function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
     var tag = (e.target && e.target.tagName) || '';
     if (tag === 'INPUT' || tag === 'TEXTAREA') {
       if (e.key === 'Escape') {

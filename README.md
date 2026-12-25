@@ -35,15 +35,22 @@ Every subject is audited strictly against the actual GTU Winter 2026 question pa
 | **Project Management** (`BE05000481`) | 15 Dec 2026 | **58 / 70 M (82.9%)** *(52M worst Main path)* | `49D + 21I (→9M) + 0M` | **21 / 21 (100.0%)** · 119/119M | **14 / 21 (66.7%)** · 77/119M | **7 / 21 (33.3%)** · 42/119M | **0 / 21** | **11 / 17 `HIGH`** · **`10 / 14` `PAIR`** (`MED` carried `Q.2`; `NEW` hit `Q.4b OR` PERT) |
 | **Microprocessor & Interfacing** (`BE05000551`) | 17 Dec 2026 | **54 / 70 M (77.1%)** | `42D + 28I (→12M) + 0M` | **20 / 21 (95.2%)** · 112/119M | **12 / 21 (57.1%)** · 67/119M | **8 / 21 (38.1%)** · 45/119M | **1 / 21** (7M) | **15 / 22 `HIGH`** (`68.2%`) · **`7 / 10` `PAIR`** (`P4` exact Q.5 `14/14M`; `MED` carried `Q.2a`/`Q.4a`) |
 | **Web Application Development** (`BE05000281`) | 22 Dec 2026 | **62 / 70 M (88.6%)** *(54M worst path)* | `56D + 14I (→6M) + 0M` | **21 / 21 (100.0%)** · 119/119M | **15 / 21 (71.4%)** · 91/119M | **6 / 21 (28.6%)** · 28/119M | **0 / 21** | **13 / 20 `HIGH`** (`65.0%`) · **`12 / 18` `PAIR`** (`P3` hit `Q.3c OR`; `MED` carried `Q.3b OR`/`Q.5a OR`) |
+| **6-Exam Total (W-26)** | 02–22 Dec 2026 | **348 / 420 M (82.9%)** | `296D + 120I (→52M) + 4M miss` | 123 / 126 (97.6%) · 696/714M (97.5%) | 81 / 126 (64.3%) · 457/714M | 42 / 126 (33.3%) · 239/714M | 3 / 126 (2.4%) · 18M | 6/6 papers used `7+7` in Q4/Q5 |
 
-**Honest CN Breakdown — What Was Indirect (`4 / 21`) & Caveats:**
+<details>
+<summary><strong>Honest CN Breakdown — What Was Indirect (<code>4 / 21</code>) &amp; Caveats</strong></summary>
+
 - `Q.1(b) [4M]` *(Circuit, Packet & Message Switching)* — Circuit vs. Packet table was exact and Message switching was defined in a 7M section, but the 4M table lacked a 3rd column for Message switching.
 - `Q.1(c) [7M]` *(Subnet `192.168.10.0/24` into 4 subnets)* — Hub solved Class C 4 subnets (`/26`, `255.255.255.192`, `62` hosts/subnet), while the exam asked to write out all 4 subnet ranges (network, usable IPs, broadcast).
 - `Q.3(a) OR [3M]` *(HTTP/HTTPS lifecycle & SSL/TLS handshake)* — Covered across two `HIGH` cards (`Q11` HTTP/HTTPS summary + `Q4` TLS handshake diagram).
 - `Q.5(a) [7M]` *(Firewalls, VPN & IDS/IPS)* — Merged two `HIGH` new-syllabus cards (`Q6` Firewalls/IDS/IPS + `Q4` VPN).
 - **Note across all 6 completed exams:** These results cover **all 6 completed W-26 exams (CN + SS + PDS + PM + MPI + WAD)**. On CN (`02 Dec 2026`), **`59 / 70 M (84.3%)`** of the compulsory best-path paper was directly solvable (`11 / 70 M` indirect, `0 / 70 M` missed); on SS (`04 Dec 2026`), **`56 / 70 M (80.0%)`** was directly solvable (`14 / 70 M` indirect, `0 / 70 M` missed); on PDS (`09 Dec 2026`), **`34 / 70 M (48.6%)`** was directly solvable (`32 / 70 M` indirect, `4 / 70 M` missed · **`66 / 70 M (94.3%)`** covered); on PM (`15 Dec 2026`), **`49 / 70 M (70.0%)`** was directly solvable (`21 / 70 M` indirect, `0 / 70 M` missed · **`58 / 70 M (82.9%)`** best possible); on MPI (`17 Dec 2026`), **`42 / 70 M (60.0%)`** was directly solvable (`28 / 70 M` indirect, `0 / 70 M` missed · **`54 / 70 M (77.1%)`** best possible); on WAD (`22 Dec 2026`), **`56 / 70 M (80.0%)`** was directly solvable (`14 / 70 M` indirect, `0 / 70 M` missed · **`62 / 70 M (88.6%)`** best possible). GTU kept a strict **`7+7` split in Q4/Q5 on all six live papers** (zero `9+5` / `10+4` splits).
 
-**Honest SS Breakdown — What Was Indirect (`6 / 21`) & Missed (`1 / 21`):**
+</details>
+
+<details>
+<summary><strong>Honest SS Breakdown — What Was Indirect (<code>6 / 21</code>) &amp; Missed (<code>1 / 21</code>)</strong></summary>
+
 - `Q.2(c) [7M]` *(LEX C-token counter)* — `Q27` (`q035`) gave the 3-section LEX template and number/identifier rules, not a full C keyword/operator counter program.
 - `Q.2(c) OR [7M]` *(YACC balanced parentheses — **Missed**)* — `Q27` explained YACC's build pipeline (`y.tab.c`), with zero `.y` YACC program code.
 - `Q.3(b) OR [4M]` *(Macro Expansion Algorithm)* — `Q14` (`q016`) listed 5 expansion tasks rather than formal `MEC`/`MDTP`/`APTAB` pseudocode.
@@ -51,7 +58,11 @@ Every subject is audited strictly against the actual GTU Winter 2026 question pa
 - `Q.5(a) [7M]` *(Pass-2 Assembler Algorithm)* — `Q06` (`q011`) gave 4 Pass-2 bullet tasks and a Pass-1 trace without formal Pass-2 pseudocode.
 - `Q.5(b) [7M]` & `Q.5(b) OR [7M]` *(Unit 9 Extensibility & Functional Modularity)* — Zero-PYQ `HIGH` Unit 9 cards (`Q43`/`Q41`) hit the exact exam topics, but omitted explicit inheritance/interfaces/libraries/APIs detail and a 7M advantages breakdown.
 
-**Honest PDS Breakdown — What Was Indirect (`11 / 21`) & Missed (`1 / 21`):**
+</details>
+
+<details>
+<summary><strong>Honest PDS Breakdown — What Was Indirect (<code>11 / 21</code>) &amp; Missed (<code>1 / 21</code>)</strong></summary>
+
 - `Q.1(a) [3M]` & `Q.1(b) [4M]` *(Expression precedence & loop/break output tracing)* — `Q02`/`Q03` taught operators (`+`, `*`, `%`, `**`), `range()`, and `break`, but omitted right-associativity of `**` (`2**3**2 = 512`) and code-tracing drills.
 - `Q.2(b) [4M]` *(Shallow `.copy()` mutation & `append()` vs `extend()` — **Missed**)* — Completely absent from `Q04` and the 40-card hub.
 - `Q.2(c) [7M]` *(NumPy `5×4` random ints + negative-step 2D slicing)* — `Q19` only showed simple positive 2D slicing (`a[1, 0:2]`), missing `np.random.randint` and negative-step 2D slices.
@@ -61,7 +72,11 @@ Every subject is audited strictly against the actual GTU Winter 2026 question pa
 - `Q.5(b) [7M]` & `Q.5(b) OR [7M]` *(NumPy random ints + 3-bin histogram / 5-number summary + boxplot)* — Core Matplotlib plotting, 5-number summary, and Tukey `1.5×IQR` outlier detection were in `Q36`/`Q37`/`Q35` (`6/7M`), but `np.random.randint` (`Q19`/`Q36`/`Q37`), programmatic bin extraction, and raw-data quartile computation were missing.
 - **Note:** `MEDIUM` cards (`Q14`, `Q18`, `Q32`, `Q35`, `Q37`) delivered major exam marks (`Q32` alone hit `14/14M` direct across `Q.5(a)` & `Q.5(a) OR`), while all `6` predicted W26 pairs (`P1`–`P6`) split (`0/4` exact pair hits; GTU paired cross-unit `U3+U4` and `U6+U7`) and `17/36` `PREDICTED` cards scored `0M` (`52.8%` precision).
 
-**Honest PM Breakdown — What Was Indirect (`7 / 21`) & Caveats:**
+</details>
+
+<details>
+<summary><strong>Honest PM Breakdown — What Was Indirect (<code>7 / 21</code>) &amp; Caveats</strong></summary>
+
 - `Q.1(b) [4M]` *(Four characteristics of project management)* — `q028` defined PM in 1 line, but framed its 5 characteristic bullets around a *Project* rather than *Project Management*.
 - `Q.1(c) [7M]` *(Importance of project organization in engineering projects)* — `q010` covered Functional, Dedicated, and Matrix structures thoroughly without a dedicated "importance" subsection.
 - `Q.3(c) [7M]` *(Different forms of WBS in detail)* — `q001` listed 4 WBS forms + Gozinto SVG, but compressed all 4 forms into single-sentence bullets (~60 words).
@@ -71,7 +86,11 @@ Every subject is audited strictly against the actual GTU Winter 2026 question pa
 - `Q.5(a) OR [7M]` *(Importance of data collection & reporting in monitoring)* — `q023` was capped at 4M (5 formats + 3 report types only), thin for a 7M analytical question.
 - **Note & Prediction Precision:** `4 / 4` Q4/Q5 pairs used `7 + 7` (including AOA CPM and branching PERT with Z-table; `0/4` exact pairs, `4/4` full conceptual coverage). Cohort precision: `PAIR` **10/14 (71.4%)**, `MEDIUM PREDICTED` **11/16 (68.8%)**, `PREDICTED` **22/33 (66.7%)**, `HIGH` **11/17 (64.7%)**, `NEW` **3/7 (42.9%)**, `9M/10M` **1/2 (low n)**; overall **22/38 (57.9%)**. Caveat: `q017` Drill 3 was sequential and omitted `crit` in its Practice formula (`√(Σσ²)`); downgrading `Q.4(b) OR` drops Best Possible to `54/70M (77.1%)`.
 
-**Honest MPI Breakdown — What Was Indirect (`8 / 21`) & Missed (`1 / 21`):**
+</details>
+
+<details>
+<summary><strong>Honest MPI Breakdown — What Was Indirect (<code>8 / 21</code>) &amp; Missed (<code>1 / 21</code>)</strong></summary>
+
 - `Q.1(b) [4M]` *(Programming Model with bus system of 8085)* — Split across `q001` (registers/flags + full internal block diagram `Fig 1.1`, no standalone Programming Model sketch) and `q011` (`Fig 1.10` System Bus diagram).
 - `Q.1(c) [7M]` *(8085 pin diagram + Control/Status & Interrupt pins)* — `q010` had the exact 40-pin DIP (`Fig 1.9`), but omitted `S0/S1` prose (`00=HALT` missing everywhere) and pushed interrupt pin explanations off to `q012` (no `INTA'` timing note).
 - `Q.2(c) [7M]` *(List applications of MP + 8085 architecture)* — `q001` nailed the 8085 architecture, but had zero bullet list of microprocessor applications.
@@ -83,7 +102,11 @@ Every subject is audited strictly against the actual GTU Winter 2026 question pa
 - `Q.4(a) OR [7M]` *(2-digit BCD to Binary ALP — **Missed**)* — `q027` (`NEW`) covered `DAA` addition, reverse **Binary → BCD**, and Hex → ASCII, with zero BCD → Binary code.
 - **Note & Prediction Precision:** `4 / 4` Q4/Q5 slots used `7 + 7` (no CO/Bloom codes printed on paper); **`PAIR P4` (`q007 + q018`) hit Q.5 Main verbatim for `14/14M`!** Using strict primary-only attribution (excluding tangential helper mentions like `q028`'s `8 KB = 2000H` or `q006`'s `JNZ`), cohort precision was `PAIR` **7/10 (70.0%)**, `PREDICTED/HIGH` **15/22 (68.2%)**, `MEDIUM` **2/9 (22.2%; `q029` + `q031` = `10M` direct)**, `NEW` **0/3 (low n)**; overall **17/31 (54.8%)**.
 
-**Honest WAD Breakdown — What Was Indirect (`6 / 21`) & `0` Missed:**
+</details>
+
+<details>
+<summary><strong>Honest WAD Breakdown — What Was Indirect (<code>6 / 21</code>) &amp; <code>0</code> Missed</strong></summary>
+
 - `Q.1(b) [4M]` *(Define web technology + static vs. dynamic websites)* — `q032` nailed Static vs. Dynamic at full 7M depth (6-row table, code, SVG), but no card gave a standalone general definition of "web technology" (`q033` is banking-scoped only).
 - `Q.1(c) [7M]` *(Evolution of websites + client–server architecture + web app ↔ database communication)* — All 3 parts exist, split across 3 cards: `q035` (`LOW`/4M table-only), `q001` (3-tier SVG + 2 brief DB query bullets), and `q025` (U5 driver-level DB connectivity).
 - `Q.2(a) [3M]` *(Use of `<a>`, `<img>`, `<br>` tags — Half-Covered 1/3)* — `q019` explicitly explained `<img>`, while `<a>` and `<br>` only appeared unannotated inside code examples (`q002`/`q004`/`q020`/`q029`).
@@ -92,6 +115,8 @@ Every subject is audited strictly against the actual GTU Winter 2026 question pa
 - `Q.5(a) [7M]` *(React Props, State & data communication between components)* — `q014` nailed Props, State, 7-row table, `Counter.jsx`, and Parent→Child flow, but *"Events Flow Up"* was only an SVG label (no child→parent callback-prop code; Lifting State Up / Context API absent).
 - **Note & Prediction Precision:** `4 / 4` Q4/Q5 slots used `7 + 7` (`0/4` exact Q4/Q5 pairs, 1 partial `P7` overlap inside `Q.4 OR`, `4/4` both halves covered; **`PAIR P3` hit `Q.3(c) OR` verbatim**). Audited against the current **37-card Hub** (excluding secondary cross-ref `q009`), cohort precision was `PAIR` **12/18 (66.7%)**, `PREDICTED/HIGH` **13/20 (65.0%)**, `MEDIUM` **8/15 (53.3%; `q034` 4M + `q037` 7M standalone direct)**, `NEW` **12/24 (50.0%)**, `LOW` **1/2 (low n)**; overall **22/37 (59.5%)**. *(All 6 Sem 5 W-26 theory exams are now complete.)*
 
+</details>
+
 ---
 
 ## Features
@@ -99,7 +124,7 @@ Every subject is audited strictly against the actual GTU Winter 2026 question pa
 - **Zero dependencies:** Each subject is a single standalone HTML file—works directly in any browser and can be saved (`Ctrl+S`) for offline revision.
 - **Reading modes:** Switch between **Paper**, **Sepia**, and **Night** themes (synced across the landing page and all 6 hubs), plus `A−` / `A+` font-size controls inside every hub.
 - **Progress tracking:** Mark questions as done; progress is saved per device in `localStorage` and summarized on the landing page.
-- **Quick navigation:** Filter by unit, priority (`HIGH`), pairs, or keywords, and use `←` / `→` to step between questions or `D` to switch themes.
+- **Quick navigation:** Filter by unit, priority (`HIGH`), pairs, or keywords, and use `←` / `→` to navigate questions and `F` for Focus Mode inside each hub (`/` to filter and `D` to switch themes on the landing page).
 
 ---
 
@@ -123,4 +148,4 @@ git clone https://github.com/JayVegada/gtu-sem5-studyhub.git
 
 Released under the [MIT License](LICENSE).
 
-Curated by **Jay Vegada** ([@JayVegada](https://github.com/JayVegada) · [LinkedIn](https://www.linkedin.com/in/jay-vegada-ja045y/))
+Curated by **Jay Vegada** ([@JayVegada](https://github.com/JayVegada) · [LinkedIn](https://www.linkedin.com/in/jayvegada/))
